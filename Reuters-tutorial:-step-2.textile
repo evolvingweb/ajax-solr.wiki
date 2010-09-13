@@ -69,7 +69,7 @@ Add the JavaScript file for the <tt>result</tt> and <tt>snippet</tt> theme funct
 
 "*[What we have so far]*":http://evolvingweb.github.com/ajax-solr/examples/reuters/index.2.0.html
 
-We're now displaying the first ten results for the search term &#8220;oil&#8221; &ndash; nice! Let's display each document's tags and implement the &#8220;more&#8221; link. Add the following code inside the for-loop in <tt>afterRequest</tt>:
+We're now displaying the first ten results for the search term "oil" &ndash; nice! Let's display each document's tags and implement the "more" link. Add the following code inside the for-loop in <tt>afterRequest</tt>:
 
 <pre>
 var items = [];
@@ -112,7 +112,7 @@ facetHandler: function (facet_field, facet_value) {
 
 The above creates links for browsing by topic, organization, or exchange. Clicking a link will (1) reset the query and filter queries, (2) add a filter query, (3) and send a Solr request, setting the Solr <tt>start</tt> parameter to <tt>0</tt>. (See: "ParameterStore#remove":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html#remove, "ParameterStore#addByValue":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html#addByValue, "AbstractManager#doRequest":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractManager.html#doRequest)
 
-To implement the &#8200;more&#8221; link, we implement another abstract method: <tt>init</tt>. A widget's <tt>init</tt> method is called once when the Manager's <tt>init</tt> method is called. 
+To implement the "more" link, we implement another abstract method: <tt>init</tt>. A widget's <tt>init</tt> method is called once when the Manager's <tt>init</tt> method is called. 
 
 <pre>
 init: function () {
