@@ -31,7 +31,7 @@ for (var name in params) {
 
 Setting <tt>json.nl</tt> to <tt>map</tt> will simplify the widget's code, but it is not necessary.
 
-Create a new widget, <tt>TagcloudWidget.js</tt>, inheriting from <tt>AbstractFacetWidget</tt>:
+Create a new widget, <tt>TagcloudWidget.js</tt>, inheriting from AbstractFacetWidget:
 
 <pre>
 (function ($) {
@@ -47,7 +47,7 @@ And add the JavaScript files:
 <script type="text/javascript" src="widgets/TagcloudWidget.js"></script>
 </pre>
 
-<tt>AbstractFacetWidget</tt> provides many convenient functions specific to faceting widgets, but you may alternatively inherit from <tt>AbstractWidget</tt> if you choose not to use those functions.
+AbstractFacetWidget provides many convenient functions specific to faceting widgets, but you may alternatively inherit from AbstractWidget if you choose not to use those functions.
 
 Now, add three widget instances, one for each facet field, to the Manager in <tt>reuters.js</tt>:
 
@@ -62,7 +62,7 @@ for (var i = 0, l = fields.length; i < l; i++) {
 }
 </pre>
 
-Any widget inheriting from <tt>AbstractFacetWidget</tt> takes a required <tt>field</tt> property, identifying the facet field the widget will handle. Note that, in our example, the <tt>target</tt> HTML element is conveniently named after the Solr field. This may not be the case in your application; set your <tt>field</tt> property accordingly.
+Any widget inheriting from AbstractFacetWidget takes a required <tt>field</tt> property, identifying the facet field the widget will handle. Note that, in our example, the <tt>target</tt> HTML element is conveniently named after the Solr field. This may not be the case in your application; set your <tt>field</tt> property accordingly.
 
 Now, let's implement the abstract method <tt>afterRequest</tt>, as we did for the <tt>ResultWidget</tt>:
 
