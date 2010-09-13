@@ -9,7 +9,7 @@ h2. Table of Contents
 * [[Step 7: Add an autocomplete widget|Reuters tutorial: step 7]]
 * [[Step 8: Add a map widget|Reuters tutorial: step 8]]
 * [[Step 9: Add a calendar widget|Reuters tutorial: step 9]]
-* [[Step 10: Support the back button|Reuters tutorial: step 10]]
+* [[Step 10: Extra credit|Reuters tutorial: wrap-up]]
 
 In this tutorial, we'll go step-by-step through rebuilding the "SolrJS":http://solrjs.solrstuff.org/ "Reuters demo":http://solrjs.solrstuff.org/test/reuters/ with <abbr title="asynchronous JavaScript and XML ">AJAX</abbr> Solr.
 
