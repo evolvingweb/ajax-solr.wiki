@@ -7,7 +7,7 @@ h2. Table of Contents
 * [[Widgets|Architecture: Widgets]]
 * [[Theming|Architecture: Theming]]
 
-h2. Inheritance
+<h2 id="inheritance">Inheritance</h2>
 
 You can easily take an existing class and extend its functionality by writing a new class that inherits from the existing class. To inherit from any class in the <tt>AjaxSolr</tt> namespace, write:
 
