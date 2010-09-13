@@ -107,4 +107,4 @@ If more than one link was created, it creates a link displaying the words "remov
 
 "*[What we have so far]*":http://evolvingweb.github.com/ajax-solr/examples/reuters/index.5.html
 
-Now that we have filters, let's add [[a free-text widget|Reuters tutorial: step 6]] to finish the basics.
+Now that we have filters, let's add a [[free-text widget|Reuters tutorial: step 6]] to finish the basics.
