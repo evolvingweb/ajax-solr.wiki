@@ -1,0 +1,50 @@
+In this first iteration, we make sure we can talk to the Solr instance. AJAX Solr is JavaScript framework-agnostic; it only requires an AJAX implementation to send requests to Solr. In this example, we use <a href="#">jQuery</a>.
+
+In AJAX Solr, the Manager sends these requests, and passes the responses to each widget for handling. (The Manager behaves as the controller in a <abbr title="Model-view-controller">MVC</abbr> framework. All public calls should be performed on the manager.)
+
+In the <tt>head</tt> tag, we add the JavaScript files for AJAX Solr and the Manager:
+
+<pre>
+<script type="text/javascript" src="../core/Core.js"></script>
+<script type="text/javascript" src="../core/AbstractManager.js"></script>
+<script type="text/javascript" src="../managers/Manager.jquery.js"></script>
+</pre>
+
+In the <tt>reuters.js</tt> file, once the DOM is ready, we'll initialize a instance of the Manager. (We wrap the code in <code>(function ($) { ... })(jQuery);</code> to permit local usage of the <tt>$</tt> variable while preventing conflicts over it):
+
+<pre>
+var Manager;
+(function ($) {
+  $(function () {
+    Manager = new AjaxSolr.Manager({
+      solrUrl: 'http://example.solrstuff.org/solrjs/select',
+    });
+    Manager.init();
+  });
+})(jQuery);
+</pre>
+
+The manager takes as a parameter either <tt>solrUrl</tt> - if talking to Solr directly - or <tt>proxyUrl</tt> - if talking to Solr through a proxy. (Usually, you want to talk to the instance through a proxy, for security. We will go over writing proxies for AJAX Solr in another tutorial. Here, we communicate with the instance directly.)
+
+AJAX Solr stores Solr parameters in a ParameterStore. In your web application, some parameters won't change, e.g. <tt>facet</tt> and <tt>facet.field</tt> parameters, while others will, e.g. the <tt>q</tt> and <tt>fq</tt> parameters. We add the JS files for the ParameterStore: 
+
+<pre>
+<script type="text/javascript" src="../core/Parameter.js"></script>
+<script type="text/javascript" src="../core/ParameterStore.js"></script>
+</pre>
+
+(To use another ParameterStore, see the <a href="http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractManager.html#setStore">AbstractManager#setStore</a> method and the <a href="http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html">ParameterStore</a> class.) Let's use the ParameterStore right now to build a basic query.
+
+<pre>
+Manager.store.addByValue('q', 'oil');
+</pre>
+
+To finish this iteration, check if we can talk to the Solr instance.
+
+<pre>
+Manager.doRequest();
+</pre>
+
+If you're running <a href="http://www.mozilla.com/en-US/firefox/firefox.html">Firefox</a> with <a href="http://getfirebug.com/">Firebug</a> or Safari, you can open the JavaScript console and type <tt>manager.response</tt> to view the Solr response.
+
+"View iteration 1":http://evolvingweb.github.com/ajax-solr/examples/reuters/index.1.html
