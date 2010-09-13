@@ -32,7 +32,7 @@ Manager.addWidget(new AjaxSolr.PagerWidget({
 }));
 </pre>
 
-In addition to the basic <tt>id</tt> and <tt>target</tt> properties, the pager widget exposes some of its own <a href="#">properties</a>. We implement the abstract method <tt>renderHeader</tt> to display the number of results found.
+In addition to the basic <tt>id</tt> and <tt>target</tt> properties, the pager widget exposes some of its own "properties":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.PagerWidget.html. We implement the abstract method <tt>renderHeader</tt> to display the number of results found.
 
 In this iteration, we showed how to implement a widget by overriding an existing widget's properties. If we were adding a significant amount of functionality, we should have created a new widget, as we did with the results widget. However, in this case, we had little code to write, so overriding the pager widget's properties during instantiation makes sense.
 
