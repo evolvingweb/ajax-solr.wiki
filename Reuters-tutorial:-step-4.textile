@@ -11,7 +11,7 @@ h2. Table of Contents
 * [[Step 9: Add a calendar widget|Reuters tutorial: step 9]]
 * [[Step 10: Support the back button|Reuters tutorial: step 10]]
 
-Let's add some tag clouds for each of the topics, organizations, and exchanges facet fields.
+Let's add some tag clouds for each of the <tt>topics</tt>, <tt>organizations</tt>, and <tt>exchanges</tt> facet fields.
 
 First, add the Solr parameters for faceting:
 
