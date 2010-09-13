@@ -1,0 +1,12 @@
+h2. Table of Contents
+* [[Reuters tutorial]]
+* [[Step 1: Talk to Solr|Reuters tutorial: step 1]]
+* [[Step 2: Add a results widget|Reuters tutorial: step 2]]
+* *Step 3: Add a pager widget*
+* [[Step 4: Add a tagcloud widget|Reuters tutorial: step 4]]
+* [[Step 5: Display the current filters|Reuters tutorial: step 5]]
+* [[Step 6: Add a free-text widget|Reuters tutorial: step 6]]
+* [[Step 7: Add an autocomplete widget|Reuters tutorial: step 7]]
+* [[Step 8: Add a map widget|Reuters tutorial: step 8]]
+* [[Step 9: Add a calendar widget|Reuters tutorial: step 9]]
+* [[Step 10: Support the back button|Reuters tutorial: step 10]]
