@@ -1,5 +1,19 @@
 In this tutorial, we'll go step-by-step through rebuilding the "SolrJS":http://solrjs.solrstuff.org/ "Reuters demo":http://solrjs.solrstuff.org/test/reuters/ with <abbr title="asynchronous JavaScript and XML ">AJAX</abbr> Solr.
 
+Table of Contents
+* Reuters tutorial
+* [[Talk to Solr|Reuters tutorial: step 1]]
+* [[Add a results widget|Reuters tutorial: step 2]]
+* [[Add a pager widget|Reuters tutorial: step 3]]
+* [[Add a tagcloud widget|Reuters tutorial: step 4]]
+* [[Display the current filters|Reuters tutorial: step 5]]
+* [[Add a free-text widget|Reuters tutorial: step 6]]
+* [[Add an autocomplete widget|Reuters tutorial: step 7]]
+* [[Add a map widget|Reuters tutorial: step 8]]
+* [[Add a calendar widget|Reuters tutorial: step 9]]
+* [[Support the back button|Reuters tutorial: step 10]]
+
+
 Before we start, we write the HTML to which the JavaScript widgets will attach themselves. In practice, this HTML will often be the non-JS version of your search interface, which you now want to improve with unobtrusive JS.
 
 "Here's what we have so far.":http://evolvingweb.github.com/ajax-solr/examples/reuters/index.0.html
