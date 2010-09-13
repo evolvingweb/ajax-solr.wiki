@@ -11,7 +11,7 @@ h2. Table of Contents
 * [[Step 9: Add a calendar widget|Reuters tutorial: step 9]]
 * [[Step 10: Support the back button|Reuters tutorial: step 10]]
 
-The Solr instance storing the Reuters data stores much of the data we would usually search for using the <tt>q</tt> parameters in the field <tt>allText</tt>. So, instead of writing a widget inheriting from AbstractTextWidget to handle the <tt>q</tt> parameter, we will writer another widget inheriting from AbstractFacetWidget.
+The Solr instance in this tutorial stores much of the data we would usually search for using the <tt>q</tt> parameter in the field <tt>allText</tt>. So, instead of writing a widget inheriting from AbstractTextWidget to handle the <tt>q</tt> parameter, we will writer another widget inheriting from AbstractFacetWidget.
 
 First, change the code in <tt>reuters.js</tt> to set the query to <tt>&#42;:&#42;</tt>. Replace:
 
