@@ -75,6 +75,7 @@ AjaxSolr.theme.facet_link = function (value, handler) {
 
 To retrieve the HTML output by this theme function, call AjaxSolr.theme('facet_link', value, handler). The "AjaxSolr.theme":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.html#.theme function will call the theme function in the namespace of the highest priority.
 
+AJAX Solr defines some common theme functions in the "helpers/":http://github.com/evolvingweb/ajax-solr/tree/master/helpers/ directory.
 
 h2. Inheritance
 
@@ -102,10 +103,10 @@ Manager.addWidget(new AjaxSolr.PagerWidget({
 
 h2. File hierarchy
 
-* <tt>core/</tt> includes all framework-agnostic managers, parameter stores, and abstract widgets.
-* <tt>managers/</tt> includes all framework-specific managers.
-* <tt>widgets/</tt> includes all framework-specific widgets.
-* <tt>helpers/</tt> includes optional theme functions.
+* "core/":http://github.com/evolvingweb/ajax-solr/tree/master/core/ includes all framework-agnostic managers, parameter stores, and abstract widgets.
+* "managers/":http://github.com/evolvingweb/ajax-solr/tree/master/managers/ includes all framework-specific managers.
+* "widgets/":http://github.com/evolvingweb/ajax-solr/tree/master/widgets/ includes all framework-specific widgets.
+* "helpers/":http://github.com/evolvingweb/ajax-solr/tree/master/helpers/ includes optional theme functions.
 
 Each JavaScript "class", e.g. AbstractManager, is defined it its own file.
 
