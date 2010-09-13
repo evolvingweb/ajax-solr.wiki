@@ -67,16 +67,21 @@ $.fn.showIf = function (condition) {
 }
 </pre>
 
-Now, we're ready to implement <tt>afterRequest</tt>:
+Now, we're ready to implement <tt>afterRequest</tt>. Below, we keep track of the largest facet count, because we will need it in the second stage outlined above:
 
 <pre>
 afterRequest: function () {
   $(this.target).empty();
 
+  var maxCount = 0;
   var options = { '': '--select--' };
   for (var facet in this.manager.response.facet_counts.facet_fields[this.field]) {
     if (facet.length == 2) { // only display country codes
-      options[facet] = facet + ' (' + this.manager.response.facet_counts.facet_fields[this.field][facet] + ')';
+      var count = this.manager.response.facet_counts.facet_fields[this.field][facet];
+      if (count > maxCount) {
+        maxCount = count;
+      }
+      options[facet] = facet + ' (' + count + ')';
     }
   }
   $(this.target).append(AjaxSolr.theme('select_tag', 'country', AjaxSolr.theme('options_for_select', options)));
@@ -93,6 +98,30 @@ afterRequest: function () {
 }
 </pre>
 
-The first block of code after emptying the <tt>target</tt> compiles a list of options for a <tt>select</tt> tag and appends a <tt>select</tt> tag, with an id of <tt>#country</tt>, with those options to the <tt>target</tt>. See the <tt>ajaxsolr.theme.js</tt> file under the <tt>helpers</tt> directory for documentation on the <tt>select_tag</tt> and <tt>options_for_select</tt> theme functions. The rest of the block should be familiar.
+In the first block of code after emptying the <tt>target</tt>, we compile a list of options for a <tt>select</tt> tag and append to the <tt>target</tt> a <tt>select</tt> tag with an id of <tt>#country</tt> with those options. See the <tt>ajaxsolr.theme.js</tt> file under the <tt>helpers</tt> directory for documentation on the <tt>select_tag</tt> and <tt>options_for_select</tt> theme functions. The rest of the block should be familiar.
 
-In the second block of code, unlike the [[tagcloud widget|Reuters tutorial: step 4]], we cannot use the handy "clickHandler":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractFacetWidget.html#clickHandler API method in the <tt>jQuery.change</tt> function, because <tt>select</tt> and <tt>a</tt> tags behave differently. Instead, we use the AbstractFacetWidget "add":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractFacetWidget.html#add API method directly. <tt>add</tt> returns <tt>true</tt> if the filter query was added (a filter query will not be added if it has already been added). If it returns <tt>true</tt>, the widget sends a request the Solr.
+In the second block of code, unlike the [[tagcloud widget|Reuters tutorial: step 4]], we cannot use the handy "clickHandler":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractFacetWidget.html#clickHandler API method in the <tt>change</tt> function, because <tt>select</tt> and <tt>a</tt> tags behave differently. Instead, we use the AbstractFacetWidget "add":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractFacetWidget.html#add API method directly. <tt>add</tt> returns <tt>true</tt> if the filter query was successfully added (a filter query will not be added if it has already been added). Here, if it returns <tt>true</tt>, the widget sends a request the Solr.
+
+"*[What we have so far]*":http://evolvingweb.github.com/ajax-solr/examples/reuters/index.8.0.html
+
+Now, let's display the facet data with a map visualization. First, create a drop-down list with which the user may select which part of the world to focus on. Add the following code right after emptying the <tt>target</tt>:
+
+<pre>
+var options = {
+  world: 'view the World',
+  africa: 'view Africa',
+  asia: 'view Asia',
+  europe: 'view Europe',
+  middle_east: 'view the Middle East',
+  south_america: 'view South America',
+  usa: 'view North America'
+};
+$(this.target).append(AjaxSolr.theme('select_tag', 'region', AjaxSolr.theme('options_for_select', options)));
+
+$(this.target).find('#region').change(function () {
+  $(this.target).find('img').hide();
+  $('#' + self.id + $(this).val()).show();
+});
+</pre>
+
+The <tt>change</tt> function will control which part of the world we display to the user. Now, we can create those maps by adding the following code before the end of the <tt>afterRequest</tt> method:
