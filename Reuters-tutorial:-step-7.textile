@@ -65,6 +65,8 @@ Implement the abstract method <tt>afterRequest</tt>, like so:
 afterRequest: function () {
   $(this.target).find('input').val('');
 
+  var self = this;
+
   var list = [];
   for (var i = 0; i < this.fields.length; i++) {
     var field = this.fields[i];
@@ -77,7 +79,6 @@ afterRequest: function () {
     }
   }
 
-  var self = this;
   this.requestSent = false;
   $(this.target).find('input').autocomplete(list, {
     formatItem: function(facet) {
@@ -102,11 +103,68 @@ There is, actually, very little going on here specific to your understanding of 
 
 "*[What we have so far]*":http://evolvingweb.github.com/ajax-solr/examples/reuters/index.7.0.html
 
-A limitation is that it will only do auto-completion for the facet values that fall within the <tt>facet.limit</tt> for the given facet fields. For example, it will only do auto-completion for twenty of the facet values in the <tt>exchanges</tt> facet field, because we set <tt>facet.limit</tt> to <tt>20</tt> in <tt>reuters.js</tt>. If we want to do auto-completion for all of its facet values, we will need to retrieve them in a separate Solr request. We can do so by modifying <tt>afterRequest</tt>:
+A limitation is that it will only do auto-completion for the facet values that fall within the <tt>facet.limit</tt> for the given facet fields. For example, it will only do auto-completion for twenty of the facet values in the <tt>exchanges</tt> facet field, because we set <tt>facet.limit</tt> to <tt>20</tt> in <tt>reuters.js</tt>. If we want to do auto-completion for all of its facet values, we will need to retrieve them in a separate Solr request. We can do so by modifying <tt>afterRequest</tt>.
+
+First, wrap the code after <code>var self = this;</code> in a callback function, replacing all occurrences of <tt>this</tt> with <tt>self</tt>, as <tt>this</tt> will not refer to the widget instance inside the callback function. The callback function will take <tt>response</tt> as an argument, which will contain the Solr response we will request in a moment. Replace all occurrences of <tt>this.manager.response</tt> with <tt>response</tt>.
 
 <pre>
+afterRequest: function () {
+  $(this.target).find('input').val('');
 
+  var self = this;
+
+  var callback = function (response) {
+    var list = [];
+    for (var i = 0; i < self.fields.length; i++) {
+      var field = self.fields[i];
+      for (var facet in response.facet_counts.facet_fields[field]) {
+        list.push({
+          field: field,
+          value: facet,
+          text: facet + ' (' + response.facet_counts.facet_fields[field][facet] + ') - ' + field
+        });
+      }
+    }
+
+    self.requestSent = false;
+    $(self.target).find('input').autocomplete(list, {
+      formatItem: function(facet) {
+        return facet.text;
+      }
+    }).result(function(e, facet) {
+      self.requestSent = true;
+      if (self.manager.store.addByValue('fq', facet.field + ':' + facet.value)) {
+        self.manager.doRequest(0);
+      }
+    }).bind('keydown', function(e) {
+      if (self.requestSent === false && e.which == 13) {
+        if (self.add($(self).val())) {
+          self.manager.doRequest(0);
+        }
+      }
+    });
+  } // end callback
+}
 </pre>
+
+The only important change we've made so far is to change the code to inspect a different Solr response than the one stored in <tt>this.manager.response</tt>. Before we send a new request to Solr, we must first build the list of parameters to send to Solr. Add the following code after the callback function:
+
+<pre>
+var params = [ 'q=*:*&facet=true&facet.limit=-1&facet.mincount=1&json.nl=map' ];
+for (var i = 0; i < this.fields.length; i++) {
+  params.push('facet.field=' + this.fields[i]);
+}
+</pre>
+
+These parameters should be familiar; they are a subset of the parameters we set in <tt>reuters.js</tt>, with one important difference - we've set <tt>facet.limit</tt> to a negative value, so that Solr returns all facet values.
+
+We will now borrow some code from <tt>managers/Manager.jquery.js</tt> to send the request to Solr:
+
+<pre>
+$.getJSON(this.manager.solrUrl + '?' + params.join('&') + '&wt=json&json.wrf=?', {}, callback);
+</pre>
+
+To support sending the request to Solr through a proxy, we would have borrowed more code from <tt>managers/Manager.jquery.js</tt>. For this tutorial, we will keep things simple. We can now do auto-completion for all facet values.
 
 "*[What we have so far]*":http://evolvingweb.github.com/ajax-solr/examples/reuters/index.7.html
 
