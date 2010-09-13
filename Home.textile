@@ -4,14 +4,18 @@ It is JavaScript framework-agnostic, but requires an AJAX implementation to comm
 
 AJAX Solr began as a fork of "SolrJS":http://solrjs.solrstuff.org/ by Matthias Epheser. We are indebted to that project for providing a great starting point for improvement.
 
+h2. Documentation
+
+* "Demo site":http://evolvingweb.github.com/ajax-solr/examples/reuters/index.html
+* [[Architectural overview]]
+* "JSDoc documentation":http://evolvingweb.github.com/ajax-solr/docs/index.html
+
 h2. Tutorials
 
 * [[How to implement the demo site from the ground up|Reuters tutorial]]
 
 h2. Links
 
-* "Demo site":http://evolvingweb.github.com/ajax-solr/examples/reuters/index.html
 * "Git repository":http://github.com/evolvingweb/ajax-solr
-* "Documentation":http://evolvingweb.github.com/ajax-solr/docs/index.html
 * [[Coding standards]]
 * [[Comparison to SolrJS]]
