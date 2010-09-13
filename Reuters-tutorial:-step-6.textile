@@ -13,7 +13,7 @@ h2. Table of Contents
 
 The Solr instance in this tutorial stores much of the data we would usually search for using the <tt>q</tt> parameter in the field <tt>allText</tt>. So, instead of writing a widget inheriting from AbstractTextWidget to handle the <tt>q</tt> parameter, we will writer another widget inheriting from AbstractFacetWidget.
 
-Create a new widget, <tt>TextWidget.js</tt>, inheriting from AbstractFacetWidget:
+Create a new widget, "TextWidget.js":http://github.com/evolvingweb/ajax-solr/blob/gh-pages/examples/reuters/widgets/TextWidget.js#files, inheriting from "AbstractFacetWidget":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractFacetWidget.html:
 
 <pre>
 (function ($) {
@@ -28,7 +28,7 @@ And add the JavaScript file:
 <script type="text/javascript" src="widgets/TextWidget.js"></script>
 </pre>
 
-Now, add an instance of the widget to the Manager in <tt>reuters.js</tt>:
+Now, add an instance of the widget to the Manager in "reuters.js":http://github.com/evolvingweb/ajax-solr/blob/gh-pages/examples/reuters/js/reuters.6.js#files:
 
 <pre>
 Manager.addWidget(new AjaxSolr.TextWidget({
@@ -47,7 +47,8 @@ afterRequest: function () {
   var self = this;
   $(this.target).find('input').bind('keydown', function(e) {
     if (e.which == 13) {
-      if (self.add($(this).val())) {
+      var value = $(this).val();
+      if (value && self.add(value)) {
         self.manager.doRequest(0);
       }
     }
