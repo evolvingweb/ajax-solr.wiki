@@ -8,7 +8,7 @@ h2. Tutorials
 
 * [[How to implement the SolrJS Reuters demo from the ground up|Reuters tutorial]]
 
-h2. Useful Links
+h2. Links
 
 * "Git repository":http://github.com/evolvingweb/ajax-solr
 * "Documentation":http://evolvingweb.github.com/ajax-solr/docs/index.html
