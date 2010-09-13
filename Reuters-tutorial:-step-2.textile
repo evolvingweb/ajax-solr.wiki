@@ -110,9 +110,11 @@ facetHandler: function (facet_field, facet_value) {
 },
 </pre>
 
-The above creates links for browsing by topic, organization, or exchange. Clicking a link will (1) reset the query and filter queries, (2) add a filter query, (3) and send a Solr request, setting the Solr <tt>start</tt> parameter to <tt>0</tt>. (The Solr instance storing the Reuters data uses "SearchHandler":http://wiki.apache.org/solr/SearchHandler as its default request handler, in which the <tt>q</tt> parameter is "mandatory":http://wiki.apache.org/solr/SearchHandler#q. If we do not wish to set a query, we must set the <tt>q</tt> parameter to <tt>&#42;:&#42;</tt>, which means "match all documents.")
+The above creates links for browsing by topic, organization, or exchange. Clicking a link will (1) reset the query and filter queries, (2) add a filter query, (3) and send a Solr request, setting the Solr <tt>start</tt> parameter to <tt>0</tt>.
 
-See: "ParameterStore#remove":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html#remove, "ParameterStore#addByValue":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html#addByValue, "AbstractManager#doRequest":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractManager.html#doRequest
+See the ParameterStore "remove":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html#remove and "addByValue":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html#addByValue, and the AbstractManager "doRequest":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractManager.html#doRequest API methods.
+
+The Solr instance storing the Reuters data uses "SearchHandler":http://wiki.apache.org/solr/SearchHandler as its default request handler, in which the <tt>q</tt> parameter is "mandatory":http://wiki.apache.org/solr/SearchHandler#q. If we do not wish to set a query, we must set the <tt>q</tt> parameter to <tt>&#42;:&#42;</tt>, which means "match all documents."
 
 To implement the "more" link, we implement another abstract method: <tt>init</tt>. A widget's <tt>init</tt> method is called once when the Manager's <tt>init</tt> method is called. 
 
