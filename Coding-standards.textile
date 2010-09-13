@@ -42,22 +42,5 @@ h2. Avoid Internet Explorer errors
 
 * Use an object if you need an associative array, not an array. "[source]":http://ajaxian.com/archives/javascript-associative-arrays-considered-harmful
 * Declare all local variables with <code>var</code> before they are used.
-* Remove trailing commas from array and object definitions.
-
-p. This is bad:
-
-<pre>
-<code>
-var array = [ 'foo', 'bar', ]
-var object = { foo: 'bar', }
-</code>
-</pre>
-
-p. This is good:
-
-<pre>
-<code>
-var array = [ 'foo', 'bar' ]
-var object = { foo: 'bar' }
-</code>
-</pre>
+* Remove trailing commas from array and object definitions, i.e.:
+@var object = { foo: 'bar' }@ not @var object = { foo: 'bar', }@
