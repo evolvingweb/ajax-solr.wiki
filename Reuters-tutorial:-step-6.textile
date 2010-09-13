@@ -9,7 +9,7 @@ h2. Table of Contents
 * [[Step 7: Add an autocomplete widget|Reuters tutorial: step 7]]
 * [[Step 8: Add a map widget|Reuters tutorial: step 8]]
 * [[Step 9: Add a calendar widget|Reuters tutorial: step 9]]
-* [[Step 10: Support the back button|Reuters tutorial: step 10]]
+* [[Step 10: Extra credit|Reuters tutorial: wrap-up]]
 
 The Solr instance in this tutorial stores much of the data we would usually search for using the <tt>q</tt> parameter in the field <tt>allText</tt>. So, instead of writing a widget inheriting from AbstractTextWidget to handle the <tt>q</tt> parameter, we will writer another widget inheriting from AbstractFacetWidget.
 
