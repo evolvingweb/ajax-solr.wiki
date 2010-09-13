@@ -2,7 +2,7 @@ h2. Follow "JavaScript coding standards":http://drupal.org/node/172169
 
 Also:
 * I prefer single-quotes to double-quotes.
-* I prefer the jQuery short-hand @$(function () { ... });@ to @$(document).ready(function () { ... });@.
+* I prefer the jQuery short-hand @$(function () {...});@ to @$(document).ready(function () {...});@.
 
 h2. Wrap  <code>$</code> and global variables
 
