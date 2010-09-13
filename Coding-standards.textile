@@ -22,7 +22,7 @@ If you want to use global variables within the scope of your code, wrap your cod
 
 <pre>
 <code>
-(function() {
+(function () {
 
   var foo = 'bar'; // yay, it's almost like I'm global
 
