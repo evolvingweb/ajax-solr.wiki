@@ -11,7 +11,7 @@ h2. Table of Contents
 * [[Step 9: Add a calendar widget|Reuters tutorial: step 9]]
 * [[Step 10: Support the back button|Reuters tutorial: step 10]]
 
-We're going to replace the free-text widget we created in the last step with a widget that can perform autocompletion on the facet fields <tt>topics</tt>, <tt>organizations</tt>, and <tt>exchanges</tt>.
+We'll now replace the free-text widget we created in the last step with a widget that can perform auto-completion on the facet fields <tt>topics</tt>, <tt>organizations</tt>, and <tt>exchanges</tt>.
 
 Create a new widget, <tt>AutocompleteWidget.js</tt>, inheriting from AbstractFacetWidget:
 
@@ -55,7 +55,7 @@ Manager.addWidget(new AjaxSolr.AutocompleteWidget({
 }));
 </pre>
 
-The autocompletion widget will take a custom <tt>fields</tt> parameter, listing the facet fields on which it should perform autocompletion.
+The autocompletion widget will take a custom <tt>fields</tt> parameter, listing the facet fields on which to perform auto-completion. By not hard-coding these facet fields, we make the widget easier to reuse in future projects.
 
 Implement the abstract method <tt>afterRequest</tt>, like so:
 
