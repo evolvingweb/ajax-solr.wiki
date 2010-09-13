@@ -11,7 +11,7 @@ h2. Table of Contents
 * [[Step 9: Add a calendar widget|Reuters tutorial: step 9]]
 * [[Step 10: Support the back button|Reuters tutorial: step 10]]
 
-Let's display the documents in the Solr response by creating a results widget. We can create a new widget, <tt>ResultWidget.js</tt>, by inheriting from <tt>AbstractWidget</tt>, from which every AJAX Solr widget inherits.
+Let's display the documents in the Solr response by creating a results widget. We can create a new widget, "ResultWidget.js":http://github.com/evolvingweb/ajax-solr/blob/gh-pages/examples/reuters/widgets/ResultWidget.js#files, by inheriting from "AbstractWidget":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractWidget.html, from which every AJAX Solr widget inherits.
 
 <pre>
 (function ($) {
@@ -27,7 +27,7 @@ And add the JavaScript files for the widget:
 <script type="text/javascript" src="widgets/ResultWidget.js"></script>
 </pre>
 
-Before we define any methods on the widget, let's add an instance of the widget to the Manager in <tt>reuters.js</tt>:
+Before we define any methods on the widget, let's add an instance of the widget to the Manager in "reuters.js":http://github.com/evolvingweb/ajax-solr/blob/gh-pages/examples/reuters/js/reuters.2.js#files:
 
 <pre>
 Manager.addWidget(new AjaxSolr.ResultWidget({
@@ -38,7 +38,7 @@ Manager.addWidget(new AjaxSolr.ResultWidget({
 
 Every widget takes a required <tt>id</tt>, to identify the widget, and an optional <tt>target</tt>. The <tt>target</tt> is usually the CSS selector for the HTML element that the widget updates after each Solr request.
 
-Now, we implement the abstract method <tt>afterRequest</tt>, which each widget runs after the Manager receives the Solr response. The Manager stores the response in <tt>Manager.response</tt> (which the widgets may access through <tt>this.manager.response</tt>) for widgets to use.
+Now, we implement the abstract method <tt>afterRequest</tt>, which each widget runs after the Manager receives the Solr response. The Manager stores the response in <tt>Manager.response</tt> (which the widgets may access through <tt>this.manager.response</tt>).
 
 <pre>
 afterRequest: function () {
@@ -50,7 +50,7 @@ afterRequest: function () {
 },
 </pre>
 
-The above empties the target HTML element and appends HTML content for each document in the Solr response. AJAX Solr provides a <tt>AjaxSolr.theme</tt> utility to separate the HTML from the JavaScript. Here is the <tt>result</tt> theme, for example:
+The above empties the target HTML element and appends HTML content to it for each document in the Solr response. AJAX Solr provides a <tt>AjaxSolr.theme</tt> utility to separate the HTML from the JavaScript. Here is the <tt>result</tt> theme, for example:
 
 <pre>
 AjaxSolr.theme.prototype.result = function (item, snippet) {
@@ -61,7 +61,7 @@ AjaxSolr.theme.prototype.result = function (item, snippet) {
 };
 </pre>
 
-Add the JavaScript file for the <tt>result</tt> and <tt>snippet</tt> theme functions (and a few others we'll use later):
+Add the "JavaScript file":http://github.com/evolvingweb/ajax-solr/blob/gh-pages/examples/reuters/js/reuters.theme.js#files for the <tt>result</tt> and <tt>snippet</tt> theme functions (and a few others we'll use later):
 
 <pre>
 <script type="text/javascript" src="js/reuters.theme.js"></script>
@@ -79,7 +79,7 @@ items.concat(this.facetLinks(doc.exchanges));
 AjaxSolr.theme('list_items', 'links_' + doc.id, items);
 </pre>
 
-To get access to the <tt>list_items</tt> theme, we'll need to include the jQuery theme file distributed with AJAX Solr:
+To get access to the <tt>list_items</tt> theme, we'll need to include the "jQuery theme file":http://github.com/evolvingweb/ajax-solr/blob/master/helpers/jquery/ajaxsolr.theme.js#files distributed with AJAX Solr:
 
 <pre>
 <script type="text/javascript" src="../../lib/helpers/jquery/ajaxsolr.theme.js"></script>
@@ -101,7 +101,7 @@ facetLinks: function (facet_field, facet_values) {
 facetHandler: function (facet_field, facet_value) {
   var self = this;
   return function () {
-    self.manager.store.remove('q');
+    self.manager.store.get('q').val('*:*');
     self.manager.store.remove('fq');
     self.manager.store.addByValue('fq', facet_field + ':' + facet_value);
     self.manager.doRequest(0);
@@ -110,7 +110,7 @@ facetHandler: function (facet_field, facet_value) {
 },
 </pre>
 
-The above creates links for browsing by topic, organization, or exchange. Clicking a link will (1) reset the query and filter queries, (2) add a filter query, (3) and send a Solr request, setting the Solr <tt>start</tt> parameter to <tt>0</tt>.
+The above creates links for browsing by topic, organization, or exchange. Clicking a link will (1) reset the query and filter queries, (2) add a filter query, (3) and send a Solr request, setting the Solr <tt>start</tt> parameter to <tt>0</tt>. (The Solr instance storing the Reuters data uses "SearchHandler":http://wiki.apache.org/solr/SearchHandler as its default request handler, in which the <tt>q</tt> parameter is "mandatory":http://wiki.apache.org/solr/SearchHandler#q. If we do not wish to set a query, we must set the <tt>q</tt> parameter to <tt>&#42;:&#42;</tt>, which means "match all documents.")
 
 See: "ParameterStore#remove":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html#remove, "ParameterStore#addByValue":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html#addByValue, "AbstractManager#doRequest":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractManager.html#doRequest
 
