@@ -1,7 +1,7 @@
 h2. Table of Contents
 * [[Architectural overview]]
 * *Manager*
-* [[ParameterStore|Architecture: ParameterStore]]
+* [[Parameters|Architecture: ParameterStore]]
 * [[Widgets|Architecture: Widgets]]
 * [[Theming|Architecture: Theming]]
 
