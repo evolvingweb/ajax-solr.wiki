@@ -42,4 +42,4 @@ Each JavaScript "class", e.g. AbstractManager, is defined it its own file.
 
 Every AJAX Solr class, method, and property is implemented within the <tt>AjaxSolr</tt> namespace.
 
-AJAX Solr defines core helpers in "Core.js":http://github.com/evolvingweb/ajax-solr/blob/master/core/Core.js#files.
+AJAX Solr defines core helpers in "Core.js":http://github.com/evolvingweb/ajax-solr/blob/master/core/Core.js#files, like <tt>inArray</tt>, <tt>flatten</tt>, <tt>grep</tt>, and <tt>compact</tt>.
