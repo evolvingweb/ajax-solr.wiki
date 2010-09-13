@@ -10,3 +10,58 @@ h2. Table of Contents
 * *Step 8: Add a map widget*
 * [[Step 9: Add a calendar widget|Reuters tutorial: step 9]]
 * [[Step 10: Support the back button|Reuters tutorial: step 10]]
+
+We want to allow the user to explore the Reuters business news by place of origin. In a first stage, we will allow the user to see the facet data. In a second stage, we will allow the user to use the facet data for filtering.
+
+First, update the Solr parameters for faceting in <tt>reuters.js</tt>:
+
+<pre>
+var params = {
+  ...
+  'facet.field': [ 'topics', 'organisations', 'exchanges', 'countryCodes' ],
+  ...
+  'f.countryCodes.facet.limit': -1,
+};
+</pre>
+
+The "facet.limit":http://wiki.apache.org/solr/SimpleFacetParameters#facet.limit parameter for <tt>countryCodes</tt> is set to a negative value so that Solr returns all facet values for <tt>countryCodes</tt>.
+
+Create a new widget, <tt>CountryCodeWidget.js</tt>, inheriting from <tt>AbstractFacetWidget</tt>:
+
+<pre>
+(function ($) {
+AjaxSolr. CountryCodeWidget = AjaxSolr.AbstractFacetWidget.extend({
+});
+})(jQuery);
+</pre>
+
+Add the JavaScript file:
+
+<pre>
+<script type="text/javascript" src="widgets/CountryCodeWidget.js"></script>
+</pre>
+
+And add an instance of the widget to the Manager in <tt>reuters.js</tt>:
+
+<pre>
+Manager.addWidget(new AjaxSolr.CountryCodeWidget({
+  id: 'countries',
+  target: '#countries',
+  field: 'countryCodes'
+}));
+</pre>
+
+We will need the following utility function to implement the widget, so add it to <tt>reuters.js</tt>:
+
+<pre>
+$.fn.showIf = function (condition) {
+  if (condition) {
+    return this.show();
+  }
+  else {
+    return this.hide();
+  }
+}
+</pre>
+
+Now, we're ready to implement <tt>afterRequest</tt>:
