@@ -111,4 +111,4 @@ self.clickHandler(facet)
 
 "*[What we have so far]*":http://evolvingweb.github.com/ajax-solr/examples/reuters/index.4.html
 
-Now that we're adding <tt>fq</tt> parameters, it would be nice to [[Step 5: display the current filters|Reuters tutorial: step 5]].
+Now that we're adding <tt>fq</tt> parameters, it would be nice to [[display the current filters|Reuters tutorial: step 5]].
