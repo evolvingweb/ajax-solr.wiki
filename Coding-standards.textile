@@ -1,4 +1,4 @@
-h2. Follow Drupal's "JavaScript coding standards":http://drupal.org/node/172169
+h2. Follow "JavaScript coding standards":http://drupal.org/node/172169
 
 Also:
 * I prefer single-quotes to double-quotes.
