@@ -9,6 +9,6 @@ h2. Table of Contents
 * [[Step 7: Add an autocomplete widget|Reuters tutorial: step 7]]
 * [[Step 8: Add a map widget|Reuters tutorial: step 8]]
 * *Step 9: Add a calendar widget*
-* [[Step 10: Support the back button|Reuters tutorial: step 10]]
+* [[Step 10: Extra credit|Reuters tutorial: wrap-up]]
 
 Coming soon.
