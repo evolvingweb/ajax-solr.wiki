@@ -53,6 +53,20 @@ Widgets inspect the JSON response retrieved from Solr by the Manager and update 
 
 h2. Theming
 
+AJAX Solr provides a simple theming framework to help you separate your HTML from your JavaScript.
+
+To define a theme function, implement a function in the AjaxSolr.theme.prototype or AjaxSolr.theme namespaces, e.g.:
+
+<pre>
+AjaxSolr.theme.prototype.facet_link = function (value, handler) {
+  return $('<a href="#"/>').text(value).click(handler);
+};
+</pre>
+
+To retrieve the HTML output by <tt>AjaxSolr.theme.prototype.facet_link(value, handler)</tt>, call <tt>AjaxSolr.theme('facet_link', value, handler)</tt>.
+
+Theme functions provided by AJAX Solr are defined in the AjaxSolr.theme.prototype namespace, e.g. <tt>AjaxSolr.theme.prototype.select_tag</tt>. To override a theme function provided by AJAX Solr, define a function of the same name in the AjaxSolr.theme namespace, e.g. <tt>AjaxSolr.theme.select_tag</tt>. The AjaxSolr.theme namespace takes priority over the AjaxSolr.theme.prototype namespace.
+
 h2. Inheritance
 
 You can easily take an existing class and extend its functionality by writing a new class that inherits from the existing class. To inherit from any class in the <tt>AjaxSolr</tt> namespace, write:
