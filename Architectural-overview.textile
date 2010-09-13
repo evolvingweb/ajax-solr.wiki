@@ -2,7 +2,7 @@ AJAX Solr loosely follows the Model-view-controller pattern. The "ParameterStore
 
 h2. Manager
 
-The manager takes as a parameter either <tt>solrUrl</tt> - if talking to Solr directly - or <tt>proxyUrl</tt> - if talking to Solr through a proxy. (Usually, you want to talk to the instance through a proxy, so as not to expose the Solr instance to the Internet.) <tt>solrUrl</tt> must be the absolute URL to the Solr <tt>select</tt> servlet, or equivalent.
+The "Manager":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractManager.html takes as a parameter either <tt>solrUrl</tt> - if talking to Solr directly - or <tt>proxyUrl</tt> - if talking to Solr through a proxy. (Usually, you want to talk to the instance through a proxy, so as not to expose the Solr instance to the Internet.) <tt>solrUrl</tt> must be the absolute URL to the Solr <tt>select</tt> servlet, or equivalent.
 
 <pre>
 Manager = new AjaxSolr.Manager({
@@ -10,7 +10,7 @@ Manager = new AjaxSolr.Manager({
 });
 </pre>
 
-The ParameterStore and the widgets attach themselves to the Manager with the "setStore":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractManager.html#setStore and "addWidget":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractManager.html#addWidget methods, respectively:
+The ParameterStore and the widgets attach themselves to the Manager with the "setStore":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractManager.html#setStore and "addWidget":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractManager.html#addWidget methods, respectively. The Manager is, effectively, a container for all AJAX Solr object instances. 
 
 <pre>
 Manager.setStore(new AjaxSolr.ParameterStore());
@@ -35,4 +35,26 @@ Having initialized AJAX Solr, the Manager's "doRequest":http://evolvingweb.githu
 Manager.doRequest();
 </pre>
 
-<tt>doRequest</tt> calls each widget's "beforeRequest":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractWidget.html#beforeRequest method, in case any widget wishes to perform some action before the request is sent to Solr, e.g. display a throbber. It then calls the "executeRequest":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractManager.html#executeRequest abstract method to send the request. AJAX Solr is JavaScript framework-agnostic; it only requires an AJAX implementation to send requests to Solr. AJAX Solr is distributed with a <tt>Manager.jquery.js</tt> file, which implements the <tt>executeRequest</tt> method using "jQuery":http://jquery.com/. Once the Manager receives a response from Solr, it caches the response in its <tt>response</tt> property, and calls each widget's "afterRequest":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractWidget.html#afterRequest method, in which widgets will inspect the <tt>response</tt> and update the interface accordingly.
+<tt>doRequest</tt> calls each widget's "beforeRequest":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractWidget.html#beforeRequest method, in case any widget wishes to perform some action before the request is sent to Solr, e.g. display a throbber. It then calls the "executeRequest":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractManager.html#executeRequest abstract method to send the request. AJAX Solr is JavaScript framework-agnostic; it only requires an AJAX implementation to send requests to Solr. AJAX Solr is distributed with a <tt>Manager.jquery.js</tt> file, which implements the <tt>executeRequest</tt> method using "jQuery":http://jquery.com/. Once the Manager receives a response from Solr, it caches the JSON response in its <tt>response</tt> property, and calls each widget's "afterRequest":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractWidget.html#afterRequest method, in which widgets will inspect the <tt>response</tt> and update the interface accordingly.
+
+h2. ParameterStore
+
+The "ParameterStore":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html holds the state of the application.
+
+h2. Widgets
+
+Widgets inspect the JSON response retrieved from Solr by the Manager and update the interface accordingly.
+
+h2. Theming
+
+
+h2. File hierarchy
+
+* <tt>core/</tt> includes all framework-agnostic managers, parameter stores, and abstract widgets.
+* <tt>managers/</tt> includes all framework-specific managers.
+* <tt>widgets/</tt> includes all framework-specific widgets.
+* <tt>helpers/</tt> includes optional theme functions.
+
+Each JavaScript "class," e.g. AbstractManager, is defined it its own file.
+
+Everything AJAX Solr is implemented within the <tt>AjaxSolr</tt> namespace.
