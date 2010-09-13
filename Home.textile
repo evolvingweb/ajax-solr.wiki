@@ -10,6 +10,7 @@ h2. Tutorials
 
 h2. Links
 
+* "Demo site":http://evolvingweb.github.com/ajax-solr/examples/reuters/index.html
 * "Git repository":http://github.com/evolvingweb/ajax-solr
 * "Documentation":http://evolvingweb.github.com/ajax-solr/docs/index.html
 * [[Coding standards]]
