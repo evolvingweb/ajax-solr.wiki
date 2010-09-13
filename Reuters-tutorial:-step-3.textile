@@ -19,7 +19,7 @@ First, add the JavaScript file for the distributed widget:
 <script type="text/javascript" src="../widgets/jquery/PagerWidget.js"></script>
 </pre>
 
-Now, add the widget to the Manager in <tt>reuters.js</tt>:
+Now, add an instance of the widget to the Manager in <tt>reuters.js</tt>:
 
 <pre>
 Manager.addWidget(new AjaxSolr.PagerWidget({
