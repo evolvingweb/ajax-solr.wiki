@@ -9,7 +9,7 @@ h2. Table of Contents
 * *Step 7: Add an autocomplete widget*
 * [[Step 8: Add a map widget|Reuters tutorial: step 8]]
 * [[Step 9: Add a calendar widget|Reuters tutorial: step 9]]
-* [[Step 10: Support the back button|Reuters tutorial: step 10]]
+* [[Step 10: Extra credit|Reuters tutorial: wrap-up]]
 
 We'll now replace the free-text widget we created in the last step with a widget that can do auto-completion on the facet values of the  <tt>topics</tt>, <tt>organizations</tt>, and <tt>exchanges</tt> facet fields. For this, we'll use the "jQuery Autocomplete plugin":http://docs.jquery.com/Plugins/Autocomplete.
 
