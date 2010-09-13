@@ -5,4 +5,43 @@ h2. Table of Contents
 * [[Widgets|Architecture: Widgets]]
 * [[Theming|Architecture: Theming]]
 
-The "ParameterStore":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html holds the state of the application.
+The "ParameterStore":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html, as its name suggests, stores Solr parameters.
+
+The ParameterStore defines functions for getting, setting, and removing Solr parameters. Some Solr parameters - like <tt>facet.field</tt> and <tt>fq</tt> - may be specified multiple times, while others - like <tt>q</tt> and <tt>start</tt> - may be specified only once. The "isMultiple":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html#isMultiple method returns <tt>true</tt> if the parameter may be specified multiple times.
+
+The following functions, which operate on Solr parameters, behave different depending on whether the parameter may be specified multiple times or only once: get, values, add, remove, find, addByValue, and removeByValue. See the "documentation":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html#add for details.
+
+h3. Available parameters
+
+For a list of possible parameters, please consult the links below:
+
+* "http://wiki.apache.org/solr/CoreQueryParameters":http://wiki.apache.org/solr/CoreQueryParameters
+* "http://wiki.apache.org/solr/CommonQueryParameters":http://wiki.apache.org/solr/CommonQueryParameters
+* "http://wiki.apache.org/solr/SimpleFacetParameters":http://wiki.apache.org/solr/SimpleFacetParameters
+* "http://wiki.apache.org/solr/HighlightingParameters":http://wiki.apache.org/solr/HighlightingParameters
+* "http://wiki.apache.org/solr/MoreLikeThis":http://wiki.apache.org/solr/MoreLikeThis
+* "http://wiki.apache.org/solr/SpellCheckComponent":http://wiki.apache.org/solr/SpellCheckComponent
+* "http://wiki.apache.org/solr/StatsComponent":http://wiki.apache.org/solr/StatsComponent
+* "http://wiki.apache.org/solr/TermsComponent":http://wiki.apache.org/solr/TermsComponent
+* "http://wiki.apache.org/solr/TermVectorComponent":http://wiki.apache.org/solr/TermVectorComponent
+* "http://wiki.apache.org/solr/LocalParams":http://wiki.apache.org/solr/LocalParams
+
+h3. Exposed parameters
+
+Widgets expose parameters to the user; for example, the <a href="http://evolvingweb.github.com/ajax-solr/examples/reuters/index.html"> demo site</a>'s "tagcloud widget":http://wiki.github.com/evolvingweb/ajax-solr/reuters-tutorial-step-4 exposes the <tt>fq</tt> parameter. Whenever the user changes the values of parameters, the application's state changes. In order for the user to bookmark states and to move between states with the browser's navigation buttons, each state must be saved. The easiest method is to store the exposed parameters in the URL hash (see the "ParameterHashStore":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterHashStore.html class). However, you may implement your own storage method by extending this class.
+
+h3. Extending the ParameterStore
+
+The ParameterStore "init":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html#init abstract method is called by the Manager <tt>init</tt> method. If extending the ParameterStore class, you may implement its <tt>init</tt> method to perform any one-time initializations.
+
+More documentation coming soon.
+
+<!--
+string
+parseString
+exposedString
+exposedReset
+load
+save
+storedString
+-->
