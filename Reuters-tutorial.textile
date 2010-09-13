@@ -1,0 +1,7 @@
+In this tutorial, we'll go step-by-step through rebuilding the "SolrJS":http://solrjs.solrstuff.org/ "Reuters demo":http://solrjs.solrstuff.org/test/reuters/ with <abbr title="asynchronous JavaScript and XML ">AJAX</abbr> Solr.
+
+Before we start, we write the HTML to which the JavaScript widgets will attach themselves. In practice, this HTML will often be the non-JS version of your search interface, which you now want to improve with unobtrusive JS.
+
+"Here's what we have so far.":http://evolvingweb.github.com/ajax-solr/examples/reuters/index.0.html
+
+Now, let's talk to Solr!
