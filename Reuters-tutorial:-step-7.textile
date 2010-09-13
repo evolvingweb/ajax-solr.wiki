@@ -64,3 +64,5 @@ Implement the abstract method <tt>afterRequest</tt>, like so:
 </pre>
 
 "*[What we have so far]*":http://evolvingweb.github.com/ajax-solr/examples/reuters/index.7.html
+
+OK, now let's get fancy and add a [[map widget|Reuters tutorial: step 8]].
