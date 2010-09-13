@@ -61,7 +61,7 @@ AjaxSolr.theme.prototype.result = function (item, snippet) {
 };
 </pre>
 
-Add the JavaScript file for the <tt>result</tt> and <tt>snippet</tt> theme functions:
+Add the JavaScript file for the <tt>result</tt> and <tt>snippet</tt> theme functions (and a few others we'll use later):
 
 <pre>
 <script type="text/javascript" src="js/reuters.theme.js"></script>
