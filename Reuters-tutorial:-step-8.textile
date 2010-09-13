@@ -31,7 +31,7 @@ Create a new widget, <tt>CountryCodeWidget.js</tt>, inheriting from <tt>Abstract
 
 <pre>
 (function ($) {
-AjaxSolr. CountryCodeWidget = AjaxSolr.AbstractFacetWidget.extend({
+AjaxSolr.CountryCodeWidget = AjaxSolr.AbstractFacetWidget.extend({
 });
 })(jQuery);
 </pre>
