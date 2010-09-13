@@ -23,7 +23,7 @@ In the <tt>head</tt> tag, we add the JavaScript files for AJAX Solr and the Mana
 <script type="text/javascript" src="../../lib/managers/Manager.jquery.js"></script>
 </pre>
 
-In the <tt>reuters.js</tt> file, once the DOM is ready, we'll initialize a instance of the Manager. (We wrap the code in <tt>(function ($) { ... })(jQuery);</tt> to permit local usage of the <tt>$</tt> variable while preventing conflicts over it):
+In the <tt>reuters.js</tt> file, once the DOM is ready, we'll initialize a instance of the Manager. (We wrap the code in <code>(function ($) { ... })(jQuery);</code> to permit local usage of the <tt>$</tt> variable while preventing conflicts over it):
 
 <pre>
 var Manager;
