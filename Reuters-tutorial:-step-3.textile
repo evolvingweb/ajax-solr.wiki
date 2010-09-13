@@ -39,3 +39,5 @@ In addition to the basic <tt>id</tt> and <tt>target</tt> properties, the pager w
 In this iteration, we showed how to implement a widget by overriding an existing widget's properties. If we were adding a significant amount of functionality, we should have created a new widget, as we did with the results widget. In this case, we had little code to write, so overriding the pager widget's properties during instantiation makes sense.
 
 "*[What we have so far]*":http://evolvingweb.github.com/ajax-solr/examples/reuters/index.3.html
+
+[[Let's introduce faceting with a tagcloud widget.|Reuters tutorial: step 4]]
