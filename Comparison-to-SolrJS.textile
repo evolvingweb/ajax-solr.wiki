@@ -6,9 +6,7 @@ SolrJS executes a separate request for each of its widgets. This is inefficient,
 
 h2. Browser support
 
-AJAX Solr supports the back button and bookmarking (using the fragment identifier). You can add a filter or change your query, and click the back button to undo your changes. If you want to save your filtered result set, you just need to bookmark the page. SolrJS doesn't do either.
-
-As of writing, "SolrJS":https://issues.apache.org/jira/browse/SOLR-1294 is not fully IE 6, IE 7, and IE 8-compatible. AJAX Solr is.
+AJAX Solr supports the back button and bookmarking (using the fragment identifier). You can add a filter or change your query, and click the back button to undo your changes. If you want to save your filtered result set, you just need to bookmark the page. As of writing, "SolrJS":https://issues.apache.org/jira/browse/SOLR-1294 is not fully IE 6, IE 7, and IE 8-compatible. AJAX Solr is.
 
 h2. Security
 
