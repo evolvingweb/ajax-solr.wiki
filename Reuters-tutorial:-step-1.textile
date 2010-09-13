@@ -46,7 +46,9 @@ AJAX Solr stores Solr parameters in a ParameterStore. In your web application, s
 <script type="text/javascript" src="../core/ParameterStore.js"></script>
 </pre>
 
-(To use another ParameterStore, see the <a href="http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractManager.html#setStore">AbstractManager#setStore</a> method and the <a href="http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html">ParameterStore</a> class.) Let's use the ParameterStore right now to build a basic query.
+(To use another ParameterStore, see the <a href="http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractManager.html#setStore">AbstractManager#setStore</a> method and the <a href="http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html">ParameterStore</a> class.)
+
+Let's use the ParameterStore right now to build a basic query.
 
 <pre>
 Manager.store.addByValue('q', 'oil');
