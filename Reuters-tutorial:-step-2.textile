@@ -85,7 +85,7 @@ To get access to the <tt>list_items</tt> theme, we'll need to include the jQuery
 <script type="text/javascript" src="../helpers/jquery/ajaxsolr.theme.js"></script>
 </pre>
 
-To get that code to run, we'll need to define the method <tt>facetLinks</tt> and its helper <tt>facetHandler</tt>:
+To get the rest of the code to run, we'll need to define the method <tt>facetLinks</tt> and its helper <tt>facetHandler</tt>:
 
 <pre>
 facetLinks: function (facet_field, facet_values) {
