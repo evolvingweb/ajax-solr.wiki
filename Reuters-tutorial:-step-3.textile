@@ -10,3 +10,30 @@ h2. Table of Contents
 * [[Step 8: Add a map widget|Reuters tutorial: step 8]]
 * [[Step 9: Add a calendar widget|Reuters tutorial: step 9]]
 * [[Step 10: Support the back button|Reuters tutorial: step 10]]
+
+AJAX Solr comes with a good jQuery pager widget, based on the "will_paginate":http://wiki.github.com/mislav/will_paginate plugin for "Ruby on Rails":http://rubyonrails.org/, so we need only override some of its properties and methods to get the functionality we want. First, add the JavaScript file for the distributed widget:
+
+<pre>
+<script type="text/javascript" src="../widgets/jquery/PagerWidget.js"></script>
+</pre>
+
+Now, add the widget to the Manager in <tt>reuters.js</tt>:
+
+<pre>
+Manager.addWidget(new AjaxSolr.PagerWidget({
+  id: 'pager',
+  target: '#pager',
+  prevLabel: '&lt;',
+  nextLabel: '&gt;',
+  innerWindow: 1,
+  renderHeader: function (perPage, offset, total) {
+    $('#pager-header').html($('<span/>').text('displaying ' + Math.min(total, offset + 1) + ' to ' + Math.min(total, offset + perPage) + ' of ' + total));
+  }
+}));
+</pre>
+
+In addition to the basic <tt>id</tt> and <tt>target</tt> properties, the pager widget exposes some of its own <a href="#">properties</a>. We implement the abstract method <tt>renderHeader</tt> to display the number of results found.
+
+In this iteration, we showed how to implement a widget by overriding an existing widget's properties. If we were adding a significant amount of functionality, we should have created a new widget, as we did with the results widget. However, in this case, we had little code to write, so overriding the pager widget's properties during instantiation makes sense.
+
+"*[What we have so far]*":http://evolvingweb.github.com/ajax-solr/examples/reuters/index.3.html
