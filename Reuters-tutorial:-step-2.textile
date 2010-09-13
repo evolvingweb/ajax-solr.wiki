@@ -27,7 +27,7 @@ And add the JavaScript files for the widget:
 <script type="text/javascript" src="widgets/ResultWidget.js"></script>
 </pre>
 
-Before we define any methods on the widget, let's add the widget to the Manager in <tt>reuters.js</tt>:
+Before we define any methods on the widget, let's add an instance of the widget to the Manager in <tt>reuters.js</tt>:
 
 <pre>
 Manager.addWidget(new AjaxSolr.ResultWidget({
