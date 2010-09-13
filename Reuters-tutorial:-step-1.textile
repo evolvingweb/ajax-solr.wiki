@@ -11,7 +11,6 @@ h2. Table of Contents
 * [[Step 9: Add a calendar widget|Reuters tutorial: step 9]]
 * [[Step 10: Support the back button|Reuters tutorial: step 10]]
 
-
 In this first iteration, we make sure we can talk to the Solr instance. AJAX Solr is JavaScript framework-agnostic; it only requires an AJAX implementation to send requests to Solr. In this example, we use <a href="#">jQuery</a>.
 
 In AJAX Solr, the Manager sends these requests, and passes the responses to each widget for handling. (The Manager behaves as the controller in a <abbr title="Model-view-controller">MVC</abbr> framework. All public calls should be performed on the manager.)
@@ -61,4 +60,6 @@ Manager.doRequest();
 
 If you're running Safari or <a href="http://www.mozilla.com/en-US/firefox/firefox.html">Firefox</a> with <a href="http://getfirebug.com/">Firebug</a>, you can open the JavaScript console and type <tt>manager.response</tt> to view the Solr response.
 
-"View iteration 1":http://evolvingweb.github.com/ajax-solr/examples/reuters/index.1.html
+"*[What we have so far]*":http://evolvingweb.github.com/ajax-solr/examples/reuters/index.1.html
+
+[[Now, let's see some results.|Reuters tutorial: step 2]]
