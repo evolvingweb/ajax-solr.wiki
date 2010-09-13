@@ -47,7 +47,7 @@ afterRequest: function () {
     var doc = this.manager.response.response.docs[i];
     $(this.target).append(AjaxSolr.theme('result', doc, AjaxSolr.theme('snippet', doc)));
   }
-}
+},
 </pre>
 
 The above empties the target HTML element and appends HTML content for each document in the Solr response. AJAX Solr provides a <tt>AjaxSolr.theme</tt> utility to separate the HTML from the JavaScript. Here is the <tt>result</tt> theme, for example:
