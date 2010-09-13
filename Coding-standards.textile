@@ -40,7 +40,7 @@ AjaxSolr.foo = 'bar';
 
 h2. Avoid Internet Explorer errors
 
-* Use an object if you need an associative array, not an object. "[source]":http://ajaxian.com/archives/javascript-associative-arrays-considered-harmful
+* Use an object if you need an associative array, not an array. "[source]":http://ajaxian.com/archives/javascript-associative-arrays-considered-harmful
 * Declare all local variables with <code>var</code> before they are used.
 * Remove trailing commas from array and object definitions.
 
