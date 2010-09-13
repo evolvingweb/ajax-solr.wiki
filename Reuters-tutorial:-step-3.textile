@@ -19,7 +19,7 @@ First, add the JavaScript file for the distributed widget:
 <script type="text/javascript" src="../../lib/widgets/jquery/PagerWidget.js"></script>
 </pre>
 
-Now, add an instance of the widget to the Manager in <tt>reuters.js</tt>:
+Now, add an instance of the widget to the Manager in "reuters.js":http://github.com/evolvingweb/ajax-solr/blob/gh-pages/examples/reuters/js/reuters.3.js:
 
 <pre>
 Manager.addWidget(new AjaxSolr.PagerWidget({
@@ -34,9 +34,9 @@ Manager.addWidget(new AjaxSolr.PagerWidget({
 }));
 </pre>
 
-In addition to the basic <tt>id</tt> and <tt>target</tt> properties, the pager widget exposes some of its own "properties":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.PagerWidget.html. We implement the abstract method <tt>renderHeader</tt> to display the number of results found.
+In addition to the basic <tt>id</tt> and <tt>target</tt> properties, "PagerWidget": http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.PagerWidget.html exposes some of its own "properties":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.PagerWidget.html#currentPage. We implement the abstract method "renderHeader":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.PagerWidget.html#renderHeader to display the number of results found.
 
-In this iteration, we showed how to implement a widget by overriding an existing widget's properties. If we were adding a significant amount of functionality, we should have created a new widget, as we did with the results widget. In this case, we had little code to write, so overriding the pager widget's properties during instantiation makes sense.
+In this iteration, we showed how to implement a widget by overriding an existing widget's properties. If we were adding a significant amount of functionality, we should have created a new widget, as we did with the results widget. In this case, we had little code to write, so overriding the pager widget's properties and implementing its abstract methods during instantiation makes sense.
 
 "*[What we have so far]*":http://evolvingweb.github.com/ajax-solr/examples/reuters/index.3.html
 
