@@ -10,3 +10,101 @@ h2. Table of Contents
 * [[Step 8: Add a map widget|Reuters tutorial: step 8]]
 * [[Step 9: Add a calendar widget|Reuters tutorial: step 9]]
 * [[Step 10: Support the back button|Reuters tutorial: step 10]]
+
+We've been through the steps for creating a new widget [[twice|Reuters tutorial: step 2]] [[now|Reuters tutorial: step 4]], so without further ado:
+
+Create a new file <tt>CurrentSearchWidget.js</tt>:
+
+<pre>
+(function ($) {
+AjaxSolr.CurrentSearchWidget = AjaxSolr.AbstractWidget.extend({
+});
+})(jQuery);
+</pre>
+
+Add the JavaScript file:
+
+<pre>
+<script type="text/javascript" src="widgets/CurrentSearchWidget.js"></script>
+</pre>
+
+And add an instance of the widget to the Manager in <tt>reuters.js</tt>:
+
+<pre>
+Manager.addWidget(new AjaxSolr.CurrentSearchWidget({
+  id: 'currentsearch',
+  target: '#selection',
+}));
+</pre>
+
+Now, let's implement <tt>afterRequest</tt> to display the current query:
+
+<pre>
+afterRequest: function () {
+  var self = this;
+  var links = [];
+
+  var q = this.manager.store.get('q').val();
+  if (q != '*:*') {
+    links.push($('<a href="#"/>').text('(x) ' + q).click(function () {
+      self.manager.store.get('q').val('*:*');
+      self.manager.doRequest(0);
+      return false;
+    }));
+  }
+  if (links.length) {
+    AjaxSolr.theme('list_items', this.target, links);
+  }
+  else {
+    $(this.target).html('<div>Viewing all documents!</div>');
+  }
+},
+</pre>
+
+The Solr instance storing the Reuters data uses "SearchHandler":http://wiki.apache.org/solr/SearchHandler as its default request handler, in which the <tt>q</tt> parameter is "mandatory":http://wiki.apache.org/solr/SearchHandler#q. If we do not wish to set a query, we must set the <tt>q</tt> parameter to <tt>&#42;:&#42;</tt>, which means "match all documents."
+
+The above <tt>afterRequest</tt> method checks if a query is set. If so, it create a link displaying the current query which, when clicked, unsets the query (by setting the <tt>q</tt> parameter to <tt>&#42;:&#42;</tt> using the ParameterStore "get":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html#get and the Parameter "val":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.Parameter.html#val API methods) and sends a request to Solr. Then, if any links were created, it displays the links. If no links were created, it displays the text "Viewing all documents!"
+
+Now, let's display the current filters. Add the following snippet before <code>if (links.length) { ...</code>:
+
+<pre>
+var fq = this.manager.store.values('fq');
+for (var i = 0, l = fq.length; i < l; i++) {
+  links.push($('<a href="#"/>').text('(x) ' + fq[i]).click(self.removeFacet(fq[i])));
+}
+</pre>
+
+And add the following method to the widget:
+
+<pre>
+removeFacet: function (facet) {
+  var self = this;
+  return function () {
+    if (self.manager.store.removeByValue('fq', facet)) {
+      self.manager.doRequest(0);
+    }
+    return false;
+  };
+}
+</pre>
+
+These additions collect all the <tt>fq</tt> parameter values using the ParameterStore "values":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html#values API method. For each parameter value, it creates a link displaying the parameter value which, when clicked, removes the parameter value (using the ParameterStore "removeByValue":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html#removeByValue API method) and sends a request to Solr. The <tt>removeFacet</tt> method is necessary to work around JavaScript closures.
+
+Lastly, let's add a link to unset the current query and remove all current filters. Add the following snippet before <code>if (links.length) { ...</code>:
+
+<pre>
+if (links.length > 1) {
+  links.unshift($('<a href="#"/>').text('remove all').click(function () {
+    self.manager.store.get('q').val('*:*');
+    self.manager.store.remove('fq');
+    self.manager.doRequest(0);
+    return false;
+  }));
+}
+</pre>
+
+If more than one link was created, it creates a link displaying the words "remove all," which, when clicked, unsets the query (as we've seen earlier), removes all <tt>fq</tt> parameters (using the ParameterStore "remove":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html#remove API method), and sends a request to Solr.
+
+"*[What we have so far]*":http://evolvingweb.github.com/ajax-solr/examples/reuters/index.5.html
+
+Now that we have filters, let's add [[a free-text widget|Reuters tutorial: step 6]] to finish the basics.
