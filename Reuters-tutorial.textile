@@ -15,6 +15,6 @@ In this tutorial, we'll go step-by-step through rebuilding the "SolrJS":http://s
 
 Before we start, we write the HTML to which the JavaScript widgets will attach themselves. In practice, this HTML will often be the non-JS version of your search interface, which you now want to improve with unobtrusive JS.
 
-"Here's what we have so far.":http://evolvingweb.github.com/ajax-solr/examples/reuters/index.0.html
+"*[What we have so far]*":http://evolvingweb.github.com/ajax-solr/examples/reuters/index.0.html
 
 [[Now, let's talk to Solr!|Reuters tutorial: step 1]]
