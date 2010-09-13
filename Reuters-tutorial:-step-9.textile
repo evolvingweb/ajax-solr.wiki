@@ -61,3 +61,30 @@ afterRequest: function () {
 
 }
 </pre>
+
+"*[What we have so far]*":http://evolvingweb.github.com/ajax-solr/examples/reuters/index.9.0.html
+
+If you click on a date in the calendar, the corresponding facet field-facet value pair will appear under "Current Selection." The facet values will probably be long and verbose. To shorten them, we must replace one line in "CurrentSearchWidget.js":http://github.com/evolvingweb/ajax-solr/blob/gh-pages/examples/reuters/widgets/CurrentSearchWidget.9.js#files:
+
+<pre>
+links.push($('<a href="#"/>').text('(x) ' + fq[i]).click(self.removeFacet(fq[i])));
+</pre>
+
+With:
+
+<pre>
+if (fq[i].match(/[\[\{]\S+ TO \S+[\]\}]/)) {
+  var field = fq[i].match(/^\w+:/)[0];
+  var value = fq[i].substr(field.length + 1, 10);
+  links.push($('<a href="#"/>').text('(x) ' + field + value).click(self.removeFacet(fq[i])));
+}
+else {
+  links.push($('<a href="#"/>').text('(x) ' + fq[i]).click(self.removeFacet(fq[i])));
+}
+</pre>
+
+Now, the facet values will be short and concise.
+
+"*[What we have so far]*":http://evolvingweb.github.com/ajax-solr/examples/reuters/index.9.html
+
+That's it for building the AJAX Solr "demo site":http://evolvingweb.github.com/ajax-solr/examples/reuters/index.html. Congrats! Let's wrap-up with some [[future work|Reuters tutorial: wrap-up]] we can do to improve the demo.
