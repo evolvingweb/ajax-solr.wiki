@@ -110,7 +110,7 @@ facetHandler: function (facet_field, facet_value) {
 },
 </pre>
 
-The above creates links for browsing by topic, organization, or exchange. Clicking a link will: reset the query and filter queries; add a filter query; and send a Solr request, setting the Solr <tt>start</tt> parameter to <tt>0</tt>. (See: "ParameterStore#remove":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html#remove, "ParameterStore#addByValue":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html#addByValue, "AbstractManager#doRequest":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractManager.html#doRequest)
+The above creates links for browsing by topic, organization, or exchange. Clicking a link will (1) reset the query and filter queries, (2) add a filter query, (3) and send a Solr request, setting the Solr <tt>start</tt> parameter to <tt>0</tt>. (See: "ParameterStore#remove":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html#remove, "ParameterStore#addByValue":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html#addByValue, "AbstractManager#doRequest":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractManager.html#doRequest)
 
 To implement the &#8200;more&#8221; link, we implement another abstract method: <tt>init</tt>. A widget's <tt>init</tt> method is called once when the Manager's <tt>init</tt> method is called. 
 
