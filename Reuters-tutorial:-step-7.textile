@@ -164,9 +164,9 @@ We now borrow some code from <tt>managers/Manager.jquery.js</tt> to send the req
 $.getJSON(this.manager.solrUrl + '?' + params.join('&') + '&wt=json&json.wrf=?', {}, callback);
 </pre>
 
-We can now do auto-completion for all facet values.
+We can now do auto-completion for all facet values!
 
-To support sending the request to Solr through a proxy, we would have borrowed more code from <tt>Manager.jquery.js</tt>. For this tutorial, we will keep things simple.
+To support sending the request through a proxy, we would have borrowed more code from <tt>Manager.jquery.js</tt>.
 
 "*[What we have so far]*":http://evolvingweb.github.com/ajax-solr/examples/reuters/index.7.html
 
