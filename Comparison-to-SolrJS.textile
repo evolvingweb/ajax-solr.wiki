@@ -14,7 +14,7 @@ SolrJS requires that your Solr instance be publicly accessible. AJAX Solr was bu
 
 h2. Solr support
 
-SolrJS doesn't provide support for Solr's "highlighting":http://wiki.apache.org/solr/HighlightingParameters or sorting parameters. AJAX Solr does. AJAX Solr supports AND and OR faceting, <tt>ex</tt> and <tt>tag</tt> "local parameters":http://wiki.apache.org/solr/SimpleFacetParameters#Tagging_and_excluding_Filters, "spatial":http://www.jteam.nl/news/spatialsolr local parameters, the <tt>facet.limit</tt> and <tt>facet.missing</tt> "facet parameters":http://wiki.apache.org/solr/SimpleFacetParameters on a global and per-field basis, and more.
+SolrJS doesn't provide support for Solr's "highlighting":http://wiki.apache.org/solr/HighlightingParameters or sorting parameters. AJAX Solr does. AJAX Solr supports AND and OR faceting, the Solr "spell check component":http://wiki.apache.org/solr/SpellCheckComponent, "spatial":http://www.jteam.nl/news/spatialsolr local parameters, <tt>ex</tt> and <tt>tag</tt> "local parameters":http://wiki.apache.org/solr/SimpleFacetParameters#Tagging_and_excluding_Filters, the <tt>facet.limit</tt> and <tt>facet.missing</tt> "facet parameters":http://wiki.apache.org/solr/SimpleFacetParameters on a global and per-field basis, and more.
 
 h2. Extensibility
 
