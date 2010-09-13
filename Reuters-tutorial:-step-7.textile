@@ -102,7 +102,7 @@ There is, actually, very little going on here specific to your understanding of 
 
 "*[What we have so far]*":http://evolvingweb.github.com/ajax-solr/examples/reuters/index.7.0.html
 
-A limitation is that it will only do auto-completion for the facet values that fall within the <tt>facet.limit</tt> for the given facet fields. For example, it will only do auto-completion for twenty of the facet values in the <tt>exchanges</tt> facet field. If we want to do auto-completion for all of its facet values, we will need to retrieve them in a separate Solr request. We can do so by modifying <tt>afterRequest</tt>:
+A limitation is that it will only do auto-completion for the facet values that fall within the <tt>facet.limit</tt> for the given facet fields. For example, it will only do auto-completion for twenty of the facet values in the <tt>exchanges</tt> facet field, because we set <tt>facet.limit</tt> to <tt>20</tt> in <tt>reuters.js</tt>. If we want to do auto-completion for all of its facet values, we will need to retrieve them in a separate Solr request. We can do so by modifying <tt>afterRequest</tt>:
 
 <pre>
 
