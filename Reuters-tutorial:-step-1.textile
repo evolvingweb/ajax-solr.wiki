@@ -45,6 +45,6 @@ To finish this iteration, check if we can talk to the Solr instance.
 Manager.doRequest();
 </pre>
 
-If you're running <a href="http://www.mozilla.com/en-US/firefox/firefox.html">Firefox</a> with <a href="http://getfirebug.com/">Firebug</a> or Safari, you can open the JavaScript console and type <tt>manager.response</tt> to view the Solr response.
+If you're running Safari or <a href="http://www.mozilla.com/en-US/firefox/firefox.html">Firefox</a> with <a href="http://getfirebug.com/">Firebug</a>, you can open the JavaScript console and type <tt>manager.response</tt> to view the Solr response.
 
 "View iteration 1":http://evolvingweb.github.com/ajax-solr/examples/reuters/index.1.html
