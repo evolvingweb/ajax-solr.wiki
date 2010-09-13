@@ -39,7 +39,7 @@ var Manager;
 
 The manager takes as a parameter either <tt>solrUrl</tt> - if talking to Solr directly - or <tt>proxyUrl</tt> - if talking to Solr through a proxy. (Usually, you want to talk to the instance through a proxy, for security. We will go over writing proxies for AJAX Solr in another tutorial. Here, we communicate with the instance directly.)
 
-AJAX Solr stores Solr parameters in a ParameterStore. In your web application, some parameters won't change, e.g. <tt>facet</tt> and <tt>facet.field</tt> parameters. These will usually be set at the same time as the Manager is initialized. Other parameters will change, e.g. the <tt>q</tt> and <tt>fq</tt> parameters. These will usually be modified by one of more widgets. We add the JS files for the ParameterStore: 
+AJAX Solr stores Solr parameters in a ParameterStore. In your web application, some parameters won't change, e.g. <tt>facet</tt> and <tt>facet.field</tt>. These will usually be set at the same time as the Manager is initialized. Other parameters will change, e.g. <tt>q</tt> and <tt>fq</tt>. These will usually be modified by one of more widgets. We add the JS files for the ParameterStore: 
 
 <pre>
 <script type="text/javascript" src="../../lib/core/Parameter.js"></script>
