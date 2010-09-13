@@ -11,10 +11,12 @@ h2. Table of Contents
 * [[Step 9: Add a calendar widget|Reuters tutorial: step 9]]
 * [[Step 10: Extra credit|Reuters tutorial: wrap-up]]
 
-In this tutorial, we'll go step-by-step through rebuilding the "SolrJS":http://solrjs.solrstuff.org/ "Reuters demo":http://solrjs.solrstuff.org/test/reuters/ with <abbr title="asynchronous JavaScript and XML ">AJAX</abbr> Solr.
+In this tutorial, we'll go step-by-step through rebuilding the <abbr title="asynchronous JavaScript and XML ">AJAX</abbr> Solr "demo site":http://evolvingweb.github.com/ajax-solr/examples/reuters/index.html.
 
 Before we start, we write the HTML to which the JavaScript widgets will attach themselves. In practice, this HTML will often be the non-JS version of your search interface, which you now want to improve with unobtrusive JS.
 
 "*[What we have so far]*":http://evolvingweb.github.com/ajax-solr/examples/reuters/index.0.html
 
 [[Now, let's talk to Solr!|Reuters tutorial: step 1]]
+
+_(Attribution: The demo site is based on the "SolrJS":http://solrjs.solrstuff.org/ "demo site":http://solrjs.solrstuff.org/test/reuters/.)_
