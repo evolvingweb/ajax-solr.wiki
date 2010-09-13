@@ -11,4 +11,42 @@ h2. Table of Contents
 * *Step 9: Add a calendar widget*
 * [[Step 10: Extra credit|Reuters tutorial: wrap-up]]
 
-Coming soon.
+Adding a calendar widget will introduce the Solr "date faceting parameters":http://wiki.apache.org/solr/SimpleFacetParameters#Date_Faceting_Parameters.
+
+First, update the Solr parameters for faceting in "reuters.js":http://github.com/evolvingweb/ajax-solr/blob/gh-pages/examples/reuters/js/reuters.9.js#files:
+
+<pre>
+var params = {
+  ...
+  'facet.date': 'date',
+  'facet.date.start': '1987-01-01T00:00:00.000Z/DAY',
+  'facet.date.end': '1987-11-31T00:00:00.000Z/DAY+1DAY',
+  'facet.date.gap': '+1DAY',
+  ...
+};
+</pre>
+
+Create a new widget, "CalendarWidget.js":http://github.com/evolvingweb/ajax-solr/blob/gh-pages/examples/reuters/widgets/CalendarWidget.js#files, inheriting from "AbstractFacetWidget":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractFacetWidget.html:
+
+<pre>
+(function ($) {
+AjaxSolr.CalendarWidget = AjaxSolr.AbstractFacetWidget.extend({
+});
+})(jQuery);
+</pre>
+
+Add the JavaScript file:
+
+<pre>
+<script type="text/javascript" src="widgets/CalendarWidget.js"></script>
+</pre>
+
+And add an instance of the widget to the Manager in "reuters.js":http://github.com/evolvingweb/ajax-solr/blob/gh-pages/examples/reuters/js/reuters.9.js#files:
+
+<pre>
+Manager.addWidget(new AjaxSolr.CalendarWidget({
+  id: 'calendar',
+  target: '#calendar',
+  field: 'date'
+}));
+</pre>
