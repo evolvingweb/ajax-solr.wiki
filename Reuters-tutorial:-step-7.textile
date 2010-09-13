@@ -11,9 +11,9 @@ h2. Table of Contents
 * [[Step 9: Add a calendar widget|Reuters tutorial: step 9]]
 * [[Step 10: Extra credit|Reuters tutorial: wrap-up]]
 
-We'll now replace the free-text widget we created in the last step with a widget that can do auto-completion on the facet values of the  <tt>topics</tt>, <tt>organizations</tt>, and <tt>exchanges</tt> facet fields. For this, we'll use the "jQuery Autocomplete plugin":http://docs.jquery.com/Plugins/Autocomplete.
+We'll now replace the free-text widget we created in the last step with a widget that can also do auto-completion on the facet values of the  <tt>topics</tt>, <tt>organizations</tt>, and <tt>exchanges</tt> facet fields. For this, we'll use the "jQuery Autocomplete plugin":http://docs.jquery.com/Plugins/Autocomplete.
 
-Create a new widget, <tt>AutocompleteWidget.js</tt>, inheriting from AbstractFacetWidget:
+Create a new widget, "AutocompleteWidget.js":http://github.com/evolvingweb/ajax-solr/blob/gh-pages/examples/reuters/widgets/AutocompleteWidget.js#files, inheriting from "AbstractFacetWidget":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractFacetWidget.html:
 
 <pre>
 (function ($) {
@@ -22,7 +22,7 @@ AjaxSolr.AutocompleteWidget = AjaxSolr.AbstractFacetWidget.extend({
 })(jQuery);
 </pre>
 
-In <tt>index.html</tt>, replace:
+In "index.html":http://github.com/evolvingweb/ajax-solr/blob/gh-pages/examples/reuters/index.7.html#files, replace:
 
 <pre>
 <script type="text/javascript" src="widgets/TextWidget.js"></script>
@@ -36,7 +36,7 @@ With:
 <script type="text/javascript" src="widgets/AutocompleteWidget.js"></script>
 </pre>
 
-And, in <tt>reuters.js</tt>, replace:
+And, in "reuters.js":http://github.com/evolvingweb/ajax-solr/blob/gh-pages/examples/reuters/js/reuters.7.js#files, replace:
 
 <pre>
 Manager.addWidget(new AjaxSolr.TextWidget({
@@ -91,7 +91,8 @@ afterRequest: function () {
     }
   }).bind('keydown', function(e) {
     if (self.requestSent === false && e.which == 13) {
-      if (self.add($(this).val())) {
+      var value = $(this).val();
+      if (value && self.add(value)) {
         self.manager.doRequest(0);
       }
     }
@@ -99,13 +100,13 @@ afterRequest: function () {
 }
 </pre>
 
-There is, actually, very little going on here specific to your understanding of AJAX Solr. We are again using the ParameterStore "addByValue":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html#addByValue and "add":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html#add API methods, as we did in the [[results widget|Reuters tutorial: step 2]] and [[free-text widget|Reuters tutorial: step 6]], respectively. The rest is jQuery Autocomplete plugin implementation.
+There is actually very little going on here specific to your understanding of AJAX Solr. We are again using the ParameterStore "addByValue":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html#addByValue and "add":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html#add API methods, as we did in the [[results|Reuters tutorial: step 2]] and [[free-text|Reuters tutorial: step 6]] widgets, respectively. The rest is jQuery Autocomplete plugin implementation.
 
 "*[What we have so far]*":http://evolvingweb.github.com/ajax-solr/examples/reuters/index.7.0.html
 
-A limitation is that it will only do auto-completion for the facet values that fall within the <tt>facet.limit</tt> for the given facet fields. For example, it will only do auto-completion for twenty of the facet values in the <tt>exchanges</tt> facet field, because we set <tt>facet.limit</tt> to <tt>20</tt> in <tt>reuters.js</tt>. If we want to do auto-completion for all facet values, we will need to retrieve them in a separate Solr request. (In the next release of Solr, "Solr 1.5":https://issues.apache.org/jira/browse/SOLR-1351, we will be able to retrieve everything in a single request.)
+A limitation is that it will only do auto-completion for the facet values that fall within the <tt>facet.limit</tt> for the given facet fields. For example, it will only do auto-completion for twenty of the facet values in the <tt>exchanges</tt> facet field, because we set <tt>facet.limit</tt> to <tt>20</tt> in "reuters.js":http://github.com/evolvingweb/ajax-solr/blob/gh-pages/examples/reuters/js/reuters.7.js#files. If we want to do auto-completion for all facet values, we will need to retrieve them in a separate Solr request. (In the next release of Solr, "Solr 1.5":https://issues.apache.org/jira/browse/SOLR-1351, we will be able to retrieve everything in a single request.)
 
-First, wrap the code after <code>var self = this;</code> in a callback function, replacing all occurrences of <tt>this</tt> with <tt>self</tt>, because <tt>this</tt> will not refer to the widget instance inside the callback function. Then, replace all occurrences of <tt>this.manager.response</tt> with <tt>response</tt>. The callback function will take <tt>response</tt> as an argument, which will contain the Solr response we will request in a moment. 
+First, wrap the code after <code>var self = this;</code> in a callback function, replacing all occurrences of <tt>this</tt>, in which <tt>this</tt> refers to the widget, with <tt>self</tt>, because <tt>this</tt> will not refer to the widget instance inside the callback function. Then, replace all occurrences of <tt>this.manager.response</tt> with <tt>response</tt>. The callback function will take <tt>response</tt> as an argument, which will contain the Solr response we will request in a moment. 
 
 <pre>
 afterRequest: function () {
@@ -138,7 +139,8 @@ afterRequest: function () {
       }
     }).bind('keydown', function(e) {
       if (self.requestSent === false && e.which == 13) {
-        if (self.add($(self).val())) {
+        var value = $(this).val();
+        if (value && self.add(value)) {
           self.manager.doRequest(0);
         }
       }
@@ -156,9 +158,9 @@ for (var i = 0; i < this.fields.length; i++) {
 }
 </pre>
 
-These parameters should be familiar; they are a subset of the parameters we set in <tt>reuters.js</tt>, with an important difference - we've set <tt>facet.limit</tt> to a negative value, so that Solr returns all facet values.
+These parameters should be familiar; they are a subset of the parameters we set in "reuters.js":http://github.com/evolvingweb/ajax-solr/blob/gh-pages/examples/reuters/js/reuters.7.js#files, with an important difference - we've set <tt>facet.limit</tt> to a negative value, so that Solr returns all facet values.
 
-We now borrow some code from <tt>managers/Manager.jquery.js</tt> to send the request to Solr:
+We now borrow some code from "managers/Manager.jquery.js":http://github.com/evolvingweb/ajax-solr/blob/master/managers/Manager.jquery.js#files to send the request to Solr:
 
 <pre>
 $.getJSON(this.manager.solrUrl + '?' + params.join('&') + '&wt=json&json.wrf=?', {}, callback);
@@ -166,7 +168,7 @@ $.getJSON(this.manager.solrUrl + '?' + params.join('&') + '&wt=json&json.wrf=?',
 
 We can now do auto-completion for all facet values!
 
-To support sending the request through a proxy, we would have borrowed more code from <tt>Manager.jquery.js</tt>.
+To support sending the request through a proxy, we would have borrowed more code from "Manager.jquery.js":http://github.com/evolvingweb/ajax-solr/blob/master/managers/Manager.jquery.js#files.
 
 "*[What we have so far]*":http://evolvingweb.github.com/ajax-solr/examples/reuters/index.7.html
 
