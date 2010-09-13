@@ -2,7 +2,7 @@ AJAX Solr is a natural advancement of "SolrJS":http://solrjs.solrstuff.org/, a J
 
 h2. Efficiency
 
-SolrJS executes a separate request for each of its widgets. This is inefficient, as you may have many widgets for faceting on date, language, location, price, category, etc. and at least one widget for displaying results. AJAX Solr performs a single AJAX request. It can do this, because Solr can return the result set and the data for all facets in a single query.
+SolrJS executes a separate request for each of its widgets. This is inefficient, as you may have many widgets for faceting on date, language, location, price, category, etc. and at least one widget for displaying results. AJAX Solr performs a single AJAX request.
 
 h2. Browser support
 
