@@ -110,3 +110,5 @@ self.clickHandler(facet)
 <tt>clickHandler</tt> is one of the convenient functions provided by <tt>AbstractFacetWidget</tt>. It attempts to add a <tt>fq</tt> parameter corresponding to the widget's facet field and the given facet value; if successful, it sends a request to Solr. For a full list of functions defined by <tt>AbstractFacetWidget</tt>, see the "documentation":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractFacetWidget.html.
 
 "*[What we have so far]*":http://evolvingweb.github.com/ajax-solr/examples/reuters/index.4.html
+
+Now that we're adding <tt>fq</tt> parameters, it would be nice to [[Step 5: display the current filters|Reuters tutorial: step 5]].
