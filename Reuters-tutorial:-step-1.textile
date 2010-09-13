@@ -54,7 +54,7 @@ Let's use the ParameterStore "addByValue":http://evolvingweb.github.com/ajax-sol
 Manager.store.addByValue('q', 'oil');
 </pre>
 
-To finish this iteration, check if we can talk to the Solr instance using the AbstractManager "doRequest":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractManager.html#doRequest API method:
+To finish this iteration, check if we can talk to Solr using the AbstractManager "doRequest":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractManager.html#doRequest API method:
 
 <pre>
 Manager.doRequest();
