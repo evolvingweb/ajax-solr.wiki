@@ -13,7 +13,7 @@ h2. Table of Contents
 
 We've been through the steps for creating a new widget [[twice|Reuters tutorial: step 2]] [[now|Reuters tutorial: step 4]], so without further ado:
 
-Create a new widget <tt>CurrentSearchWidget.js</tt>:
+Create a new widget "CurrentSearchWidget.js":http://github.com/evolvingweb/ajax-solr/blob/gh-pages/examples/reuters/widgets/CurrentSearchWidget.js#files:
 
 <pre>
 (function ($) {
@@ -28,7 +28,7 @@ Add the JavaScript file:
 <script type="text/javascript" src="widgets/CurrentSearchWidget.js"></script>
 </pre>
 
-And add an instance of the widget to the Manager in <tt>reuters.js</tt>:
+And add an instance of the widget to the Manager in "reuters.js":http://github.com/evolvingweb/ajax-solr/blob/gh-pages/examples/reuters/js/reuters.5.js#files:
 
 <pre>
 Manager.addWidget(new AjaxSolr.CurrentSearchWidget({
@@ -48,6 +48,7 @@ afterRequest: function () {
   for (var i = 0, l = fq.length; i < l; i++) {
     links.push($('<a href="#"/>').text('(x) ' + fq[i]).click(self.removeFacet(fq[i])));
   }
+
   if (links.length) {
     AjaxSolr.theme('list_items', this.target, links);
   }
@@ -67,7 +68,9 @@ removeFacet: function (facet) {
 }
 </pre>
 
-The above <tt>afterRequest</tt> method collects all the <tt>fq</tt> parameter values using the ParameterStore "values":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html#values API method. For each parameter value, it creates a link displaying the parameter value which, when clicked, removes the parameter value (using the ParameterStore "removeByValue":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html#removeByValue API method) and sends a request to Solr. (The <tt>removeFacet</tt> method is necessary to work around JavaScript closures.) If any links were created in this manner, it displays the links. If no links were created, it displays the text "Viewing all documents!"
+The above <tt>afterRequest</tt> method collects all the <tt>fq</tt> parameter values using the ParameterStore "values":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html#values API method. For each parameter value, it creates a link displaying the parameter value which, when clicked, removes the parameter value (using the ParameterStore "removeByValue":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html#removeByValue API method) and sends a request to Solr. If any links were created, it displays the links. If no links were created, it displays the text "Viewing all documents!"
+
+(The <tt>removeFacet</tt> method is necessary to work around JavaScript closures.)
 
 Lastly, let's add a link to remove all current filters. Add the following snippet before <code>if (links.length) { ...</code>:
 
