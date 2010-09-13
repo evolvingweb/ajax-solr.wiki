@@ -79,13 +79,13 @@ items.concat(this.facetLinks(doc.exchanges));
 AjaxSolr.theme('list_items', 'links_' + doc.id, items);
 </pre>
 
-To get that code to run, we'll need to include the jQuery theme file distributed with AJAX Solr:
+To get access to the <tt>list_items</tt> theme function, we'll need to include the jQuery theme file distributed with AJAX Solr:
 
 <pre>
 <script type="text/javascript" src="../helpers/jquery/ajaxsolr.theme.js"></script>
 </pre>
 
-And we'll need to define the method <tt>facetLinks</tt> and its helper <tt>facetHandler</tt>:
+To get that code to run, we'll need to define the method <tt>facetLinks</tt> and its helper <tt>facetHandler</tt>:
 
 <pre>
 facetLinks: function (facet_field, facet_values) {
@@ -146,4 +146,4 @@ beforeRequest: function () {
 
 "*[What we have so far]*":http://evolvingweb.github.com/ajax-solr/examples/reuters/index.2.html
 
-In this iteration, we wrote a results widget. We described how to define a widget and add it to the manager; introduced two widget properties &ndash; <tt>id</tt> and <tt>target</tt> &ndash; and three abstract methods &ndash; <tt>init</tt>, <tt>beforeRequest</tt>, and <tt>afterRequest</tt> &ndash; all inherited from <tt>AbstractWidget</tt>; used the ParameterStore <a href="#">remove</a> and <a href="#">addByValue</a> API methods; and used the <tt>AjaxSolr.theme</tt> utility.
+In this iteration, we wrote a results widget. We described how to define a widget and add it to the manager; introduced two widget properties - <tt>id</tt> and <tt>target</tt> - and three abstract methods - <tt>init</tt>, <tt>beforeRequest</tt>, and <tt>afterRequest</tt> - all inherited from <tt>AbstractWidget</tt>; used the ParameterStore <a href="#">remove</a> and <a href="#">addByValue</a> API methods; and used the <tt>AjaxSolr.theme</tt> utility.
