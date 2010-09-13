@@ -6,8 +6,7 @@ AJAX Solr began as a fork of "SolrJS":http://solrjs.solrstuff.org/ by Matthias E
 
 h2. Useful Links
 
-* "Project page":http://evolvingweb.github.com/ajax-solr
-* "Git repository":http://github.com/evolvingweb/ajax-solr
 * "Documentation":http://evolvingweb.github.com/ajax-solr/docs/index.html
 * [[Coding standards]]
 * [[Comparison to SolrJS]]
+* "Git repository":http://github.com/evolvingweb/ajax-solr
