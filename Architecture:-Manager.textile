@@ -28,7 +28,7 @@ Manager.addWidget(new AjaxSolr.AbstractWidget({
 }));
 </pre>
 
-Once these are attached, the Manager's "init":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractManager.html#init method is typically called, to initialize AJAX Solr. <tt>init</tt> also calls the <tt>init</tt> methods of the ParameterStore and widgets:
+Once these are attached, the Manager's "init":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractManager.html#init method is typically called, to initialize AJAX Solr. This method calls the <tt>init</tt> methods of the ParameterStore and widgets:
 
 <pre>
 Manager.init();
