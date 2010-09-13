@@ -36,9 +36,10 @@ AjaxSolr.CountryCodeWidget = AjaxSolr.AbstractFacetWidget.extend({
 })(jQuery);
 </pre>
 
-Add the JavaScript file:
+Add the JavaScript files (we also need some additional theme functions provided by AJAX Solr):
 
 <pre>
+<script type="text/javascript" src="../../lib/helpers/ajaxsolr.theme.js"></script>
 <script type="text/javascript" src="widgets/CountryCodeWidget.js"></script>
 </pre>
 
@@ -66,3 +67,7 @@ $.fn.showIf = function (condition) {
 </pre>
 
 Now, we're ready to implement <tt>afterRequest</tt>:
+
+<pre>
+
+</pre>
