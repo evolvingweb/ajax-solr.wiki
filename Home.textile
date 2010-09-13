@@ -6,7 +6,7 @@ AJAX Solr began as a fork of "SolrJS":http://solrjs.solrstuff.org/ by Matthias E
 
 h2. Tutorials
 
-* [[How to implement the SolrJS Reuters demo from the ground up|Reuters tutorial]]
+* [[How to implement the demo site from the ground up|Reuters tutorial]]
 
 h2. Links
 
