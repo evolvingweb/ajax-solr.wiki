@@ -32,7 +32,7 @@ In the widgets we've written for AJAX Solr, we separate the HTML from the JavaSc
 
 h2. Clean code
 
-We work hard to ensure that AJAX Solr is <abbrev title="Don't Repeat Yourself">DRY</abbrev>-er, more loosely coupled, and easier to read than SolrJS. Consider this example:
+We work hard to ensure that AJAX Solr is <abbrev title="Don't Repeat Yourself">DRY</abbrev>-er, more loosely coupled, and easier to read than SolrJS. Consider this quick example:
 
 Widget inheritance in SolrJS:
 
