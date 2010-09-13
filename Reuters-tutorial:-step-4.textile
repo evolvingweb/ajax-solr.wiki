@@ -107,7 +107,7 @@ this.manager.response.facet_counts.facet_fields[this.field]
 self.clickHandler(facet)
 </pre>
 
-"clickHandler":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractFacetWidget.html#clickHandler is one of the convenient functions provided by AbstractFacetWidget. It attempts to add a <tt>fq</tt> parameter corresponding to the widget's facet field and the given facet value; if successful, it sends a request to Solr. For a full list of functions defined by AbstractFacetWidget, see the "documentation":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractFacetWidget.html.
+"clickHandler":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractFacetWidget.html#clickHandler is one of the convenient functions provided by AbstractFacetWidget. It tries to add a <tt>fq</tt> parameter corresponding to the widget's facet field and the given facet value; if successful, it sends a request to Solr. For a full list of functions defined by AbstractFacetWidget, see the "documentation":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractFacetWidget.html.
 
 "*[What we have so far]*":http://evolvingweb.github.com/ajax-solr/examples/reuters/index.4.html
 
