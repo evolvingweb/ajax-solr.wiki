@@ -103,7 +103,7 @@ There is, actually, very little going on here specific to your understanding of 
 
 "*[What we have so far]*":http://evolvingweb.github.com/ajax-solr/examples/reuters/index.7.0.html
 
-A limitation is that it will only do auto-completion for the facet values that fall within the <tt>facet.limit</tt> for the given facet fields. For example, it will only do auto-completion for twenty of the facet values in the <tt>exchanges</tt> facet field, because we set <tt>facet.limit</tt> to <tt>20</tt> in <tt>reuters.js</tt>. If we want to do auto-completion for all facet values, we will need to retrieve them in a separate Solr request.
+A limitation is that it will only do auto-completion for the facet values that fall within the <tt>facet.limit</tt> for the given facet fields. For example, it will only do auto-completion for twenty of the facet values in the <tt>exchanges</tt> facet field, because we set <tt>facet.limit</tt> to <tt>20</tt> in <tt>reuters.js</tt>. If we want to do auto-completion for all facet values, we will need to retrieve them in a separate Solr request. (In "Solr 1.5":https://issues.apache.org/jira/browse/SOLR-1351, we will be able to retrieve everything in a single request.)
 
 First, wrap the code after <code>var self = this;</code> in a callback function, replacing all occurrences of <tt>this</tt> with <tt>self</tt>, because <tt>this</tt> will not refer to the widget instance inside the callback function. Then, replace all occurrences of <tt>this.manager.response</tt> with <tt>response</tt>. The callback function will take <tt>response</tt> as an argument, which will contain the Solr response we will request in a moment. 
 
