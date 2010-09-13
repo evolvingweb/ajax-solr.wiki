@@ -10,3 +10,13 @@ Widgets inspect the JSON response retrieved from Solr by the Manager and update 
 "AbstractWidget":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractWidget.html is the base class from which all other widgets inherit. Every widget takes a required <tt>id</tt>, to identify the widget, and an optional <tt>target</tt>. <tt>target</tt> is usually the CSS selector for the HTML element that the widget updates after each Solr request.
 
 "AbstractWidget":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractWidget.html defines three abstract methods: <tt>init</tt>, called by the Manager's "init":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractWidget.html#init method, performs one-time initializations; <tt>beforeRequest</tt> is called by the Manager's "doRequest":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractWidget.html#beforeRequest method before the request is sent to Solr; and <tt>afterRequest</tt> is called by the Manager's "handleResponse":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractWidget.html#handleResponse method after a response is received from Solr.
+
+AJAX Solr defines abstract widgets to get you started writing your own widgets. To benefit from the convenient functions contained in these widgets, you need only write a new widget "inheriting":http://wiki.github.com/evolvingweb/ajax-solr/architectural-overview#inheritance from one of these widgets.
+
+These abstract widgets include:
+
+* "AbstractFacetWidget":http://github.com/evolvingweb/ajax-solr/blob/master/core/AbstractFacetWidget.js for widgets that manipulate the <tt>fq</tt> parameter
+* "AbstractTextWidget":http://github.com/evolvingweb/ajax-solr/blob/master/core/AbstractTextWidget.js for widgets that manipulate the <tt>q</tt> parameter
+* "AbstractSpellcheckWidget":http://github.com/evolvingweb/ajax-solr/blob/master/core/AbstractSpellcheckWidget.js for widgets that handle the spellcheck data in the Solr response
+* "AbstractSpatialWidget":http://github.com/evolvingweb/ajax-solr/blob/master/core/AbstractSpatialWidget.js for widgets that manipulate the "Spatial Solr":http://www.jteam.nl/news/spatialsolr local parameters
+* "PagerWidget":http://github.com/evolvingweb/ajax-solr/blob/master/widgets/jquery/PagerWidget.js for widgets that perform pagination (jQuery-only)
