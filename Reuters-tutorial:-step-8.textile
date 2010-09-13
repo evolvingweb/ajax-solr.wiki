@@ -144,3 +144,5 @@ for (var value in maps) {
 The above code has almost nothing to do with AJAX Solr. I include it only to show that it is very easy to create fancy visualizations with AJAX Solr. Congrats, you now have a map widget!
 
 "*[What we have so far]*":http://evolvingweb.github.com/ajax-solr/examples/reuters/index.8.html
+
+[[Show me something else fancy.|Reuters tutorial: step 9]]
