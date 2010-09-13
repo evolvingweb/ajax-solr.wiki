@@ -9,7 +9,7 @@ h2. Table of Contents
 * [[Step 7: Add an autocomplete widget|Reuters tutorial: step 7]]
 * [[Step 8: Add a map widget|Reuters tutorial: step 8]]
 * [[Step 9: Add a calendar widget|Reuters tutorial: step 9]]
-* [[Step 10: Support the back button|Reuters tutorial: step 10]]
+* [[Step 10: Extra credit|Reuters tutorial: wrap-up]]
 
 AJAX Solr comes with a good jQuery pager widget, based on the "will_paginate":http://wiki.github.com/mislav/will_paginate plugin for "Ruby on Rails":http://rubyonrails.org/, so we need only override some of its properties and methods to get the functionality we want.
 
