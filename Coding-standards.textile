@@ -6,7 +6,7 @@ Also:
 
 h2. Wrap  <code>$</code> and global vars
 
-If you want to use jQuery's <code>$</code> variable, wrap your code like so:
+If you want to use jQuery's <code>$</code> variable, wrap your code like this:
 
 <pre>
 <code>
