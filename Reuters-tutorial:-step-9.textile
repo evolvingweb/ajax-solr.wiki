@@ -20,7 +20,7 @@ var params = {
   ...
   'facet.date': 'date',
   'facet.date.start': '1987-01-01T00:00:00.000Z/DAY',
-  'facet.date.end': '1987-11-30T00:00:00.000Z/DAY+1DAY',
+  'facet.date.end': '1987-12-31T00:00:00.000Z/DAY+1DAY',
   'facet.date.gap': '+1DAY',
   ...
 };
