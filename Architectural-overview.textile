@@ -63,7 +63,7 @@ AjaxSolr.ChildClass = AjaxSolr.ParentClass.extend({
 });
 </pre>
 
-If you are not adding a significant amount of functionality to a parent widget, instead of creating a new widget class, you may instead choose to override or add to the parent widget’s properties during initialization:
+If you are not adding a significant amount of functionality to a parent widget, instead of creating a new widget class, you may choose to override or add to the parent widget’s properties and methods during initialization:
 
 <pre>
 Manager.addWidget(new AjaxSolr.PagerWidget({
