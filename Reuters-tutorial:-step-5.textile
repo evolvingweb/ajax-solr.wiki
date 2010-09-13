@@ -13,7 +13,7 @@ h2. Table of Contents
 
 We've been through the steps for creating a new widget [[twice|Reuters tutorial: step 2]] [[now|Reuters tutorial: step 4]], so without further ado:
 
-Create a new file <tt>CurrentSearchWidget.js</tt>:
+Create a new widget <tt>CurrentSearchWidget.js</tt>:
 
 <pre>
 (function ($) {
