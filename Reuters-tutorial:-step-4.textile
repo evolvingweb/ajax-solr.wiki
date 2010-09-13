@@ -10,3 +10,103 @@ h2. Table of Contents
 * [[Step 8: Add a map widget|Reuters tutorial: step 8]]
 * [[Step 9: Add a calendar widget|Reuters tutorial: step 9]]
 * [[Step 10: Support the back button|Reuters tutorial: step 10]]
+
+Let's add some tag clouds for each of the topics, organizations, and exchanges facet fields.
+
+First, add the Solr parameters for faceting:
+
+<pre>
+var params = {
+  facet: true,
+  'facet.field': [ 'topics', 'organisations', 'exchanges' ],
+  'facet.limit': 20,
+  'facet.mincount': 1,
+  'f.topics.facet.limit': 50,
+  'json.nl': 'map',
+};
+for (var name in params) {
+  Manager.store.addByValue(name, params[name]);
+}
+</pre>
+
+Setting <tt>json.nl</tt> to <tt>map</tt> will simplify the widget's code, but it is not necessary.
+
+Create a new widget, <tt>TagcloudWidget.js</tt>, inheriting from <tt>AbstractFacetWidget</tt>:
+
+<pre>
+(function ($) {
+AjaxSolr.TagcloudWidget = AjaxSolr.AbstractFacetWidget.extend({
+});
+})(jQuery);
+</pre>
+
+And add the JavaScript files:
+
+<pre>
+<script type="text/javascript" src="../core/AbstractFacetWidget.js"></script>
+<script type="text/javascript" src="widgets/TagcloudWidget.js"></script>
+</pre>
+
+<tt>AbstractFacetWidget</tt> provides many convenient functions specific to faceting widgets, but you may alternatively inherit from <tt>AbstractWidget</tt> if you choose not to use those functions.
+
+Now, add three widget instances, one for each facet field, to the Manager in <tt>reuters.js</tt>:
+
+<pre>
+var fields = [ 'topics', 'organisations', 'exchanges' ];
+for (var i = 0, l = fields.length; i < l; i++) {
+  Manager.addWidget(new AjaxSolr.TagcloudWidget({
+    id: fields[i],
+    target: '#' + fields[i],
+    field: fields[i]
+  }));
+}
+</pre>
+
+Any widget inheriting from <tt>AbstractFacetWidget</tt> takes a required <tt>field</tt> property, identifying the facet field the widget will handle. Note that, in our example, the <tt>target</tt> HTML element is conveniently named after the Solr field. This may not be the case in your application; set your <tt>field</tt> property accordingly.
+
+Now, let's implement the abstract method <tt>afterRequest</tt>, as we did for the <tt>ResultWidget</tt>:
+
+<pre>
+afterRequest: function () {
+  if (this.manager.response.facet_counts.facet_fields[this.field] === undefined) {
+    $(this.target).html(AjaxSolr.theme('no_items_found'));
+    return;
+  }
+
+  var maxCount = 0;
+  var objectedItems = [];
+  for (var facet in this.manager.response.facet_counts.facet_fields[this.field]) {
+    var count = parseInt(this.manager.response.facet_counts.facet_fields[this.field][facet]);
+    if (count > maxCount) {
+      maxCount = count;
+    }
+    objectedItems.push({ facet: facet, count: count });
+  }
+  objectedItems.sort(function (a, b) {
+    return a.facet < b.facet ? -1 : 1;
+  });
+
+  var self = this;
+  $(this.target).empty();
+  for (var i = 0, l = objectedItems.length; i < l; i++) {
+    var facet = objectedItems[i].facet;
+    $(this.target).append(AjaxSolr.theme('tag', facet, parseInt(objectedItems[i].count / maxCount * 10), self.clickHandler(facet)));
+  }
+}
+</pre>
+
+There's a lot going on here, but only two snippets have to do with AJAX Solr:
+
+<pre>
+this.manager.response.facet_counts.facet_fields[this.field]
+</pre>
+
+<tt>this.manager.response</tt> should be familiar from the <tt>ResultWidget</tt> in [[Step 2|Reuters tutorial: step 2]]. <tt>this.field</tt> is the <tt>field</tt> property we set when adding the widget instance to the manager. So, in this snippet, we are inspecting the facet data for that field in the Solr response. The other snippet of interest is:
+
+<pre>
+self.clickHandler(facet)
+</pre>
+
+<tt>clickHandler</tt> is one of the convenient functions provided by <tt>AbstractFacetWidget</tt>. It attempts to add a <tt>fq</tt> parameter corresponding to the widget's facet field and the given facet value; if successful, it sends a request to Solr. For a full list of functions defined by <tt>AbstractFacetWidget</tt>, see the "documentation":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractFacetWidget.html.
+
+"*[What we have so far]*":http://evolvingweb.github.com/ajax-solr/examples/reuters/index.4.html
