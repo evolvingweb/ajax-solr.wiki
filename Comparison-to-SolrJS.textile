@@ -14,15 +14,15 @@ SolrJS requires that your Solr instance be publicly accessible. AJAX Solr was bu
 
 h2. Solr support
 
-SolrJS doesn't provide support for Solr's "highlighting":http://wiki.apache.org/solr/HighlightingParameters or sorting parameters. AJAX Solr does. AJAX Solr supports the Solr "spell check component":http://wiki.apache.org/solr/SpellCheckComponent, "spatial":http://www.jteam.nl/news/spatialsolr local parameters, "local parameters":http://wiki.apache.org/solr/SimpleFacetParameters#Tagging_and_excluding_Filters, "facet parameters":http://wiki.apache.org/solr/SimpleFacetParameters on a global and per-field basis, and more.
+SolrJS doesn't provide support for Solr's "highlighting":http://wiki.apache.org/solr/HighlightingParameters or sorting parameters, among others. AJAX Solr supports all features of Solr, including "spell check":http://wiki.apache.org/solr/SpellCheckComponent, "spatial":http://www.jteam.nl/news/spatialsolr local parameters, "local parameters":http://wiki.apache.org/solr/SimpleFacetParameters#Tagging_and_excluding_Filters, "facet parameters":http://wiki.apache.org/solr/SimpleFacetParameters on both global and per-field bases, and more.
 
-h2. Extensibility
+h2. Simplicity
 
-SolrJS defines some hooks for modifying a widget's behaviour. AJAX Solr adds <code>beforeRequest</code> and <code>afterRequest</code>, which allow you to customize what happens while the AJAX request is being performed, e.g. replace the result set with a loading spinner.
+In SolrJS, the management of Solr parameters is split between the manager and its widgets. In AJAX Solr, the management of Solr parameters is unified in the "ParameterStore":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html, which provides a rich API for getting, setting, and removing Solr parameters. In SolrJS, the AbstractWidget, from which all widgets inherit, defines many methods which may not apply to your inheriting widgets. In AJAX Solr, the "AbstractWidget":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractWidget.html defines only three abstract methods: <tt>init</tt>, which is run once when AJAX Solr is initialized, <tt>beforeRequest</tt>, which is run before every request to Solr, and <tt>afterRequest</tt> which is run after every request to Solr.
 
-h2. Library API 
+h2. Richer API
 
-SolrJS's functions for selecting/unselecting filters require that you pass in the full list of selected filters. AJAX Solr's functions just require that you pass in the filter that you want to add or remove from the list of selected filters. In other words, with AJAX Solr, you don't need to know the state of the current list of selected filters; you just add/remove what you want.
+In addition to the "ParameterStore":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html mentioned above, AJAX Solr comes with "AbstractFacetWidget":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractFacetWidget.html, which defines many convenient methods useful to faceting widgets, "AbstractTextWidget":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractTextWidget.html, which does the same for free-text widgets, "PagerWidget":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.PagerWidget.html, a pagination widget which works out-of-the-box, and "more":http://evolvingweb.github.com/ajax-solr/docs/index.html.
 
 h2. Isolation of logic from presentation
 
@@ -30,13 +30,13 @@ In the widgets we've written for AJAX Solr, we separate the HTML from the JavaSc
 
 h2. Clean code
 
-We work hard to ensure that AJAX Solr is <abbrev title="Don't Repeat Yourself">DRY</abbrev>-er, more loosely coupled, and easier to read than SolrJS. Consider this quick example:
+We work hard to ensure that AJAX Solr is <abbrev title="Don't Repeat Yourself">DRY</abbrev>-er, more loosely coupled, and easier to read than SolrJS. Consider this common example:
 
 Widget inheritance in SolrJS:
 
 <pre>
 <code>
-    jQuery.solrjs.AbstractClientSideWidget = jQuery.solrjs.createClass ("AbstractWidget", {
+    jQuery.solrjs.AbstractClientSideWidget = jQuery.solrjs.createClass('AbstractWidget', {
       /* key/value pairs */
     });
 </code>
