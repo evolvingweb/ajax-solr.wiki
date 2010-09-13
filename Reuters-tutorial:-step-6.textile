@@ -10,3 +10,44 @@ h2. Table of Contents
 * [[Step 8: Add a map widget|Reuters tutorial: step 8]]
 * [[Step 9: Add a calendar widget|Reuters tutorial: step 9]]
 * [[Step 10: Support the back button|Reuters tutorial: step 10]]
+
+Thanks to the last step, we're displaying the value of the <tt>q</tt> parameter, which we set to "oil" in [[step 1|Reuters tutorial: step 1]]. Let's now allow the user to change the value of that parameter.
+
+First, remove the code that set the query to "oil" in <tt>reuters.js</tt>:
+
+<pre>
+Manager.store.addByValue('q', 'oil');
+</pre>
+
+Create a new widget, <tt>TextWidget</tt>, inheriting from AbstractTextWidget:
+
+<pre>
+(function ($) {
+AjaxSolr.TextWidget = AjaxSolr.AbstractTextWidget.extend({
+});
+})(jQuery);
+</pre>
+
+And add the JavaScript files:
+
+<pre>
+<script type="text/javascript" src="../../lib/core/AbstractTextWidget.js"></script>
+<script type="text/javascript" src="widgets/TextWidget.js"></script>
+</pre>
+
+AbstractFacetWidget provides many convenient functions specific to free-text widgets, but you may alternatively inherit from AbstractWidget if you choose not to use those functions.
+
+Now, add an instance of the widget to the Manager in <tt>reuters.js</tt>:
+
+<pre>
+Manager.addWidget(new AjaxSolr.TextWidget({
+  id: 'text',
+  target: '#search'
+}));
+</pre>
+
+Let’s implement the abstract method <tt>afterRequest</tt>, which should be familiar now:
+
+<pre>
+
+</pre>
