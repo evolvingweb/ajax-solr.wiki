@@ -55,7 +55,7 @@ h2. Theming
 
 h2. Inheritance
 
-Programmers can easily take an existing widget and extend its functionality by writing a new widget class that inherits from the existing widget class. To inherit from any class in the <tt>AjaxSolr</tt> namespace, write:
+You can easily take an existing widget and extend its functionality by writing a new widget class that inherits from the existing widget class. To inherit from any class in the <tt>AjaxSolr</tt> namespace, write:
 
 <pre>
 AjaxSolr.ChildWidget = AjaxSolr.ParentWidget.extend({
