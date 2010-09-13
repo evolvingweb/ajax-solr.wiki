@@ -7,7 +7,7 @@ h2. Table of Contents
 * [[Widgets|Architecture: Widgets]]
 * [[Theming|Architecture: Theming]]
 
-h3. Inheritance
+h2. Inheritance
 
 You can easily take an existing class and extend its functionality by writing a new class that inherits from the existing class. To inherit from any class in the <tt>AjaxSolr</tt> namespace, write:
 
@@ -31,7 +31,7 @@ Manager.addWidget(new AjaxSolr.PagerWidget({
 }));
 </pre>
 
-h3. File hierarchy
+h2. File hierarchy
 
 * "core/":http://github.com/evolvingweb/ajax-solr/tree/master/core/ includes all framework-agnostic managers, parameter stores, and abstract widgets.
 * "managers/":http://github.com/evolvingweb/ajax-solr/tree/master/managers/ includes all framework-specific managers.
