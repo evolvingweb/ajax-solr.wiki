@@ -11,9 +11,9 @@ h2. Table of Contents
 * [[Step 9: Add a calendar widget|Reuters tutorial: step 9]]
 * [[Step 10: Extra credit|Reuters tutorial: wrap-up]]
 
-We want to allow the user to explore the Reuters business news by place of origin. In a first stage, we will allow the user to use the facet data for filtering. In a second stage, we will allow the user to see the facet data on a map using the "Google Chart API":http://code.google.com/apis/chart/.
+We want to allow the user to explore the Reuters business news by place of origin. In a first stage, we will allow the user to use the facet data for filtering. In a second stage, we will allow the user to see the facet data displayed via a map using the "Google Chart API":http://code.google.com/apis/chart/.
 
-First, update the Solr parameters for faceting in <tt>reuters.js</tt>:
+First, update the Solr parameters for faceting in "reuters.js":http://github.com/evolvingweb/ajax-solr/blob/gh-pages/examples/reuters/js/reuters.8.js#files:
 
 <pre>
 var params = {
@@ -27,7 +27,7 @@ var params = {
 
 The "facet.limit":http://wiki.apache.org/solr/SimpleFacetParameters#facet.limit parameter for <tt>countryCodes</tt> is set to a negative value so that Solr returns all facet values.
 
-Create a new widget, <tt>CountryCodeWidget.js</tt>, inheriting from AbstractFacetWidget, as for the [[tagcloud|Reuters tutorial: step 4]]:
+Create a new widget, "CountryCodeWidget.js":http://github.com/evolvingweb/ajax-solr/blob/gh-pages/examples/reuters/widgets/CountryCodeWidget.js#files, inheriting from "AbstractFacetWidget":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractFacetWidget.html, as for the [[tagcloud|Reuters tutorial: step 4]]:
 
 <pre>
 (function ($) {
@@ -44,7 +44,7 @@ Add the JavaScript files (we also need some additional theme functions provided 
 <script type="text/javascript" src="widgets/CountryCodeWidget.js"></script>
 </pre>
 
-And add an instance of the widget to the Manager in <tt>reuters.js</tt>:
+And add an instance of the widget to the Manager in "reuters.js":http://github.com/evolvingweb/ajax-solr/blob/gh-pages/examples/reuters/js/reuters.8.js#files:
 
 <pre>
 Manager.addWidget(new AjaxSolr.CountryCodeWidget({
@@ -54,7 +54,7 @@ Manager.addWidget(new AjaxSolr.CountryCodeWidget({
 }));
 </pre>
 
-We will need the following utility function to implement the widget, so add it to <tt>reuters.js</tt>:
+We will need the following utility function to implement the widget, so add it to "reuters.js":http://github.com/evolvingweb/ajax-solr/blob/gh-pages/examples/reuters/js/reuters.8.js#files:
 
 <pre>
 $.fn.showIf = function (condition) {
@@ -89,16 +89,14 @@ afterRequest: function () {
   var self = this;
   $(this.target).find('#country').change(function () {
     var value = $(this).val();
-    if (value !== '') {
-      if (self.add(value)) {
-        self.manager.doRequest(0);
-      }
+    if (value && self.add(value)) {
+      self.manager.doRequest(0);
     }
   });
 }
 </pre>
 
-In the first block of code after emptying the <tt>target</tt>, we compile a list of options for a <tt>select</tt> tag and append to the <tt>target</tt> a <tt>select</tt> tag with an id of <tt>#country</tt> with those options. See the <tt>ajaxsolr.theme.js</tt> file under the <tt>helpers</tt> directory for documentation on the <tt>select_tag</tt> and <tt>options_for_select</tt> theme functions. The rest of the block should be familiar.
+In the first block of code after emptying the <tt>target</tt>, we compile a list of options for a <tt>select</tt> tag, and append to the <tt>target</tt> a <tt>select</tt> tag with an id of <tt>#country</tt> with those options. See the "ajaxsolr.theme.js":http://github.com/evolvingweb/ajax-solr/blob/master/helpers/ajaxsolr.theme.js#files file under the "helpers":http://github.com/evolvingweb/ajax-solr/tree/master/helpers#browser directory for documentation on the <tt>select_tag</tt> and <tt>options_for_select</tt> theme functions. The rest of this first block should be familiar.
 
 In the second block of code, as in the [[free-text widget|Reuters tutorial: step 6]], we use the AbstractFacetWidget "add":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractFacetWidget.html#add API method directly.
 
