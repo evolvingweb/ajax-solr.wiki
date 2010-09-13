@@ -50,3 +50,11 @@ Manager.addWidget(new AjaxSolr.CalendarWidget({
   field: 'date'
 }));
 </pre>
+
+Now, we're ready to implement <tt>afterRequest</tt>:
+
+<pre>
+afterRequest: function () {
+
+}
+</pre>
