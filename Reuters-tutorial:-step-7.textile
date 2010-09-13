@@ -11,7 +11,7 @@ h2. Table of Contents
 * [[Step 9: Add a calendar widget|Reuters tutorial: step 9]]
 * [[Step 10: Support the back button|Reuters tutorial: step 10]]
 
-We'll now replace the free-text widget we created in the last step with a widget that can perform auto-completion on the facet fields <tt>topics</tt>, <tt>organizations</tt>, and <tt>exchanges</tt>. For this, we'll use the "jQuery Autocomplete plugin":http://docs.jquery.com/Plugins/Autocomplete.
+We'll now replace the free-text widget we created in the last step with a widget that can do auto-completion on the facet values of the  <tt>topics</tt>, <tt>organizations</tt>, and <tt>exchanges</tt> facet fields. For this, we'll use the "jQuery Autocomplete plugin":http://docs.jquery.com/Plugins/Autocomplete.
 
 Create a new widget, <tt>AutocompleteWidget.js</tt>, inheriting from AbstractFacetWidget:
 
@@ -31,6 +31,8 @@ In <tt>index.html</tt>, replace:
 With:
 
 <pre>
+<link rel="stylesheet" type="text/css" href="ext/jquery.autocomplete.css" media="screen" />
+<script type="text/javascript" src="ext/jquery.autocomplete.js"></script>
 <script type="text/javascript" src="widgets/AutocompleteWidget.js"></script>
 </pre>
 
@@ -55,9 +57,52 @@ Manager.addWidget(new AjaxSolr.AutocompleteWidget({
 }));
 </pre>
 
-The autocompletion widget will take a custom <tt>fields</tt> parameter, listing the facet fields on which to perform auto-completion. By not hard-coding these facet fields, we make the widget easier to reuse in future projects.
+The autocompletion widget will take a custom <tt>fields</tt> parameter, listing the facet fields on which to perform auto-completion. By not hard-coding these facet fields, we make the widget re-usable.
 
 Implement the abstract method <tt>afterRequest</tt>, like so:
+
+<pre>
+afterRequest: function () {
+  $(this.target).find('input').val('');
+
+  var list = [];
+  for (var i = 0; i < this.fields.length; i++) {
+    var field = this.fields[i];
+    for (var facet in this.manager.response.facet_counts.facet_fields[field]) {
+      list.push({
+        field: field,
+        value: facet,
+        text: facet + ' (' + this.manager.response.facet_counts.facet_fields[field][facet] + ') - ' + field
+      });
+    }
+  }
+
+  var self = this;
+  this.requestSent = false;
+  $(this.target).find('input').autocomplete(list, {
+    formatItem: function(facet) {
+      return facet.text;
+    }
+  }).result(function(e, facet) {
+    self.requestSent = true;
+    if (self.manager.store.addByValue('fq', facet.field + ':' + facet.value)) {
+      self.manager.doRequest(0);
+    }
+  }).bind('keydown', function(e) {
+    if (self.requestSent === false && e.which == 13) {
+      if (self.add($(this).val())) {
+        self.manager.doRequest(0);
+      }
+    }
+  });
+}
+</pre>
+
+There is, actually, very little going on here specific to your understanding of AJAX Solr. We are again using the ParameterStore "addByValue":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html#addByValue and "add":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html#add API methods, as we did in the [[results widget|Reuters tutorial: step 2]] and [[free-text widget|Reuters tutorial: step 6]], respectively. The rest is jQuery Autocomplete plugin implementation.
+
+"*[What we have so far]*":http://evolvingweb.github.com/ajax-solr/examples/reuters/index.7.0.html
+
+A limitation of the widget is that it will only do auto-completion for the facet values that fall within the <tt>facet.limit</tt> for the given facet fields. For example, it will only do auto-completion for twenty of the facet values in the <tt>exchanges</tt> facet field. If we want to do auto-completion for all of its facet values, we will need to retrieve them in a separate Solr request. We can do so by modifying <tt>afterRequest</tt>:
 
 <pre>
 
