@@ -1,0 +1,8 @@
+h2. Table of Contents
+* [[Architectural overview]]
+* [[Manager|Architecture: Manager]]
+* *ParameterStore*
+* [[Widgets|Architecture: Widgets]]
+* [[Theming|Architecture: Theming]]
+
+The "ParameterStore":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html holds the state of the application.
