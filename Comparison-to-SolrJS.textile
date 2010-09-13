@@ -1,4 +1,4 @@
-AJAX Solr is a natural advancement of "SolrJS":http://solrjs.solrstuff.org/, which was initially developed by Matthias Epheser as a "2008 Google Summer of Code project":http://wiki.apache.org/solr/SolrJS. Despite its many merits, it wasn't production-ready and was in need of maintenance. Below, we outline the improvements we've made over SolrJS.
+AJAX Solr is a natural advancement of "SolrJS":http://solrjs.solrstuff.org/, initially developed by Matthias Epheser as a "2008 Google Summer of Code project":http://wiki.apache.org/solr/SolrJS. Despite its many merits, it wasn't production-ready and was in need of maintenance. Below, we outline the improvements we've made over SolrJS.
 
 h2. Efficiency
 
