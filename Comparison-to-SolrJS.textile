@@ -14,15 +14,15 @@ SolrJS requires that your Solr instance be publicly accessible. AJAX Solr was bu
 
 h2. Solr support
 
-SolrJS doesn't provide support for Solr's "highlighting":http://wiki.apache.org/solr/HighlightingParameters or sorting parameters. AJAX Solr does. AJAX Solr supports AND and OR faceting, the Solr "spell check component":http://wiki.apache.org/solr/SpellCheckComponent, "spatial":http://www.jteam.nl/news/spatialsolr local parameters, <tt>ex</tt> and <tt>tag</tt> "local parameters":http://wiki.apache.org/solr/SimpleFacetParameters#Tagging_and_excluding_Filters, the <tt>facet.limit</tt> and <tt>facet.missing</tt> "facet parameters":http://wiki.apache.org/solr/SimpleFacetParameters on a global and per-field basis, and more.
+SolrJS doesn't provide support for Solr's "highlighting":http://wiki.apache.org/solr/HighlightingParameters or sorting parameters. AJAX Solr does. AJAX Solr supports the Solr "spell check component":http://wiki.apache.org/solr/SpellCheckComponent, "spatial":http://www.jteam.nl/news/spatialsolr local parameters, "local parameters":http://wiki.apache.org/solr/SimpleFacetParameters#Tagging_and_excluding_Filters, "facet parameters":http://wiki.apache.org/solr/SimpleFacetParameters on a global and per-field basis, and more.
 
 h2. Extensibility
 
-SolrJS defines a few hooks for modifying a widget's behaviour. AJAX Solr adds: <code>afterChangeSelection</code>, which allows a widget to run some code if one of its filters was set/unset; <code>startAnimation</code> and <code>endAnimation</code>, which allow you to customize what happens while the AJAX request is being performed, e.g. replace the result set with a loading spinner; and, <code>displayQuery</code>, which allows you to display the current query, filters, sort, etc. to the user.
+SolrJS defines a few hooks for modifying a widget's behaviour. AJAX Solr adds <code>beforeRequest</code> and <code>afterRequest</code>, which allow you to customize what happens while the AJAX request is being performed, e.g. replace the result set with a loading spinner.
 
 h2. Library API 
 
-SolrJS's functions for selecting/unselecting filters require that you pass in the full list of selected filters. AJAX Solr's functions just require that you pass in the list of filters that you want to add or remove from the list of selected filters. In other words, with AJAX Solr, you don't need to know the state of the current list of selected filters; you just add/remove what you want.
+SolrJS's functions for selecting/unselecting filters require that you pass in the full list of selected filters. AJAX Solr's functions just require that you pass in the filter that you want to add or remove from the list of selected filters. In other words, with AJAX Solr, you don't need to know the state of the current list of selected filters; you just add/remove what you want.
 
 h2. Isolation of logic from presentation
 
