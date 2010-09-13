@@ -1,4 +1,4 @@
-The development of Ajax Solr was originally inspired by "SolrJS":http://solrjs.solrstuff.org/, a JavaScript client library that was initially developed as a "2008 Google Summer of Code project":http://wiki.apache.org/solr/SolrJS by Matthias Epheser. Despite it's many merits (and inclusion in the Solr 1.3 release), the code wasn't production ready, and the project has averaged one commit per month in 2009. Below we outline the ways in which we were able to improve on the original.
+AJAX Solr was a natural advancement of "SolrJS":http://solrjs.solrstuff.org/, a JavaScript library that was initially developed by Matthias Epheser as a "2008 Google Summer of Code project":http://wiki.apache.org/solr/SolrJS. Despite its many merits, it wasn't production-ready and was in need of maintenance. Below, we outline the improvements we've made over SolrJS.
 
 h2. Efficiency
 
@@ -8,17 +8,17 @@ h2. Browser support
 
 AJAX Solr supports the back button and bookmarking (using the fragment identifier). You can add a filter or change your query, and click the back button to undo your changes. If you want to save your filtered result set, you just need to bookmark the page. SolrJS doesn't do either.
 
-As of writing, "SolrJS":https://issues.apache.org/jira/browse/SOLR-1294 is still not fully IE 6, IE 7, and IE 8-compatible. AJAX Solr is.
+As of writing, "SolrJS":https://issues.apache.org/jira/browse/SOLR-1294 is not fully IE 6, IE 7, and IE 8-compatible. AJAX Solr is.
 
 h2. Security
 
 SolrJS requires that your Solr instance be publicly accessible. AJAX Solr was built under the assumption that you may want to proxy requests to your Solr instance, e.g. to limit what information the user has access to. AJAX Solr gives you the option.
 
-h2. Compatibility with Solr components
+h2. Support for Solr
 
 SolrJS doesn't provide support for Solr's "highlighting":http://wiki.apache.org/solr/HighlightingParameters or sorting parameters. AJAX Solr does.
 
-h2. The API 
+h2. Library API 
 
 SolrJS's functions for selecting/unselecting filters require that you pass in the full list of selected filters. AJAX Solr's functions just require that you pass in the list of filters that you want to add or remove from the list of selected filters. In other words, with AJAX Solr, you don't need to know the state of the current list of selected filters; you just add/remove what you want.
 
@@ -34,7 +34,7 @@ In the widgets we've written for AJAX Solr, we separate the HTML from the JavaSc
 
 h2. Cleaner code
 
-We worked hard to ensure that AJAX Solr is <abbrev title="Don't Repeat Yourself">DRY</abbrev>-er, more loosely coupled, and easier to read than SolrJS. Consider this example:
+We work hard to ensure that AJAX Solr is <abbrev title="Don't Repeat Yourself">DRY</abbrev>-er, more loosely coupled, and easier to read than SolrJS. Consider this example:
 
 Widget inheritance in SolrJS:
 
