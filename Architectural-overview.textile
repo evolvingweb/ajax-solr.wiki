@@ -86,4 +86,4 @@ h2. File hierarchy
 
 Each JavaScript "class", e.g. AbstractManager, is defined it its own file.
 
-Everything AJAX Solr is implemented within the <tt>AjaxSolr</tt> namespace.
+Every AJAX Solr class and method is implemented within the <tt>AjaxSolr</tt> namespace.
