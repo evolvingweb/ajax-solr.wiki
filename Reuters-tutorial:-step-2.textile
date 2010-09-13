@@ -1,0 +1,149 @@
+h2. Table of Contents
+* [[Reuters tutorial]]
+* [[Step 1: Talk to Solr|Reuters tutorial: step 1]]
+* *Step 2: Add a results widget*
+* [[Step 3: Add a pager widget|Reuters tutorial: step 3]]
+* [[Step 4: Add a tagcloud widget|Reuters tutorial: step 4]]
+* [[Step 5: Display the current filters|Reuters tutorial: step 5]]
+* [[Step 6: Add a free-text widget|Reuters tutorial: step 6]]
+* [[Step 7: Add an autocomplete widget|Reuters tutorial: step 7]]
+* [[Step 8: Add a map widget|Reuters tutorial: step 8]]
+* [[Step 9: Add a calendar widget|Reuters tutorial: step 9]]
+* [[Step 10: Support the back button|Reuters tutorial: step 10]]
+
+Let's display the documents in the Solr response by creating a results widget. We can create a new widget, <tt>ResultWidget.js</tt>, by inheriting from <tt>AbstractWidget</tt>, from which every AJAX Solr widget inherits.
+
+<pre>
+(function ($) {
+AjaxSolr.ResultWidget = AjaxSolr.AbstractWidget.extend({
+});
+})(jQuery);
+</pre>
+
+And add the JavaScript files for the widget:
+
+<pre>
+<script type="text/javascript" src="../core/AbstractWidget.js"></script>
+<script type="text/javascript" src="widgets/ResultWidget.js"></script>
+</pre>
+
+Before we define any methods on the widget, let's add the widget to the Manager in <tt>reuters.js</tt>:
+
+<pre>
+Manager.addWidget(new AjaxSolr.ResultWidget({
+  id: 'result',
+  target: '#result'
+}));
+</pre>
+
+Every widget takes a required <tt>id</tt>, to identify the widget, and an optional <tt>target</tt>. The <tt>target</tt> is usually the CSS selector for the HTML element that the widget updates after each Solr request.
+
+Now, we implement the abstract method <tt>afterRequest</tt>, which each widget runs after the Manager receives the Solr response. The Manager stores the response in <tt>Manager.response</tt> (which the widgets may access through <tt>this.manager.response</tt>) for widgets to use.
+
+<pre>
+afterRequest: function () {
+  $(this.target).empty();
+  for (var i = 0, l = this.manager.response.response.docs.length; i < l; i++) {
+    var doc = this.manager.response.response.docs[i];
+    $(this.target).append(AjaxSolr.theme('result', doc, AjaxSolr.theme('snippet', doc)));
+  }
+}
+</pre>
+
+The above empties the target HTML element and appends HTML content for each document in the Solr response. AJAX Solr provides a <tt>AjaxSolr.theme</tt> utility to separate the HTML from the JavaScript. Here is the <tt>result</tt> theme, for example:
+
+<pre>
+AjaxSolr.theme.prototype.result = function (item, snippet) {
+  var output = '<div><h2>' + item.title + '</h2>';
+  output += '<p id="links_' + item.id + '"></p>';
+  output += '<p>' + snippet + '</p></div>';
+  return output;
+};
+</pre>
+
+Add the JavaScript file for the <tt>result</tt> and <tt>snippet</tt> theme functions:
+
+<pre>
+<script type="text/javascript" src="js/reuters.theme.js"></script>
+</pre>
+
+"*[What we have so far]*":http://evolvingweb.github.com/ajax-solr/examples/reuters/index.2.0.html
+
+We're now displaying the first ten results for the search term &#8220;oil&#8221; &ndash; nice! Let's display each document's tags and implement the &#8220;more&#8221; link. Add the following code inside the for-loop in <tt>afterRequest</tt>:
+
+<pre>
+var items = [];
+items.concat(this.facetLinks(doc.topics));
+items.concat(this.facetLinks(doc.organisations));
+items.concat(this.facetLinks(doc.exchanges));
+AjaxSolr.theme('list_items', 'links_' + doc.id, items);
+</pre>
+
+To get that code to run, we'll need to include the jQuery theme file distributed with AJAX Solr:
+
+<pre>
+<script type="text/javascript" src="../helpers/jquery/ajaxsolr.theme.js"></script>
+</pre>
+
+And we'll need to define the method <tt>facetLinks</tt> and its helper <tt>facetHandler</tt>:
+
+<pre>
+facetLinks: function (facet_field, facet_values) {
+  var links = [];
+  if (facet_values) {
+    for (var i = 0, l = facet_values.length; i < l; i++) {
+      links.push(AjaxSolr.theme('facet_link', facet_values[i], this.facetHandler(facet_field, facet_values[i])));
+    }
+  }
+  return links;
+},
+
+facetHandler: function (facet_field, facet_value) {
+  var self = this;
+  return function () {
+    self.manager.store.remove('q');
+    self.manager.store.remove('fq');
+    self.manager.store.addByValue('fq', facet_field + ':' + facet_value);
+    self.manager.doRequest(0);
+    return false;
+  };
+},
+</pre>
+
+The above creates links for browsing by topic, organization, or exchange. Clicking a link will: reset the query and filter queries; add a filter query; and send a Solr request, setting the Solr <tt>start</tt> parameter to <tt>0</tt>. (See: "ParameterStore#remove":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html#remove, "ParameterStore#addByValue":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html#addByValue, "AbstractManager#doRequest":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractManager.html#doRequest)
+
+To implement the &#8200;more&#8221; link, we implement another abstract method: <tt>init</tt>. A widget's <tt>init</tt> method is called once when the Manager's <tt>init</tt> method is called. 
+
+<pre>
+init: function () {
+  $('a.more').livequery(function () {
+    $(this).toggle(function () {
+      $(this).parent().find('span').show();
+      $(this).text('less');
+      return false;
+    }, function () {
+      $(this).parent().find('span').hide();
+      $(this).text('more');
+      return false;
+    });
+  });
+}
+</pre>
+
+Add the JavaScript file for jQuery's "livequery":http://docs.jquery.com/Plugins/livequery plugin (in jQuery 1.3, you can use "jQuery.live":http://docs.jquery.com/Events/live):
+
+<pre>
+<script type="text/javascript" src="js/jquery.livequery.js"></script>
+</pre>
+
+We implement a final abstract method, <tt>beforeRequest</tt>, to display a loading spinner while waiting for Solr to return a response. Here is the code:
+
+<pre>
+beforeRequest: function () {
+  $(this.target).html($('<img/>').attr('src', 'ajax-loader.gif'));
+}
+</pre>
+
+"*[What we have so far]*":http://evolvingweb.github.com/ajax-solr/examples/reuters/index.2.html
+
+In this iteration, we wrote a results widget. We described how to define a widget and add it to the manager; introduced two widget properties &ndash; <tt>id</tt> and <tt>target</tt> &ndash; and three abstract methods &ndash; <tt>init</tt>, <tt>beforeRequest</tt>, and <tt>afterRequest</tt> &ndash; all inherited from <tt>AbstractWidget</tt>; used the ParameterStore <a href="#">remove</a> and <a href="#">addByValue</a> API methods; and used the <tt>AjaxSolr.theme</tt> utility.
