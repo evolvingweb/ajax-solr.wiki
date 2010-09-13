@@ -40,4 +40,4 @@ In this iteration, we showed how to implement a widget by overriding an existing
 
 "*[What we have so far]*":http://evolvingweb.github.com/ajax-solr/examples/reuters/index.3.html
 
-Let's introduce faceting with a [[tagcloud widget.|Reuters tutorial: step 4]]
+Let's introduce faceting with a [[tagcloud widget|Reuters tutorial: step 4]].
