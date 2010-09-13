@@ -11,7 +11,7 @@ h2. Table of Contents
 * [[Step 9: Add a calendar widget|Reuters tutorial: step 9]]
 * [[Step 10: Support the back button|Reuters tutorial: step 10]]
 
-We want to allow the user to explore the Reuters business news by place of origin. In a first stage, we will allow the user to see the facet data. In a second stage, we will allow the user to use the facet data for filtering.
+We want to allow the user to explore the Reuters business news by place of origin. In a first stage, we will allow the user to use the facet data for filtering. In a second stage, we will allow the user to see the facet data on a map using the "Google Chart API":http://code.google.com/apis/chart/.
 
 First, update the Solr parameters for faceting in <tt>reuters.js</tt>:
 
@@ -27,7 +27,7 @@ var params = {
 
 The "facet.limit":http://wiki.apache.org/solr/SimpleFacetParameters#facet.limit parameter for <tt>countryCodes</tt> is set to a negative value so that Solr returns all facet values.
 
-Create a new widget, <tt>CountryCodeWidget.js</tt>, inheriting from <tt>AbstractFacetWidget</tt>:
+Create a new widget, <tt>CountryCodeWidget.js</tt>, inheriting from <tt>AbstractFacetWidget</tt>, as for the [[tagcloud widget|Reuters tutorial: step 4]]:
 
 <pre>
 (function ($) {
@@ -39,6 +39,7 @@ AjaxSolr.CountryCodeWidget = AjaxSolr.AbstractFacetWidget.extend({
 Add the JavaScript files (we also need some additional theme functions provided by AJAX Solr):
 
 <pre>
+<script type="text/javascript" src="../../lib/helpers/ajaxsolr.support.js"></script>
 <script type="text/javascript" src="../../lib/helpers/ajaxsolr.theme.js"></script>
 <script type="text/javascript" src="widgets/CountryCodeWidget.js"></script>
 </pre>
@@ -69,5 +70,29 @@ $.fn.showIf = function (condition) {
 Now, we're ready to implement <tt>afterRequest</tt>:
 
 <pre>
+afterRequest: function () {
+  $(this.target).empty();
 
+  var options = { '': '--select--' };
+  for (var facet in this.manager.response.facet_counts.facet_fields[this.field]) {
+    if (facet.length == 2) { // only display country codes
+      options[facet] = facet + ' (' + this.manager.response.facet_counts.facet_fields[this.field][facet] + ')';
+    }
+  }
+  $(this.target).append(AjaxSolr.theme('select_tag', 'country', AjaxSolr.theme('options_for_select', options)));
+
+  var self = this;
+  $(this.target).find('#country').change(function () {
+    var value = $(this).val();
+    if (value !== '') {
+      if (self.add(value)) {
+        self.manager.doRequest(0);
+      }
+    }
+  });
+}
 </pre>
+
+The first block of code after emptying the <tt>target</tt> compiles a list of options for a <tt>select</tt> tag and appends a <tt>select</tt> tag, with an id of <tt>#country</tt>, with those options to the <tt>target</tt>. See the <tt>helpers/ajaxsolr.theme.js</tt> file for documentation on the <tt>select_tag</tt> and <tt>options_for_select</tt> theme functions. The rest of the block should be familiar.
+
+In the second block of code, unlike the [[tagcloud widget|Reuters tutorial: step 4]], we cannot use the handy "clickHandler":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractFacetWidget.html#clickHandler method in the <tt>jQuery.change</tt> function, because <tt>select</tt> and <tt>a</tt> tags behave differently. Here, we introduce the <tt>AbstractFacetWidget</tt> "add":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractFacetWidget.html#add API method. <tt>add</tt> returns <tt>true</tt> if the filter query was added (a filter query will not be added if it has already been added). If it returns <tt>true</tt>, the widget sends a request the Solr.
