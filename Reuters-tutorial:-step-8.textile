@@ -27,7 +27,7 @@ var params = {
 
 The "facet.limit":http://wiki.apache.org/solr/SimpleFacetParameters#facet.limit parameter for <tt>countryCodes</tt> is set to a negative value so that Solr returns all facet values.
 
-Create a new widget, <tt>CountryCodeWidget.js</tt>, inheriting from <tt>AbstractFacetWidget</tt>, as for the [[tagcloud widget|Reuters tutorial: step 4]]:
+Create a new widget, <tt>CountryCodeWidget.js</tt>, inheriting from AbstractFacetWidget, as for the [[tagcloud|Reuters tutorial: step 4]]:
 
 <pre>
 (function ($) {
