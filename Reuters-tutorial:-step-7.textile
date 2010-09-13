@@ -62,3 +62,5 @@ Implement the abstract method <tt>afterRequest</tt>, like so:
 <pre>
 
 </pre>
+
+"*[What we have so far]*":http://evolvingweb.github.com/ajax-solr/examples/reuters/index.7.html
