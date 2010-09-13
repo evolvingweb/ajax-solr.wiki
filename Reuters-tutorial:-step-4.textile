@@ -43,7 +43,7 @@ AjaxSolr.TagcloudWidget = AjaxSolr.AbstractFacetWidget.extend({
 And add the JavaScript files:
 
 <pre>
-<script type="text/javascript" src="../core/AbstractFacetWidget.js"></script>
+<script type="text/javascript" src="../../lib/core/AbstractFacetWidget.js"></script>
 <script type="text/javascript" src="widgets/TagcloudWidget.js"></script>
 </pre>
 
