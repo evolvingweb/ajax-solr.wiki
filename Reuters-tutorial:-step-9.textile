@@ -35,10 +35,12 @@ AjaxSolr.CalendarWidget = AjaxSolr.AbstractFacetWidget.extend({
 })(jQuery);
 </pre>
 
-Add the JavaScript file. We will be using <a href="http://jqueryui.com/">jQuery UI</a>'s "Datepicker":http://docs.jquery.com/UI/Datepicker for the calendar :
+Add the JavaScript and CSS files. We will be using <a href="http://jqueryui.com/">jQuery UI</a>'s "Datepicker":http://docs.jquery.com/UI/Datepicker for the calendar :
 
 <pre>
 <script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.7.2/jquery-ui.min.js"></script>
+<link rel="stylesheet" type="text/css" href="ext/smoothness/jquery-ui.css" media="screen" />
+<link rel="stylesheet" type="text/css" href="ext/smoothness/ui.theme.css" media="screen" />
 <script type="text/javascript" src="widgets/CalendarWidget.js"></script>
 </pre>
 
