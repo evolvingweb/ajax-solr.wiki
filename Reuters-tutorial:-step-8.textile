@@ -21,6 +21,7 @@ var params = {
   'facet.field': [ 'topics', 'organisations', 'exchanges', 'countryCodes' ],
   ...
   'f.countryCodes.facet.limit': -1,
+  ...
 };
 </pre>
 
