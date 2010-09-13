@@ -1,3 +1,17 @@
+h2. Table of Contents
+* [[Reuters tutorial]]
+* *Step 1: Talk to Solr*
+* [[Step 2: Add a results widget|Reuters tutorial: step 2]]
+* [[Step 3: Add a pager widget|Reuters tutorial: step 3]]
+* [[Step 4: Add a tagcloud widget|Reuters tutorial: step 4]]
+* [[Step 5: Display the current filters|Reuters tutorial: step 5]]
+* [[Step 6: Add a free-text widget|Reuters tutorial: step 6]]
+* [[Step 7: Add an autocomplete widget|Reuters tutorial: step 7]]
+* [[Step 8: Add a map widget|Reuters tutorial: step 8]]
+* [[Step 9: Add a calendar widget|Reuters tutorial: step 9]]
+* [[Step 10: Support the back button|Reuters tutorial: step 10]]
+
+
 In this first iteration, we make sure we can talk to the Solr instance. AJAX Solr is JavaScript framework-agnostic; it only requires an AJAX implementation to send requests to Solr. In this example, we use <a href="#">jQuery</a>.
 
 In AJAX Solr, the Manager sends these requests, and passes the responses to each widget for handling. (The Manager behaves as the controller in a <abbr title="Model-view-controller">MVC</abbr> framework. All public calls should be performed on the manager.)
