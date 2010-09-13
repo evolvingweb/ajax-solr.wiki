@@ -19,7 +19,7 @@ First, remove the code that set the query to "oil" in <tt>reuters.js</tt>:
 Manager.store.addByValue('q', 'oil');
 </pre>
 
-Create a new widget, <tt>TextWidget</tt>, inheriting from AbstractTextWidget:
+Create a new widget, <tt>TextWidget.js</tt>, inheriting from AbstractTextWidget:
 
 <pre>
 (function ($) {
