@@ -23,7 +23,7 @@ AjaxSolr.ResultWidget = AjaxSolr.AbstractWidget.extend({
 And add the JavaScript files for the widget:
 
 <pre>
-<script type="text/javascript" src="../core/AbstractWidget.js"></script>
+<script type="text/javascript" src="../../lib/core/AbstractWidget.js"></script>
 <script type="text/javascript" src="widgets/ResultWidget.js"></script>
 </pre>
 
@@ -82,7 +82,7 @@ AjaxSolr.theme('list_items', 'links_' + doc.id, items);
 To get access to the <tt>list_items</tt> theme, we'll need to include the jQuery theme file distributed with AJAX Solr:
 
 <pre>
-<script type="text/javascript" src="../helpers/jquery/ajaxsolr.theme.js"></script>
+<script type="text/javascript" src="../../lib/helpers/jquery/ajaxsolr.theme.js"></script>
 </pre>
 
 To get the rest of the code to run, we'll need to define the method <tt>facetLinks</tt> and its helper <tt>facetHandler</tt>:
