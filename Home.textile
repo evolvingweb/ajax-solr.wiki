@@ -1,1 +1,6 @@
-Welcome to the AJAX-Solr wiki!
+AJAX Solr is a JavaScript library for creating user interfaces to "Apache Solr":http://lucene.apache.org/solr/.
+
+* "Documentation":http://evolvingweb.github.com/ajax-solr
+* "JSDoc Documentation":http://evolvingweb.github.com/ajax-solr/docs/index.html
+* [[Coding standards]]
+* [[Comparison to SolrJS]]
