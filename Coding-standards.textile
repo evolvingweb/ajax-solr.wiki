@@ -1,0 +1,62 @@
+h2. Follow Drupal's "JavaScript coding standards":http://drupal.org/node/172169
+
+* I prefer single-quotes to double-quotes.
+* I prefer the jQuery short-hand @$(function() { ... });@ to @$(document).ready(function() { ... });@.
+
+h2. Wrap  <code>$</code> and global vars
+
+If you want to use jQuery's <code>$</code> variable, wrap your code like so:
+
+<pre>
+<code>
+(function($) {
+
+  // code using $ variable
+
+})(jQuery);
+</code>
+</pre>
+
+If you want to use global variables within the scope of your code, wrap your code like this:
+
+<pre>
+<code>
+(function() {
+
+  var foo = 'bar'; // yay, it's almost like I'm global
+
+})();
+</code>
+</pre>
+
+If you want to use global variables in the global scope, put the variable in the AjaxSolr namespace:
+
+<pre>
+<code>
+AjaxSolr.foo = 'bar';
+</code>
+</pre>
+
+h2. Avoid Internet Explorer errors
+
+* Use an object if you need an associative array, not an object. "[source]":http://ajaxian.com/archives/javascript-associative-arrays-considered-harmful
+* Declare all local variables with <code>var</code> before they are used.
+* Remove trailing commas from array and object definitions.
+
+p. This is bad:
+
+<pre>
+<code>
+var array = [ 'foo', 'bar', ]
+var object = { foo: 'bar', }
+</code>
+</pre>
+
+p. This is good:
+
+<pre>
+<code>
+var array = [ 'foo', 'bar' ]
+var object = { foo: 'bar' }
+</code>
+</pre>
