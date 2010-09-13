@@ -30,24 +30,33 @@ In the widgets we've written for AJAX Solr, we separate the HTML from the JavaSc
 
 h2. Clean code
 
-We work hard to ensure that AJAX Solr is <abbrev title="Don't Repeat Yourself">DRY</abbrev>-er, more loosely coupled, and easier to read than SolrJS. Consider this common example:
+We work hard to ensure that AJAX Solr is <abbrev title="Don't Repeat Yourself">DRY</abbrev>-er, more loosely coupled, and easier to read than SolrJS. Consider these common examples:
+
+Adding a <tt>fq</tt> parameter in a SolrJS widget:
+
+<pre>
+$('<a/>').text(value).attr('href', 'javascript:solrjsManager.selectItems("' + this.id + '", \
+[ new jQuery.solrjs.QueryItem({ field:"' + this.field + '", value: "' +  value + '"}) ])');
+</pre>
+
+Adding a <tt>fq</tt> parameter in an AJAX Solr widget:
+
+<pre>
+$('<a/>').text(value).click(this.clickHandler(value));
+</pre>
 
 Widget inheritance in SolrJS:
 
 <pre>
-<code>
-    jQuery.solrjs.AbstractClientSideWidget = jQuery.solrjs.createClass('AbstractWidget', {
-      /* key/value pairs */
-    });
-</code>
+jQuery.solrjs.AbstractClientSideWidget = jQuery.solrjs.createClass('AbstractWidget', {
+  /* key/value pairs */
+});
 </pre>
 
 Widget inheritance in AJAX Solr:
 
 <pre>
-<code>
-    AjaxSolr.AbstractFacetWidget = AjaxSolr.AbstractWidget.extend({
-      /* key/value pairs */
-    });
-</code>
+AjaxSolr.AbstractFacetWidget = AjaxSolr.AbstractWidget.extend({
+  /* key/value pairs */
+});
 </pre>
