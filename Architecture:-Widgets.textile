@@ -8,3 +8,5 @@ h2. Table of Contents
 Widgets inspect the JSON response retrieved from Solr by the Manager and update the interface accordingly.
 
 "AbstractWidget":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractWidget.html is the base class from which all other widgets inherit.
+
+More documentation coming soon.
