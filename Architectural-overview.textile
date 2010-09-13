@@ -75,6 +75,7 @@ Manager.addWidget(new AjaxSolr.PagerWidget({
     /* implement a method not defined on the parent widget */
   }
 }));
+</pre>
 
 h2. File hierarchy
 
