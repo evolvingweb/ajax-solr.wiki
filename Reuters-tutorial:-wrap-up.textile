@@ -12,3 +12,5 @@ h2. Table of Contents
 * *Step 10: Extra credit*
 
 Coming soon.
+
+<!--That completes our tutorial. Note that, by now, we have a lot of JavaScript files in the <tt>head</tt> tag. In production, you should use a JavaScript packager and compressor to improve performance.-->
