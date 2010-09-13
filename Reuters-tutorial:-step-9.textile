@@ -35,7 +35,7 @@ AjaxSolr.CalendarWidget = AjaxSolr.AbstractFacetWidget.extend({
 })(jQuery);
 </pre>
 
-Add the JavaScript and CSS files. We will be using <a href="http://jqueryui.com/">jQuery UI</a>'s "Datepicker":http://docs.jquery.com/UI/Datepicker for the calendar :
+Add the JavaScript and CSS files. We will be using <a href="http://jqueryui.com/">jQuery UI</a>'s "Datepicker":http://docs.jquery.com/UI/Datepicker for the calendar:
 
 <pre>
 <script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.7.2/jquery-ui.min.js"></script>
@@ -58,9 +58,29 @@ Now, we're ready to implement <tt>afterRequest</tt>:
 
 <pre>
 afterRequest: function () {
-
+  var self = this;
+  $(this.target).datepicker('destroy').datepicker({
+    dateFormat: 'yy-mm-dd',
+    defaultDate: new Date(1987, 2, 1),
+    maxDate: $.datepicker.parseDate('yy-mm-dd', this.manager.store.get('facet.date.end').val().substr(0, 10)),
+    minDate: $.datepicker.parseDate('yy-mm-dd', this.manager.store.get('facet.date.start').val().substr(0, 10)),
+    nextText: '&gt;',
+    prevText: '&lt;',
+    beforeShowDay: function (date) {
+        var value = $.datepicker.formatDate('yy-mm-dd', date) + 'T00:00:00Z';
+        var count = self.manager.response.facet_counts.facet_dates[self.field][value];
+        return [ parseInt(count) > 0, '', count + ' documents found!' ];
+    },
+    onSelect: function (dateText, inst) {
+      if (self.add('[' + dateText + 'T00:00:00Z TO ' + dateText + 'T23:59:59Z]')) {
+        self.manager.doRequest(0);
+      }
+    }
+  });
 }
 </pre>
+
+There is nothing new or exciting here; we are merely implementing some of the event handlers that the jQuery UI "Datepicker":http://jqueryui.com/demos/datepicker/ exposes, in order to call the "add":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractFacetWidget.html#add and "doRequest":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractManager.html#doRequest API methods we have seen before. The only peculiar bit of code is Solr's "DateMathParser":http://lucene.apache.org/solr/api/org/apache/solr/schema/DateField.html format.
 
 "*[What we have so far]*":http://evolvingweb.github.com/ajax-solr/examples/reuters/index.9.0.html
 
