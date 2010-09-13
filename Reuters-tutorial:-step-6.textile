@@ -11,43 +11,60 @@ h2. Table of Contents
 * [[Step 9: Add a calendar widget|Reuters tutorial: step 9]]
 * [[Step 10: Support the back button|Reuters tutorial: step 10]]
 
-Thanks to the last step, we're displaying the value of the <tt>q</tt> parameter, which we set to "oil" in [[step 1|Reuters tutorial: step 1]]. Let's now allow the user to change the value of that parameter.
+The Solr instance storing the Reuters data stores much of the data we would usually search for using the <tt>q</tt> parameters in the field <tt>allText</tt>. So, instead of writing a widget inheriting from AbstractTextWidget to handle the <tt>q</tt> parameter, we will writer another widget inheriting from AbstractFacetWidget.
 
-First, remove the code that set the query to "oil" in <tt>reuters.js</tt>:
+First, change the code in <tt>reuters.js</tt> to set the query to <tt>&#42;:&#42;</tt>. Replace:
 
 <pre>
 Manager.store.addByValue('q', 'oil');
 </pre>
 
-Create a new widget, <tt>TextWidget.js</tt>, inheriting from AbstractTextWidget:
+With:
+
+<pre>
+Manager.store.addByValue('q', '*:*');
+</pre>
+
+Create a new widget, <tt>TextWidget.js</tt>, inheriting from AbstractFacetWidget:
 
 <pre>
 (function ($) {
-AjaxSolr.TextWidget = AjaxSolr.AbstractTextWidget.extend({
+AjaxSolr.TextWidget = AjaxSolr.AbstractFacetWidget.extend({
 });
 })(jQuery);
 </pre>
 
-And add the JavaScript files:
+And add the JavaScript file:
 
 <pre>
-<script type="text/javascript" src="../../lib/core/AbstractTextWidget.js"></script>
 <script type="text/javascript" src="widgets/TextWidget.js"></script>
 </pre>
-
-AbstractTextWidget provides many convenient functions specific to free-text widgets, but you may alternatively inherit from AbstractWidget if you choose not to use those functions.
 
 Now, add an instance of the widget to the Manager in <tt>reuters.js</tt>:
 
 <pre>
 Manager.addWidget(new AjaxSolr.TextWidget({
   id: 'text',
-  target: '#search'
+  target: '#search',
+  field: 'allText'
 }));
 </pre>
 
 Let’s implement the abstract method <tt>afterRequest</tt>, which should be familiar now:
 
 <pre>
-
+afterRequest: function () {
+  var self = this;
+  $(this.target).find('input').bind('keydown', function(e) {
+    if (e.which == 13) {
+      if (self.add($(this).val())) {
+        self.manager.doRequest(0);
+      }
+    }
+  });
+}
 </pre>
+
+Unlike the [[tagcloud widget|Reuters tutorial: step 4]], we cannot use the handy "clickHandler":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractFacetWidget.html#clickHandler API method in the <tt>bind</tt> function, because the <tt>bind</tt> and <tt>click</tt> functions behave differently. Instead, we use the AbstractFacetWidget "add":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractFacetWidget.html#add API method directly. <tt>add</tt> returns <tt>true</tt> if the filter query was successfully added (a filter query will not be added if it has already been added). Here, if it returns <tt>true</tt>, the widget sends a request the Solr.
+
+And there we have it, a free-text widget. Now, let's add [[autocompletion|Reuters tutorial: step 7]].
