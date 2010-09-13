@@ -55,7 +55,9 @@ h2. Theming
 
 AJAX Solr provides a simple theming framework to help you separate your HTML from your JavaScript.
 
-To define a theme function, implement a function in the AjaxSolr.theme.prototype or AjaxSolr.theme namespaces, e.g.:
+Theme functions may be defined in the AjaxSolr.theme.prototype or the AjaxSolr.theme namespaces. If a function with the same name exists in both namespaces, the AjaxSolr.theme namespace takes priority.
+
+To define a new theme function, implement a function in the AjaxSolr.theme.prototype namespace, e.g.:
 
 <pre>
 AjaxSolr.theme.prototype.facet_link = function (value, handler) {
@@ -63,9 +65,16 @@ AjaxSolr.theme.prototype.facet_link = function (value, handler) {
 };
 </pre>
 
-To retrieve the HTML output by <tt>AjaxSolr.theme.prototype.facet_link(value, handler)</tt>, call <tt>AjaxSolr.theme('facet_link', value, handler)</tt>.
+To override an existing theme function, implement a function of the same name in the AjaxSolr.theme namespace:
 
-Theme functions provided by AJAX Solr are defined in the AjaxSolr.theme.prototype namespace, e.g. <tt>AjaxSolr.theme.prototype.select_tag</tt>. To override a theme function provided by AJAX Solr, define a function of the same name in the AjaxSolr.theme namespace, e.g. <tt>AjaxSolr.theme.select_tag</tt>. The AjaxSolr.theme namespace takes priority over the AjaxSolr.theme.prototype namespace.
+<pre>
+AjaxSolr.theme.facet_link = function (value, handler) {
+  return $('<a href="#"/>').css('color', 'red').text(value).click(handler);
+};
+</pre>
+
+To retrieve the HTML output by this theme function, call AjaxSolr.theme('facet_link', value, handler). The "AjaxSolr.theme":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.html#.theme function will call the theme function in the namespace of the highest priority.
+
 
 h2. Inheritance
 
