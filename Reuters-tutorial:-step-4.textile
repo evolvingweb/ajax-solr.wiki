@@ -13,7 +13,7 @@ h2. Table of Contents
 
 Let's add some tag clouds for each of the <tt>topics</tt>, <tt>organizations</tt>, and <tt>exchanges</tt> facet fields.
 
-First, add the Solr parameters for faceting:
+First, add the Solr parameters for faceting in <tt>reuters.js</tt>:
 
 <pre>
 var params = {
