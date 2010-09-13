@@ -1,0 +1,38 @@
+The "Manager":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractManager.html takes as a parameter either <tt>solrUrl</tt> - if talking to Solr directly - or <tt>proxyUrl</tt> - if talking to Solr through a proxy. (Usually, you want to talk to the instance through a proxy, so as not to expose the Solr instance to the Internet.) <tt>solrUrl</tt> must be the absolute URL to the Solr <tt>select</tt> servlet, or equivalent.
+
+The servlet or the proxy should modify Solr parameters to prevent DOS attacks (by restricting <tt>rows</tt> to a reasonable maximum) and prevent the release of sensitive data (if Solr stores sensitive data).
+
+<pre>
+Manager = new AjaxSolr.Manager({
+  solrUrl: 'http://example.solrstuff.org/solrjs/select',
+});
+</pre>
+
+The ParameterStore and the widgets attach themselves to the Manager with the "setStore":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractManager.html#setStore and "addWidget":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractManager.html#addWidget methods, respectively. The Manager is, effectively, a container for all AJAX Solr object instances. 
+
+<pre>
+Manager.setStore(new AjaxSolr.ParameterStore());
+</pre>
+
+<pre>
+Manager.addWidget(new AjaxSolr.AbstractWidget({
+  id: 'identifier',
+  target: '#css-selector'
+}));
+</pre>
+
+Once these are attached, the Manager's "init":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractManager.html#init method is typically called, to initialize AJAX Solr. <tt>init</tt> also calls the <tt>init</tt> methods of the ParameterStore and widgets:
+
+<pre>
+Manager.init();
+</pre>
+
+Having initialized AJAX Solr, the Manager's "doRequest":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractManager.html#doRequest method is typically called, to send the first request to Solr:
+
+<pre>
+Manager.doRequest();
+</pre>
+
+<tt>doRequest</tt> calls each widget's "beforeRequest":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractWidget.html#beforeRequest method, in case any widget wishes to perform some action before the request is sent to Solr, e.g. display a throbber. It then calls the "executeRequest":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractManager.html#executeRequest abstract method to send the request. AJAX Solr is JavaScript framework-agnostic; it only requires an AJAX implementation to send requests to Solr. AJAX Solr is distributed with a "Manager.jquery.js":http://github.com/evolvingweb/ajax-solr/blob/master/managers/Manager.jquery.js#files file, which implements the <tt>executeRequest</tt> method using "jQuery":http://jquery.com/. Once the Manager receives a response from Solr, it caches the JSON response in its <tt>response</tt> property, and calls each widget's "afterRequest":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractWidget.html#afterRequest method, in which widgets will inspect the <tt>response</tt> and update the interface accordingly.
+
+Note that all the above code should only be run once the <abbrev title="Document Object Model">DOM</abbrev> is ready.
