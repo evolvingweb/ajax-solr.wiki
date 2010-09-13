@@ -67,4 +67,6 @@ afterRequest: function () {
 
 Unlike the [[tagcloud widget|Reuters tutorial: step 4]], we cannot use the handy "clickHandler":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractFacetWidget.html#clickHandler API method in the <tt>bind</tt> function, because the <tt>bind</tt> and <tt>click</tt> functions behave differently. Instead, we use the AbstractFacetWidget "add":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractFacetWidget.html#add API method directly. <tt>add</tt> returns <tt>true</tt> if the filter query was successfully added (a filter query will not be added if it has already been added). Here, if it returns <tt>true</tt>, the widget sends a request the Solr.
 
+"*[What we have so far]*":http://evolvingweb.github.com/ajax-solr/examples/reuters/index.6.html
+
 And there we have it, a free-text widget. Now, let's add [[autocompletion|Reuters tutorial: step 7]].
