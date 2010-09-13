@@ -4,4 +4,4 @@ Before we start, we write the HTML to which the JavaScript widgets will attach t
 
 "Here's what we have so far.":http://evolvingweb.github.com/ajax-solr/examples/reuters/index.0.html
 
-Now, let's talk to Solr!
+[[Now, let's talk to Solr!|Reuters tutorial: step 1]]
