@@ -2,10 +2,10 @@ AJAX Solr loosely follows the Model-view-controller pattern. The "ParameterStore
 
 h2. Table of Contents
 * *Architectural overview*
-* [[Controller: Manager|Architecture: Manager]]
-* [[Model: ParameterStore|Architecture: ParameterStore]]
-* [[Views: Widgets|Architecture: Widgets]]
-* [[Helpers: Theming|Architecture: Theming]]
+* [[Manager|Architecture: Manager]]
+* [[ParameterStore|Architecture: ParameterStore]]
+* [[Widgets|Architecture: Widgets]]
+* [[Theming|Architecture: Theming]]
 
 h2. Inheritance
 
