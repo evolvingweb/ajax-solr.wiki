@@ -1,4 +1,4 @@
-"SolrJS":http://solrjs.solrstuff.org/ is "a JavaScript client library that was initially developed as a 2008 Google Summer of Code project":http://wiki.apache.org/solr/SolrJS by Matthias Epheser that served as the original inspiration for Ajax Solr. However the project has averaged one commit per month for the past year. Below we outline the ways in which we were able to improve on the original.
+The development of Ajax Solr was originally inspired by "SolrJS":http://solrjs.solrstuff.org/,"a JavaScript client library that was initially developed as a 2008 Google Summer of Code project":http://wiki.apache.org/solr/SolrJS by Matthias Epheser. Despite it's many merits (and inclusion in the Solr 1.3), the code wasn't production ready, and the project has averaged one commit per month in 2009. Below we outline the ways in which we were able to improve on the original.
 
 h2. Efficiency
 
