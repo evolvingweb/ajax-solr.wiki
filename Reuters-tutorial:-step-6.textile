@@ -35,7 +35,7 @@ And add the JavaScript files:
 <script type="text/javascript" src="widgets/TextWidget.js"></script>
 </pre>
 
-AbstractFacetWidget provides many convenient functions specific to free-text widgets, but you may alternatively inherit from AbstractWidget if you choose not to use those functions.
+AbstractTextWidget provides many convenient functions specific to free-text widgets, but you may alternatively inherit from AbstractWidget if you choose not to use those functions.
 
 Now, add an instance of the widget to the Manager in <tt>reuters.js</tt>:
 
