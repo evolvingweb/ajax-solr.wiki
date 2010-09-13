@@ -9,7 +9,7 @@ h2. Table of Contents
 * [[Step 7: Add an autocomplete widget|Reuters tutorial: step 7]]
 * *Step 8: Add a map widget*
 * [[Step 9: Add a calendar widget|Reuters tutorial: step 9]]
-* [[Step 10: Support the back button|Reuters tutorial: step 10]]
+* [[Step 10: Extra credit|Reuters tutorial: wrap-up]]
 
 We want to allow the user to explore the Reuters business news by place of origin. In a first stage, we will allow the user to use the facet data for filtering. In a second stage, we will allow the user to see the facet data on a map using the "Google Chart API":http://code.google.com/apis/chart/.
 
