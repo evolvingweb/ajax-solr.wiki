@@ -149,3 +149,5 @@ beforeRequest: function () {
 "*[What we have so far]*":http://evolvingweb.github.com/ajax-solr/examples/reuters/index.2.html
 
 In this iteration, we wrote a results widget. We described how to define a widget and add it to the manager; introduced two widget properties - <tt>id</tt> and <tt>target</tt> - and three abstract methods - <tt>init</tt>, <tt>beforeRequest</tt>, and <tt>afterRequest</tt> - all inherited from <tt>AbstractWidget</tt>; used the ParameterStore <a href="#">remove</a> and <a href="#">addByValue</a> API methods; and used the <tt>AjaxSolr.theme</tt> utility.
+
+[[Let's paginate those results.|Reuters tutorial: step 3]]
