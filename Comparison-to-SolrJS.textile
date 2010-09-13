@@ -14,7 +14,7 @@ h2. Security
 
 SolrJS requires that your Solr instance be publicly accessible. AJAX Solr was built under the assumption that you may want to proxy requests to your Solr instance, e.g. to limit what information the user has access to. AJAX Solr gives you the option.
 
-h2. Support for Solr
+h2. Solr support
 
 SolrJS doesn't provide support for Solr's "highlighting":http://wiki.apache.org/solr/HighlightingParameters or sorting parameters. AJAX Solr does.
 
@@ -32,7 +32,7 @@ h2. Isolation of logic from presentation
 
 In the widgets we've written for AJAX Solr, we separate the HTML from the JavaScript by putting all the HTML into "theme" functions using the AjaxSolr.theme API call (inspired by Drupal). 
 
-h2. Cleaner code
+h2. Clean code
 
 We work hard to ensure that AJAX Solr is <abbrev title="Don't Repeat Yourself">DRY</abbrev>-er, more loosely coupled, and easier to read than SolrJS. Consider this example:
 
