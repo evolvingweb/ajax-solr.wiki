@@ -87,4 +87,6 @@ Now, the facet values will be short and concise.
 
 "*[What we have so far]*":http://evolvingweb.github.com/ajax-solr/examples/reuters/index.9.html
 
-That's it for building the AJAX Solr "demo site":http://evolvingweb.github.com/ajax-solr/examples/reuters/index.html. Congrats! Let's wrap-up with some [[future work|Reuters tutorial: wrap-up]] we can do to improve the demo.
+That's it for building the AJAX Solr "demo site":http://evolvingweb.github.com/ajax-solr/examples/reuters/index.html. Congrats!
+
+Let's wrap-up with some [[future work|Reuters tutorial: wrap-up]] we can do to improve the demo.
