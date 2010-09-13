@@ -11,7 +11,7 @@ h2. Table of Contents
 * [[Step 9: Add a calendar widget|Reuters tutorial: step 9]]
 * [[Step 10: Support the back button|Reuters tutorial: step 10]]
 
-We'll now replace the free-text widget we created in the last step with a widget that can perform auto-completion on the facet fields <tt>topics</tt>, <tt>organizations</tt>, and <tt>exchanges</tt>.
+We'll now replace the free-text widget we created in the last step with a widget that can perform auto-completion on the facet fields <tt>topics</tt>, <tt>organizations</tt>, and <tt>exchanges</tt>. For this, we'll use the "jQuery Autocomplete plugin":http://docs.jquery.com/Plugins/Autocomplete.
 
 Create a new widget, <tt>AutocompleteWidget.js</tt>, inheriting from AbstractFacetWidget:
 
