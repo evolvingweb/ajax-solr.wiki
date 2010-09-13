@@ -79,7 +79,7 @@ items.concat(this.facetLinks(doc.exchanges));
 AjaxSolr.theme('list_items', 'links_' + doc.id, items);
 </pre>
 
-To get access to the <tt>list_items</tt> theme function, we'll need to include the jQuery theme file distributed with AJAX Solr:
+To get access to the <tt>list_items</tt> theme, we'll need to include the jQuery theme file distributed with AJAX Solr:
 
 <pre>
 <script type="text/javascript" src="../helpers/jquery/ajaxsolr.theme.js"></script>
