@@ -84,6 +84,6 @@ h2. File hierarchy
 * <tt>widgets/</tt> includes all framework-specific widgets.
 * <tt>helpers/</tt> includes optional theme functions.
 
-Each JavaScript "class," e.g. AbstractManager, is defined it its own file.
+Each JavaScript "class", e.g. AbstractManager, is defined it its own file.
 
 Everything AJAX Solr is implemented within the <tt>AjaxSolr</tt> namespace.
