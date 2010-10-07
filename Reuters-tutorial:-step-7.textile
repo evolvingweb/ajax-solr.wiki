@@ -59,7 +59,20 @@ Manager.addWidget(new AjaxSolr.AutocompleteWidget({
 
 The autocompletion widget will take a custom <tt>fields</tt> parameter, listing the facet fields on which to perform auto-completion. By not hard-coding these facet fields, we make the widget re-usable.
 
-Implement the abstract method <tt>afterRequest</tt>, like so:
+Implement the abstract methods <tt>init</tt> and <tt>afterRequest</tt>, like so:
+
+<pre>
+init: function () {
+  $(this.target).find('input').bind('keydown', function(e) {
+    if (self.requestSent === false && e.which == 13) {
+      var value = $(this).val();
+      if (value && self.add(value)) {
+        self.manager.doRequest(0);
+      }
+    }
+  });
+}
+</pre>
 
 <pre>
 afterRequest: function () {
@@ -88,13 +101,6 @@ afterRequest: function () {
     self.requestSent = true;
     if (self.manager.store.addByValue('fq', facet.field + ':' + facet.value)) {
       self.manager.doRequest(0);
-    }
-  }).bind('keydown', function(e) {
-    if (self.requestSent === false && e.which == 13) {
-      var value = $(this).val();
-      if (value && self.add(value)) {
-        self.manager.doRequest(0);
-      }
     }
   });
 }
@@ -136,13 +142,6 @@ afterRequest: function () {
       self.requestSent = true;
       if (self.manager.store.addByValue('fq', facet.field + ':' + facet.value)) {
         self.manager.doRequest(0);
-      }
-    }).bind('keydown', function(e) {
-      if (self.requestSent === false && e.which == 13) {
-        var value = $(this).val();
-        if (value && self.add(value)) {
-          self.manager.doRequest(0);
-        }
       }
     });
   } // end callback
