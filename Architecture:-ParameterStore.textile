@@ -36,13 +36,33 @@ For a list of possible parameters, please consult the links below:
 
 h3. Exposed parameters
 
-Widgets allow the user to change Solr parameters; for example, the <a href="http://evolvingweb.github.com/ajax-solr/examples/reuters/index.html"> demo site</a>'s "tagcloud widget":http://wiki.github.com/evolvingweb/ajax-solr/reuters-tutorial-step-4 allows the user to change the <tt>fq</tt> parameter. Whenever the user changes the values of parameters, the application's state changes. In order for the user to bookmark states and to move between states with the browser's navigation buttons, each state must be saved. The easiest method is to store these parameters in the URL hash: for example, by using the "ParameterHashStore":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterHashStore.html (see below about setting the <tt>exposed</tt> property). However, you may implement your own storage method by extending the "ParameterStore":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html.
+Widgets allow the user to change Solr parameters; for example, the <a href="http://evolvingweb.github.com/ajax-solr/examples/reuters/index.html"> demo site</a>'s "tagcloud widget":http://wiki.github.com/evolvingweb/ajax-solr/reuters-tutorial-step-4 allows the user to change the <tt>fq</tt> parameter. Whenever the user changes the values of parameters, the application's state changes. In order for the user to bookmark states and to move between states with the browser's navigation buttons, each state must be saved. The easiest method is to store these parameters in the URL hash: for example, by using the "ParameterHashStore":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterHashStore.html. However, you may implement your own storage method by extending the "ParameterStore":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html.
 
-h3. Extending the ParameterStore
+h4. Using the ParameterHashStore
+
+The ParameterHashStore stores Solr parameters in the URL hash. It is currently incompatible with Internet Explorer, although it should be easy to extend it to use the YUI "Browser History Manager":http://developer.yahoo.com/yui/history/ (or other) to support all browsers. To use the ParameterHashStore, add its JavaScript file:
+
+<pre>
+<script type="text/javascript" src="/path/to/ParameterHashStore.js"></script>
+</pre>
+
+Then, before calling Manager.init(), add this line:
+
+<pre>
+Manager.setStore(new AjaxSolr.ParameterHashStore());
+</pre>
+
+Finally, list the parameters that your widgets allow the user to change under the store's <tt>exposed</tt> property, for example:
+
+<pre>
+Manager.store.exposed = [ 'fq', 'q' ];
+</pre>
+
+h4. Extending the ParameterStore
 
 The ParameterStore "init":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html#init abstract method is called by the Manager <tt>init</tt> method. If extending the ParameterStore class, you may implement its <tt>init</tt> method to perform any one-time initializations.
 
-Any parameters that your widgets allow the user to change as described above, directly or indirectly, should be listed by name under the <tt>exposed</tt> property. "exposedString":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html#exposedString returns these parameters as a query string.
+Any parameters that your widgets allow the user to change, directly or indirectly, should be listed by name under the <tt>exposed</tt> property. "exposedString":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html#exposedString returns these parameters as a query string.
 
 "save":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html#save is an abstract method, which is called by the Manager in its "doRequest":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractManager.html#doRequest method; in other words, it is called once before each request is sent to Solr. The <tt>save</tt> method should store the values of exposed parameters (the application's current state), such that the user may bookmark and move between states. "ParameterHashStore":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterHashStore.html implements the "save":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterHashStore.html#save method to store the state in the URL hash.
 
