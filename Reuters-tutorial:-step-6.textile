@@ -38,12 +38,10 @@ Manager.addWidget(new AjaxSolr.TextWidget({
 }));
 </pre>
 
-Let’s implement the abstract method <tt>afterRequest</tt>, which should be familiar now:
+Let’s implement the abstract methods <tt>init</tt> and <tt>afterRequest</tt>, which should be familiar now:
 
 <pre>
-afterRequest: function () {
-  $(this.target).find('input').val('');
-
+init: function () {
   var self = this;
   $(this.target).find('input').bind('keydown', function(e) {
     if (e.which == 13) {
@@ -53,10 +51,14 @@ afterRequest: function () {
       }
     }
   });
+},
+
+afterRequest: function () {
+  $(this.target).find('input').val('');
 }
 </pre>
 
-Unlike the [[tagcloud widget|Reuters tutorial: step 4]], we cannot use the handy "clickHandler":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractFacetWidget.html#clickHandler API method in the <tt>bind</tt> function, because the <tt>bind</tt> and <tt>click</tt> functions behave differently. Instead, we use the AbstractFacetWidget "add":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractFacetWidget.html#add API method directly. <tt>add</tt> returns <tt>true</tt> if the filter query was successfully added (a filter query will not be added if it has already been added). Here, if it returns <tt>true</tt>, the widget sends a request the Solr.
+Unlike the [[tagcloud widget|Reuters tutorial: step 4]], we cannot use the handy "clickHandler":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractFacetWidget.html#clickHandler API method in the jQuery <tt>bind</tt> function, because the <tt>bind</tt> and <tt>click</tt> handlers behave differently. Instead, we use the AbstractFacetWidget "add":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractFacetWidget.html#add API method directly. <tt>add</tt> returns <tt>true</tt> if the filter query was successfully added (a filter query will not be added if it has already been added). Here, if it returns <tt>true</tt>, the widget sends a request the Solr.
 
 "*[What we have so far]*":http://evolvingweb.github.com/ajax-solr/examples/reuters/index.6.html
 
