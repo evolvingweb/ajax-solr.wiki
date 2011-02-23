@@ -6,7 +6,7 @@ AJAX Solr began as a fork of "SolrJS":http://solrjs.solrstuff.org/ by Matthias E
 
 h2. Examples
 
-* "Demo site":http://evolvingweb.github.com/ajax-solr/examples/reuters/index.html
+* "Demo site":http://evolvingweb.github.com/ajax-solr/examples/reuters/index.html **The Solr server hosting the Reuters data is no longer available, so the demo will not work until a replacement is found.**
 
 h2. Documentation
 
