@@ -15,8 +15,10 @@ In this tutorial, we'll go step-by-step through building the <abbr title="asynch
 
 Before we start, we write the HTML to which the JavaScript widgets will attach themselves. In practice, this HTML will often be the non-JavaScript version of your search interface, which you now want to improve with unobtrusive JS.
 
+If you want to run a local instance of the Solr server used in this demo, [this tarball](https://github.com/downloads/evolvingweb/ajax-solr/reuters_demo.tar.gz) contains the Solr configuration and data.
+
 "*[What we have so far]*":http://evolvingweb.github.com/ajax-solr/examples/reuters/index.0.html
 
 [[Now, let's talk to Solr!|Reuters tutorial: step 1]]
 
-_(Attribution: The demo site is based on the "SolrJS":http://solrjs.solrstuff.org/ "demo site":http://solrjs.solrstuff.org/test/reuters/.)_
+_(Attribution: The demo site is based on the SolrJS demo site.)_
