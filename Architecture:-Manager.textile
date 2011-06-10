@@ -9,7 +9,7 @@ The "Manager":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.Abst
 
 <pre>
 Manager = new AjaxSolr.Manager({
-  solrUrl: 'http://example.solrstuff.org/solrjs/'
+  solrUrl: 'http://evolvingweb.ca/solr/reuters/'
 });
 </pre>
 
@@ -17,7 +17,7 @@ If you are talking to Solr directly, AJAX Solr will by default use the <tt>selec
 
 <pre>
 Manager = new AjaxSolr.Manager({
-  solrUrl: 'http://example.solrstuff.org/solrjs/',
+  solrUrl: 'http://evolvingweb.ca/solr/reuters/',
   servlet: 'readonly'
 });
 </pre>
