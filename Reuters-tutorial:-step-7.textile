@@ -151,7 +151,7 @@ afterRequest: function () {
 The only important change we've made so far is to change the code to inspect a different Solr response than the one stored in <tt>this.manager.response</tt>. Before we send a new request to Solr, we must first build the list of parameters to send to Solr. Add the following code after the callback function:
 
 <pre>
-var params = [ 'q=*:*&facet=true&facet.limit=-1&facet.mincount=1&json.nl=map' ];
+var params = [ 'q=*:*&rows=0&facet=true&facet.limit=-1&facet.mincount=1&json.nl=map' ];
 for (var i = 0; i < this.fields.length; i++) {
   params.push('facet.field=' + this.fields[i]);
 }
