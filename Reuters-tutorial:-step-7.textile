@@ -93,7 +93,7 @@ afterRequest: function () {
   }
 
   this.requestSent = false;
-  $(this.target).find('input').autocomplete(list, {
+  $(this.target).find('input').unautocomplete().autocomplete(list, {
     formatItem: function(facet) {
       return facet.text;
     }
@@ -134,7 +134,7 @@ afterRequest: function () {
     }
 
     self.requestSent = false;
-    $(self.target).find('input').autocomplete(list, {
+    $(self.target).find('input').unautocomplete().autocomplete(list, {
       formatItem: function(facet) {
         return facet.text;
       }
