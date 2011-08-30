@@ -59,11 +59,15 @@ Manager.addWidget(new AjaxSolr.AutocompleteWidget({
 
 The autocompletion widget will take a custom <tt>fields</tt> parameter, listing the facet fields on which to perform auto-completion. By not hard-coding these facet fields, we make the widget re-usable.
 
-Implement the abstract methods <tt>init</tt> and <tt>afterRequest</tt>, like so:
+Implement the abstract method <tt>afterRequest</tt>, like so:
 
 <pre>
-init: function () {
-  $(this.target).find('input').bind('keydown', function(e) {
+afterRequest: function () {
+  $(this.target).find('input').val('');
+
+  var self = this;
+
+  $(this.target).find('input').unbind().bind('keydown', function(e) {
     if (self.requestSent === false && e.which == 13) {
       var value = $(this).val();
       if (value && self.add(value)) {
@@ -71,14 +75,6 @@ init: function () {
       }
     }
   });
-}
-</pre>
-
-<pre>
-afterRequest: function () {
-  $(this.target).find('input').val('');
-
-  var self = this;
 
   var list = [];
   for (var i = 0; i < this.fields.length; i++) {
@@ -106,7 +102,7 @@ afterRequest: function () {
 }
 </pre>
 
-There is actually very little going on here specific to your understanding of AJAX Solr. We are again using the ParameterStore "addByValue":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html#addByValue and "add":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html#add API methods, as we did in the [[results|Reuters tutorial: step 2]] and [[free-text|Reuters tutorial: step 6]] widgets, respectively. The rest is jQuery Autocomplete plugin implementation.
+There is actually very little going on here specific to your understanding of AJAX Solr. We are again using the ParameterStore "addByValue":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html#addByValue and "add":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html#add API methods, as we did in the [[results|Reuters tutorial: step 2]] and [[free-text|Reuters tutorial: step 6]] widgets, respectively. The rest is jQuery Autocomplete plugin implementation. Technical note: we must <tt>unautocomplete()</tt> to prevent a memory leak. <tt>unautocomplete()</tt> removes <tt>keydown</tt> bindings, so we must bind <tt>keydown</tt> in <tt>afterRequest<tt> instead of <tt>init</tt>.
 
 "*[What we have so far]*":http://evolvingweb.github.com/ajax-solr/examples/reuters/index.7.0.html
 
@@ -119,6 +115,15 @@ afterRequest: function () {
   $(this.target).find('input').val('');
 
   var self = this;
+
+  $(this.target).find('input').unbind().bind('keydown', function(e) {
+    if (self.requestSent === false && e.which == 13) {
+      var value = $(this).val();
+      if (value && self.add(value)) {
+        self.manager.doRequest(0);
+      }
+    }
+  });
 
   var callback = function (response) {
     var list = [];
