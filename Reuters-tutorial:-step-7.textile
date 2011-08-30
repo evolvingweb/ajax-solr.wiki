@@ -102,7 +102,7 @@ afterRequest: function () {
 }
 </pre>
 
-There is actually very little going on here specific to your understanding of AJAX Solr. We are again using the ParameterStore "addByValue":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html#addByValue and "add":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html#add API methods, as we did in the [[results|Reuters tutorial: step 2]] and [[free-text|Reuters tutorial: step 6]] widgets, respectively. The rest is jQuery Autocomplete plugin implementation. Technical note: we must <tt>unautocomplete()</tt> to prevent a memory leak. <tt>unautocomplete()</tt> removes <tt>keydown</tt> bindings, so we must bind <tt>keydown</tt> in <tt>afterRequest<tt> instead of <tt>init</tt>.
+There is actually very little going on here specific to your understanding of AJAX Solr. We are again using the ParameterStore "addByValue":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html#addByValue and "add":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html#add API methods, as we did in the [[results|Reuters tutorial: step 2]] and [[free-text|Reuters tutorial: step 6]] widgets, respectively. The rest is jQuery Autocomplete plugin implementation. _Technical note:_ we must <tt>unautocomplete()</tt> to prevent a memory leak. <tt>unautocomplete()</tt> removes <tt>keydown</tt> bindings, so we must bind <tt>keydown</tt> in <tt>afterRequest</tt> instead of <tt>init</tt>.
 
 "*[What we have so far]*":http://evolvingweb.github.com/ajax-solr/examples/reuters/index.7.0.html
 
