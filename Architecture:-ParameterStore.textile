@@ -46,16 +46,16 @@ The ParameterHashStore stores Solr parameters in the URL hash. It is currently i
 <script type="text/javascript" src="/path/to/ParameterHashStore.js"></script>
 </pre>
 
-Then, before calling Manager.init(), add this line:
+Then, before calling Manager.init(), add the next two lines:
 
 <pre>
 Manager.setStore(new AjaxSolr.ParameterHashStore());
 </pre>
 
-Finally, list the parameters that your widgets allow the user to change under the store's <tt>exposed</tt> property, for example:
+You must list the parameters that your widgets allow the user to change under the store's <tt>exposed</tt> property, for example:
 
 <pre>
-Manager.store.exposed = [ 'fq', 'q' ];
+Manager.store.exposed = [ 'fq', 'q', 'start' ];
 </pre>
 
 h4. Extending the ParameterStore

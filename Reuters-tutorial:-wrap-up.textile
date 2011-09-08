@@ -11,6 +11,6 @@ h2. Table of Contents
 * [[Step 9: Add a calendar widget|Reuters tutorial: step 9]]
 * *Step 10: Extra credit*
 
-Coming soon.
+That completes our tutorial. Note that, by now, we have a lot of JavaScript files in the <tt>head</tt> tag. In production, you should use a JavaScript packager and compressor to improve performance.
 
-<!--That completes our tutorial. Note that, by now, we have a lot of JavaScript files in the <tt>head</tt> tag. In production, you should use a JavaScript packager and compressor to improve performance.-->
+To read about how to enable back button and bookmarking support, read the overview of the "Parameter Store":https://github.com/evolvingweb/ajax-solr/wiki/Architecture%3A-ParameterStore.
