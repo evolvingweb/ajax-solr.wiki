@@ -1,5 +1,6 @@
-h2. Table of Contents
-* *Reuters tutorial*
+## Table of Contents
+
+* __Reuters tutorial__
 * [[Step 1: Talk to Solr|Reuters tutorial: step 1]]
 * [[Step 2: Add a results widget|Reuters tutorial: step 2]]
 * [[Step 3: Add a pager widget|Reuters tutorial: step 3]]
@@ -11,14 +12,12 @@ h2. Table of Contents
 * [[Step 9: Add a calendar widget|Reuters tutorial: step 9]]
 * [[Step 10: Extra credit|Reuters tutorial: wrap-up]]
 
-In this tutorial, we'll go step-by-step through building the <abbr title="asynchronous JavaScript and XML ">AJAX</abbr> Solr "demo site":http://evolvingweb.github.com/ajax-solr/examples/reuters/index.html.
+In this tutorial, we'll go step-by-step through building the <abbr title="asynchronous JavaScript and XML ">AJAX</abbr> Solr [demo site](http://evolvingweb.github.com/ajax-solr/examples/reuters/index.html).
 
 Before we start, we write the HTML to which the JavaScript widgets will attach themselves. In practice, this HTML will often be the non-JavaScript version of your search interface, which you now want to improve with unobtrusive JS.
 
-If you want to run a local instance of the Solr server used in this demo, "this tarball":https://github.com/downloads/evolvingweb/ajax-solr/reuters_data.tar.gz contains the Reuters data. Replace the `data` directory of your Solr instance with the `data` directory in this tarball. You must also add the following to your `schema.xml` in the `conf` directory of your Solr instance:
+If you want to run a local instance of the Solr server used in this demo, [this tarball](https://github.com/downloads/evolvingweb/ajax-solr/reuters_data.tar.gz) contains the Reuters data. Replace the `data` directory of your Solr instance with the `data` directory in this tarball. You must also add the following to your `schema.xml` in the `conf` directory of your Solr instance:
 
-<pre>
-<code>
     <field name="places" type="string" indexed="true" stored="true" multiValued="true" omitNorms="true" termVectors="true" />
     <field name="countryCodes" type="string" indexed="true" stored="true" multiValued="true" omitNorms="true" termVectors="true" />
     <field name="topics" type="string" indexed="true" stored="true" multiValued="true" omitNorms="true" termVectors="true" />
@@ -32,10 +31,8 @@ If you want to run a local instance of the Solr server used in this demo, "this 
     <copyField source="topics" dest="allText"/>
     <copyField source="companies" dest="allText"/>
     <copyField source="exchanges" dest="allText"/>
-</code>
-</pre>
 
-"*[What we have so far]*":http://evolvingweb.github.com/ajax-solr/examples/reuters/index.0.html
+[__[What we have so far]__](http://evolvingweb.github.com/ajax-solr/examples/reuters/index.0.html)
 
 [[Now, let's talk to Solr!|Reuters tutorial: step 1]]
 
