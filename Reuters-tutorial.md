@@ -16,7 +16,7 @@ In this tutorial, we'll go step-by-step through building the <abbr title="asynch
 
 Before we start, we write the HTML to which the JavaScript widgets will attach themselves. In practice, this HTML will often be the non-JavaScript version of your search interface, which you now want to improve with unobtrusive JS.
 
-If you want to run a local instance of the Solr server used in this demo, [this tarball](https://github.com/downloads/evolvingweb/ajax-solr/reuters_data.tar.gz) contains the Reuters data. Replace the `data` directory of your Solr instance with the `data` directory in this tarball. You must also add the following to your `schema.xml` in the `conf` directory of your Solr instance:
+If you want to run a local instance of the Solr server used in this demo, [this tarball](https://github.com/downloads/evolvingweb/ajax-solr/reuters_data.tar.gz) contains the Reuters data. Replace the `data` directory of your Solr instance with this tarball's `data` directory. Then, add the following to your `schema.xml` in the `conf` directory of your Solr instance:
 
     <field name="places" type="string" indexed="true" stored="true" multiValued="true" omitNorms="true" termVectors="true" />
     <field name="countryCodes" type="string" indexed="true" stored="true" multiValued="true" omitNorms="true" termVectors="true" />
