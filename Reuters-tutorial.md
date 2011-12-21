@@ -22,7 +22,7 @@ Before we start, we write the HTML to which the JavaScript widgets will attach t
 
 ### Running the demo locally
 
-If you want to run a local instance of the Solr server used in this demo, [this tarball](https://github.com/downloads/evolvingweb/ajax-solr/reuters_data.tar.gz) contains the Reuters data. Replace the `data` directory of your Solr instance with this tarball's `data` directory. Then, add the following to your `schema.xml` in the `conf` directory of your Solr instance:
+If you want to run a local instance of the Solr server used in this demo, [this tarball](https://github.com/downloads/evolvingweb/ajax-solr/reuters_data.tar.gz) contains the [Reuters data](http://kdd.ics.uci.edu/databases/reuters21578/reuters21578.html). Replace the `data` directory of your Solr instance with this tarball's `data` directory. Then, add the following to your `schema.xml` in the `conf` directory of your Solr instance:
 
     <field name="places" type="string" indexed="true" stored="true" multiValued="true" omitNorms="true" termVectors="true" />
     <field name="countryCodes" type="string" indexed="true" stored="true" multiValued="true" omitNorms="true" termVectors="true" />
