@@ -30,7 +30,7 @@ If you want to run a local instance of the Solr server used in this demo, [this 
     <field name="organisations" type="string" indexed="true" stored="true" multiValued="true" omitNorms="true" termVectors="true" />
     <field name="exchanges" type="string" indexed="true" stored="true" multiValued="true" omitNorms="true" termVectors="true" />
     <field name="companies" type="string" indexed="true" stored="true" multiValued="true" omitNorms="true" termVectors="true" />
-    <field name="allText" type="text" indexed="true" stored="true" multiValued="true" omitNorms="true" termVectors="true" />
+    <field name="allText" type="text_general" indexed="true" stored="true" multiValued="true" omitNorms="true" termVectors="true" />
     <copyField source="title" dest="allText"/>
     <copyField source="text" dest="allText"/>
     <copyField source="places" dest="allText"/>
