@@ -32,7 +32,7 @@ Before we define any methods on the widget, let's add an instance of the widget 
 <pre>
 Manager.addWidget(new AjaxSolr.ResultWidget({
   id: 'result',
-  target: '#result'
+  target: '#docs'
 }));
 </pre>
 
