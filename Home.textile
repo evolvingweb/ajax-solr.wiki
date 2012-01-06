@@ -12,6 +12,7 @@ h2. Documentation
 
 * [[How to implement the demo site from the ground up|Reuters tutorial]]
 * [[Architectural overview]]
+* [[Solr grouping tutorial|Tutorial: Solr grouping]]
 * "JSDoc documentation":http://evolvingweb.github.com/ajax-solr/docs/index.html
 
 h2. Support
