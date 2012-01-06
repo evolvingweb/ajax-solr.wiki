@@ -15,7 +15,9 @@ To enable Solr grouping (field collapsing), first add the parameters below. See 
 
 ## Results
 
-In your widget for displaying results, instead of iterating over documents, `this.manager.response.response.docs`, you will want to iterate over groups, `this.manager.response.grouped.GROUP_FIELD.groups`. Each group has a `doclist` field which itself has a `docs` field, which is an array of every document in the group. If you are using the [ResultsWidget](https://github.com/evolvingweb/ajax-solr/wiki/Reuters-tutorial%3A-step-2) from the [Reuters tutorial](https://github.com/evolvingweb/ajax-solr/wiki/Reuters-tutorial), you would modify its `afterRequest` method to read:
+In your widget for displaying results, instead of iterating over documents, `this.manager.response.response.docs`, you will want to iterate over groups, `this.manager.response.grouped.GROUP_FIELD.groups`. Each group has a `doclist` field which itself has a `docs` field, which is an array of every document in the group.
+
+If you are using the [ResultsWidget](https://github.com/evolvingweb/ajax-solr/wiki/Reuters-tutorial%3A-step-2) from the [Reuters tutorial](https://github.com/evolvingweb/ajax-solr/wiki/Reuters-tutorial), you would modify its `afterRequest` method to read:
 
     for (var i = 0, l = this.manager.response.grouped.GROUP_FIELD.groups.length; i < l; i++) {
       for (var j = 0, m = this.manager.response.grouped.GROUP_FIELD.groups[i].doclist.docs.length; j < m; j++) {
@@ -46,7 +48,7 @@ or:
       total += this.manager.response.grouped.GROUP_FIELD.groups[i].doclist.numFound;
     }
 
-or yet another method.
+or yet another method depending on which Solr grouping parameters you set.
 
 ## Solr schema
 
