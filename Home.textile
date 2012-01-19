@@ -7,6 +7,7 @@ AJAX Solr began as a fork of "SolrJS":http://solrjs.solrstuff.org/ by Matthias E
 h2. Examples
 
 * "Demo site":http://evolvingweb.github.com/ajax-solr/examples/reuters/index.html
+* [[Solr proxies]]
 
 h2. Documentation
 
