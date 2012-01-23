@@ -164,6 +164,15 @@ for (var i = 0; i < this.fields.length; i++) {
 
 These parameters should be familiar; they are a subset of the parameters we set in "reuters.js":http://github.com/evolvingweb/ajax-solr/blob/gh-pages/examples/reuters/js/reuters.7.js#files, with an important difference - we've set <tt>facet.limit</tt> to a negative value, so that Solr returns all facet values.
 
+You probably want to limit the current filters to limit the auto-completion suggestions. To do this, add:
+
+<pre>
+var values = this.manager.store.values('fq');
+for (var i = 0; i < values.length; i++) {
+  params.push('fq=' + encodeURIComponent(values[i]));
+}
+</pre>
+
 We now borrow some code from "managers/Manager.jquery.js":http://github.com/evolvingweb/ajax-solr/blob/master/managers/Manager.jquery.js#files to send the request to Solr:
 
 <pre>
