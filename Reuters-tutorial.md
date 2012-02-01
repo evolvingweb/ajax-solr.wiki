@@ -38,4 +38,8 @@ If you want to run a local instance of the Solr server used in this demo, [this 
     <copyField source="companies" dest="allText"/>
     <copyField source="exchanges" dest="allText"/>
 
+You may need to replace the `date` field definition with the following (changes `type` to `pdate`):
+
+    <field name="date" type="pdate" indexed="true" stored="true" multiValued="true" omitNorms="true" termVectors="true" />
+
 _(Attribution: The demo site is based on the SolrJS demo site.)_
