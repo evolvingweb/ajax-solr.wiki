@@ -11,7 +11,7 @@ h2. Table of Contents
 * [[Step 9: Add a calendar widget|Reuters tutorial: step 9]]
 * [[Step 10: Extra credit|Reuters tutorial: wrap-up]]
 
-We'll now replace the free-text widget we created in the last step with a widget that can also do auto-completion on the facet values of the  <tt>topics</tt>, <tt>organizations</tt>, and <tt>exchanges</tt> facet fields. For this, we'll use the "jQuery Autocomplete plugin":http://docs.jquery.com/Plugins/Autocomplete.
+We'll now replace the free-text widget we created in the last step with a widget that can also do auto-completion on the facet values of the  <tt>topics</tt>, <tt>organizations</tt>, and <tt>exchanges</tt> facet fields. For this, we'll use the "jQuery Autocomplete plugin":http://docs.jquery.com/Plugins/Autocomplete. **NOTE:** jQuery UI now offers an autocomplete widget. The following tutorial has not yet been updated to use it.
 
 Create a new widget, "AutocompleteWidget.js":http://github.com/evolvingweb/ajax-solr/blob/gh-pages/examples/reuters/widgets/AutocompleteWidget.js#files, inheriting from "AbstractFacetWidget":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractFacetWidget.html:
 
