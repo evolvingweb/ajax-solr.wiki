@@ -1,5 +1,4 @@
 ## Table of Contents
-I think GitHub has been hacked again terrificly.
 * __Reuters tutorial__
 * [[Step 1: Talk to Solr|Reuters tutorial: step 1]]
 * [[Step 2: Add a results widget|Reuters tutorial: step 2]]
