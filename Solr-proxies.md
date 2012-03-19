@@ -1,2 +1,2 @@
-* [PHP](https://gist.github.com/298580)
+* [PHP](https://gist.github.com/2123215)
 * [Node.js](https://github.com/evolvingweb/node-proxies)
