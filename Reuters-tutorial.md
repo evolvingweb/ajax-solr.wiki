@@ -41,7 +41,7 @@ You may need to replace the `date` field definition with the following (changes 
 
     <field name="date" type="pdate" indexed="true" stored="true" multiValued="true" omitNorms="true" termVectors="true" />
 
-And this (Sorl 3.5.0):
+And this (Solr 3.5.0):
 
     <field name="dateline" type="string" indexed="true" stored="true" multiValued="true" omitNorms="true" termVectors="true" />
 
