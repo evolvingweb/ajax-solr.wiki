@@ -43,8 +43,6 @@ You may need to replace the `date` field definition with the following (changes 
 
 And this (Sorl 3.5.0):
 
-<field name="dateline" type="string" indexed="true" stored="true" multiValued="true" omitNorms="true" termVectors="true" />
-
-
+    <field name="dateline" type="string" indexed="true" stored="true" multiValued="true" omitNorms="true" termVectors="true" />
 
 _(Attribution: The demo site is based on the SolrJS demo site.)_
