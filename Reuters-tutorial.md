@@ -41,4 +41,6 @@ You may need to replace the `date` field definition with the following (changes 
 
     <field name="date" type="pdate" indexed="true" stored="true" multiValued="true" omitNorms="true" termVectors="true" />
 
+Also add this <field name="dateline" type="string" indexed="true" stored="true" multiValued="true" omitNorms="true" termVectors="true" />
+
 _(Attribution: The demo site is based on the SolrJS demo site.)_
