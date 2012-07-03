@@ -61,6 +61,25 @@ AjaxSolr.theme.prototype.result = function (item, snippet) {
 };
 </pre>
 
+And the <tt>snippet</tt> theme:
+
+<pre>
+AjaxSolr.theme.prototype.snippet = function (doc) {
+  var output = '';
+  if (doc.text.length > 300) {
+    output += doc.dateline + ' ' + doc.text.substring(0, 300);
+    output += '<span style="display:none;">' + doc.text.substring(300);
+    output += '</span> <a href="#" class="more">more</a>';
+  }
+  else {
+    output += doc.dateline + ' ' + doc.text;
+  }
+  return output;
+};
+</pre>
+
+**Note:** If you are using the themes for your own Solr instance, you may need to change the code to match your own Solr fields: specifically, <tt>item.title</tt> and <tt>item.id</tt> in the <tt>result</tt> theme and <tt>doc.dateline</tt> and <tt>doc.text</tt> in the <tt>snippet</tt> theme.
+
 Add the "JavaScript file":http://github.com/evolvingweb/ajax-solr/blob/gh-pages/examples/reuters/js/reuters.theme.js#files for the <tt>result</tt> and <tt>snippet</tt> theme functions (and a few others we'll use later):
 
 <pre>
