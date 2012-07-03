@@ -57,6 +57,8 @@ Manager.addWidget(new AjaxSolr.AutocompleteWidget({
 }));
 </pre>
 
+**Note:** If you are using your own Solr instance, you may want to change the values assigned to the <tt>field</tt> and <tt>fields</tt> keys.
+
 The autocompletion widget will take a custom <tt>fields</tt> parameter, listing the facet fields on which to perform auto-completion. By not hard-coding these facet fields, we make the widget re-usable.
 
 Implement the abstract method <tt>afterRequest</tt>, like so:
