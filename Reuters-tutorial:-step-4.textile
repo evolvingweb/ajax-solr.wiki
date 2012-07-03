@@ -31,6 +31,8 @@ for (var name in params) {
 
 Setting <tt>json.nl</tt> to <tt>map</tt> will simplify the widget's code, but it is not necessary.
 
+**Note:** If you are using your own Solr instance, you may want to change the value assigned to the <tt>facet.field</tt> key.
+
 Create a new widget, "TagcloudWidget.js":http://github.com/evolvingweb/ajax-solr/blob/gh-pages/examples/reuters/widgets/TagcloudWidget.js#files, inheriting from "AbstractFacetWidget":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractFacetWidget.html:
 
 <pre>
@@ -61,6 +63,8 @@ for (var i = 0, l = fields.length; i < l; i++) {
   }));
 }
 </pre>
+
+**Note:** If you are using your own Solr instance, you may want to change the value assigned to <tt>fields</tt>.
 
 Any widget inheriting from AbstractFacetWidget takes a required <tt>field</tt> property, identifying the facet field the widget will handle. Note that, in our example, the <tt>target</tt> HTML element is conveniently named after the Solr field. This may not be the case in your application; set your <tt>field</tt> property accordingly.
 
