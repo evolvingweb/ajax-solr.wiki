@@ -38,6 +38,8 @@ Manager.addWidget(new AjaxSolr.TextWidget({
 }));
 </pre>
 
+**Note:** If you are using your own Solr instance, you may want to change the value assigned to the <tt>field</tt> key.
+
 Let’s implement the abstract methods <tt>init</tt> and <tt>afterRequest</tt>, which should be familiar now:
 
 <pre>
