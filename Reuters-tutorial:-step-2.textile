@@ -109,6 +109,8 @@ To get access to the <tt>list_items</tt> theme, we'll need to include the "jQuer
 To get the rest of the code to run, we'll need to define the method <tt>facetLinks</tt> and its helper <tt>facetHandler</tt>:
 
 <pre>
+start: 0,
+
 facetLinks: function (facet_field, facet_values) {
   var links = [];
   if (facet_values) {
@@ -124,13 +126,13 @@ facetHandler: function (facet_field, facet_value) {
   return function () {
     self.manager.store.remove('fq');
     self.manager.store.addByValue('fq', facet_field + ':' + AjaxSolr.Parameter.escapeValue(facet_value));
-    self.manager.doRequest(0);
+    self.doRequest();
     return false;
   };
 },
 </pre>
 
-The above creates links for browsing by topic, organization, or exchange. Clicking a link will reset the filter queries, add a filter query, and send a Solr request, setting the Solr <tt>start</tt> parameter to <tt>0</tt>. See the ParameterStore "remove":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html#remove and "addByValue":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html#addByValue, and the AbstractManager "doRequest":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractManager.html#doRequest API methods.
+The above creates links for browsing by topic, organization, or exchange. Clicking a link will reset the filter queries, add a filter query, and send a Solr request, setting the Solr <tt>start</tt> parameter to <tt>0</tt>. See the ParameterStore "remove":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html#remove and "addByValue":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html#addByValue, and the AbstractWidget "doRequest":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractWidget.html#doRequest API methods.
 
 To implement the "more" link, we implement another abstract method: <tt>init</tt>. A widget's <tt>init</tt> method is called once when the Manager's <tt>init</tt> method is called. 
 
