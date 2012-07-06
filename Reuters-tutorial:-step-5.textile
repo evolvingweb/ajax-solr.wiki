@@ -40,9 +40,20 @@ Manager.addWidget(new AjaxSolr.CurrentSearchWidget({
 Now, let's implement <tt>afterRequest</tt> to display the current filters:
 
 <pre>
+start: 0,
+
 afterRequest: function () {
   var self = this;
   var links = [];
+
+  var q = this.manager.store.get('q').val();
+  if (q != '*:*') {
+    links.push($('<a href="#"/>').text('(x) ' + q).click(function () {
+      self.manager.store.get('q').val('*:*');
+      self.doRequest();
+      return false;
+    }));
+  }
 
   var fq = this.manager.store.values('fq');
   for (var i = 0, l = fq.length; i < l; i++) {
@@ -61,14 +72,14 @@ removeFacet: function (facet) {
   var self = this;
   return function () {
     if (self.manager.store.removeByValue('fq', facet)) {
-      self.manager.doRequest(0);
+      self.doRequest();
     }
     return false;
   };
 }
 </pre>
 
-The above <tt>afterRequest</tt> method collects all the <tt>fq</tt> parameter values using the ParameterStore "values":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html#values API method. For each parameter value, it creates a link displaying the parameter value which, when clicked, removes the parameter value (using the ParameterStore "removeByValue":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html#removeByValue API method) and sends a request to Solr. If any links were created, it displays the links. If no links were created, it displays the text "Viewing all documents!"
+The above <tt>afterRequest</tt> method collects all the <tt>fq</tt> parameter values using the ParameterStore "values":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html#values API method. For each parameter value, it creates a link displaying the parameter value which, when clicked, removes the parameter value (using the ParameterStore "removeByValue":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html#removeByValue API method) and sends a request to Solr. If any links were created, it displays the links. It performs a similar operation for the <tt>q</tt> parameter. If no links were created, it displays the text "Viewing all documents!"
 
 (The <tt>removeFacet</tt> method is necessary to work around JavaScript closures.)
 
@@ -77,8 +88,9 @@ Lastly, let's add a link to remove all current filters. Add the following snippe
 <pre>
 if (links.length > 1) {
   links.unshift($('<a href="#"/>').text('remove all').click(function () {
+    self.manager.store.get('q').val('*:*');
     self.manager.store.remove('fq');
-    self.manager.doRequest(0);
+    self.doRequest();
     return false;
   }));
 }
