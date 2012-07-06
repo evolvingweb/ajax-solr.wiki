@@ -11,13 +11,11 @@ h2. Table of Contents
 * [[Step 9: Add a calendar widget|Reuters tutorial: step 9]]
 * [[Step 10: Extra credit|Reuters tutorial: wrap-up]]
 
-The Solr instance in this tutorial stores much of the data we would usually search for using the <tt>q</tt> parameter in the field <tt>allText</tt>. So, instead of writing a widget inheriting from AbstractTextWidget to handle the <tt>q</tt> parameter, we will writer another widget inheriting from AbstractFacetWidget.
-
-Create a new widget, "TextWidget.js":http://github.com/evolvingweb/ajax-solr/blob/gh-pages/examples/reuters/widgets/TextWidget.js#files, inheriting from "AbstractFacetWidget":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractFacetWidget.html:
+Solr handles free-text searches with a <tt>q</tt> parameter. Create a new widget, "TextWidget.js":http://github.com/evolvingweb/ajax-solr/blob/gh-pages/examples/reuters/widgets/TextWidget.js#files, inheriting from "AbstractTextWidget":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractTextWidget.html, which is designed to handle the <tt>q</tt> parameter:
 
 <pre>
 (function ($) {
-AjaxSolr.TextWidget = AjaxSolr.AbstractFacetWidget.extend({
+AjaxSolr.TextWidget = AjaxSolr.AbstractTextWidget.extend({
 });
 })(jQuery);
 </pre>
@@ -33,12 +31,9 @@ Now, add an instance of the widget to the Manager in "reuters.js":http://github.
 <pre>
 Manager.addWidget(new AjaxSolr.TextWidget({
   id: 'text',
-  target: '#search',
-  field: 'allText'
+  target: '#search'
 }));
 </pre>
-
-**Note:** If you are using your own Solr instance, you may want to change the value assigned to the <tt>field</tt> key.
 
 Let’s implement the abstract methods <tt>init</tt> and <tt>afterRequest</tt>, which should be familiar now:
 
@@ -48,8 +43,8 @@ init: function () {
   $(this.target).find('input').bind('keydown', function(e) {
     if (e.which == 13) {
       var value = $(this).val();
-      if (value && self.add(value)) {
-        self.manager.doRequest(0);
+      if (value && self.set(value)) {
+        self.doRequest();
       }
     }
   });
@@ -60,7 +55,7 @@ afterRequest: function () {
 }
 </pre>
 
-Unlike the [[tagcloud widget|Reuters tutorial: step 4]], we cannot use the handy "clickHandler":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractFacetWidget.html#clickHandler API method in the jQuery <tt>bind</tt> function, because the <tt>bind</tt> and <tt>click</tt> handlers behave differently. Instead, we use the AbstractFacetWidget "add":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractFacetWidget.html#add API method directly. <tt>add</tt> returns <tt>true</tt> if the filter query was successfully added (a filter query will not be added if it has already been added). Here, if it returns <tt>true</tt>, the widget sends a request the Solr.
+Unlike the [[tagcloud widget|Reuters tutorial: step 4]], we cannot use the handy "clickHandler":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractTextWidget.html#clickHandler API method in the jQuery <tt>bind</tt> function, because the <tt>bind</tt> and <tt>click</tt> events behave differently. Instead, we use the AbstractTextWidget "set":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractTextWidget.html#set API method directly. <tt>set</tt> returns <tt>true</tt> if the query was changed (if the query is set to the same value as before, it returns <tt>false</tt>). Here, if it returns <tt>true</tt>, the widget sends a request the Solr.
 
 "*[What we have so far]*":http://evolvingweb.github.com/ajax-solr/examples/reuters/index.6.html
 
