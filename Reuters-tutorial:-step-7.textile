@@ -173,7 +173,7 @@ var values = this.manager.store.values('fq');
 for (var i = 0; i < values.length; i++) {
   params.push('fq=' + encodeURIComponent(values[i]));
 }
-params.push('q', this.manager.store.get('q').val());
+params.push('q=' + this.manager.store.get('q').val());
 </pre>
 
 We now borrow some code from "managers/Manager.jquery.js":http://github.com/evolvingweb/ajax-solr/blob/master/managers/Manager.jquery.js#files to send the request to Solr:
