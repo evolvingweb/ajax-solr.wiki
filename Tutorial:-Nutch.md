@@ -14,7 +14,7 @@ Either update or remove the tag cloud, autocomplete, country code and calendar w
 	
 ## Theme
 
-Nutch uses a `content` field, instead of a `text` field like in the Reuters demo. In `reuters.theme.js`, in the `AjaxSolr.theme.prototype.snippet` function, replace `doc.text` with `doc.content`. Nutch has no `dateline` field, so remove `doc.dateline + ' ' + `.
+Nutch uses a `content` field, instead of a `text` field like Reuters. In `reuters.theme.js`, in the `AjaxSolr.theme.prototype.snippet` function, replace `doc.text` with `doc.content`. Nutch has no `dateline` field, so remove `doc.dateline + ' ' + `.
 
 ## Configuration files
 
