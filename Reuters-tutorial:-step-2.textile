@@ -92,10 +92,10 @@ We're now displaying the first ten results for the search term "oil" - nice! Let
 
 <pre>
 var items = [];
-items.concat(this.facetLinks(doc.topics));
-items.concat(this.facetLinks(doc.organisations));
-items.concat(this.facetLinks(doc.exchanges));
-AjaxSolr.theme('list_items', 'links_' + doc.id, items);
+items = items.concat(this.facetLinks(doc.topics));
+items = items.concat(this.facetLinks(doc.organisations));
+items = items.concat(this.facetLinks(doc.exchanges));
+AjaxSolr.theme('list_items', '#links_' + doc.id, items);
 </pre>
 
 **Note:** If you are using your own Solr instance, you may want to change (or remove) the lines adding facet links for topics, organisations and exchanges.
