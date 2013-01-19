@@ -45,8 +45,7 @@ Next, follow [this tutorial](http://wiki.apache.org/nutch/NutchTutorial) up to s
 
 ## AJAX Solr
 
-* [Download AJAX Solr](https://github.com/evolvingweb/ajax-solr/archive/master.zip)
-* Unpack the ZIP file into its own directory where your web server can find it
+[Download AJAX Solr](https://github.com/evolvingweb/ajax-solr/archive/master.zip) and unpack the ZIP file into its own directory where your web server can find it.
 
 ### Widgets
 
