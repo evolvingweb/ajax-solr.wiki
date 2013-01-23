@@ -59,4 +59,7 @@ curl -O http://kdd.ics.uci.edu/databases/reuters21578/reuters21578.tar.gz
 tar xf reuters21578.tar.gz
 cd ../../..
 ```
+
+`solr/client/javascript/example/reuters/importer/java/org/apache/solr/solrjs/ReutersService.java` defines an importer, which can be run with `ant reuters-import`. However, the above instructions have not gotten that far, yet.
+
 _(Attribution: The demo site is based on the SolrJS demo site.)_
