@@ -47,7 +47,9 @@ And this (Solr 3.5.0):
 
 ### Using the Reuters data directly
 
-You must download the data from the [Reuters-21578 Text Categorization Collection](http://kdd.ics.uci.edu/databases/reuters21578/reuters21578.html). The partial instructions below are taken from the [SolrJS wiki](http://wiki.apache.org/solr/SolrJS#Creating_the_reuters_example):
+The partial instructions below are taken from the [SolrJS wiki](http://wiki.apache.org/solr/SolrJS#Creating_the_reuters_example).
+
+You must download the data from the [Reuters-21578 Text Categorization Collection](http://kdd.ics.uci.edu/databases/reuters21578/reuters21578.html).
 
 ```sh
 svn checkout --depth empty -r 824380 http://svn.apache.org/repos/asf/lucene/dev/trunk/solr/
