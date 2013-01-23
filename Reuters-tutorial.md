@@ -45,4 +45,16 @@ And this (Solr 3.5.0):
 
     <field name="dateline" type="string" indexed="true" stored="true" multiValued="true" omitNorms="true" termVectors="true" />
 
+### Using the Reuters data directly
+
+You must download the data from the [Reuters-21578 Text Categorization Collection](http://kdd.ics.uci.edu/databases/reuters21578/reuters21578.html). The partial instructions below are taken from the [SolrJS wiki](http://wiki.apache.org/solr/SolrJS#Creating_the_reuters_example):
+
+```sh
+svn checkout --depth empty -r 824380 http://svn.apache.org/repos/asf/lucene/dev/trunk/solr/
+svn update -r 824380 --set-depth infinity solr/client/javascript
+cd solr/client/javascript/example/reuters/testdata
+curl -O http://kdd.ics.uci.edu/databases/reuters21578/reuters21578.tar.gz
+tar xf reuters21578.tar.gz
+cd ../../..
+```
 _(Attribution: The demo site is based on the SolrJS demo site.)_
