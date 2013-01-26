@@ -47,9 +47,7 @@ And this (Solr 3.5.0):
 
 ### Building the Solr index from the Reuters data
 
-The partial instructions below are taken from the [SolrJS wiki](http://wiki.apache.org/solr/SolrJS#Creating_the_reuters_example).
-
-You must download the data from the [Reuters-21578 Text Categorization Collection](http://kdd.ics.uci.edu/databases/reuters21578/reuters21578.html).
+These partial instructions are taken from the [SolrJS wiki](http://wiki.apache.org/solr/SolrJS#Creating_the_reuters_example). The commands below will download the data from the [Reuters-21578 Text Categorization Collection](http://kdd.ics.uci.edu/databases/reuters21578/reuters21578.html) and checkout old SolrJS code. The instructions don't yet include adding the Reuters data to the Solr index, because those commands have not been tested. A starting point for that follows the commands below.
 
 ```sh
 svn checkout --depth empty -r 824380 http://svn.apache.org/repos/asf/lucene/dev/trunk/solr/
