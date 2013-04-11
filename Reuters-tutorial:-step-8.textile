@@ -39,9 +39,9 @@ AjaxSolr.CountryCodeWidget = AjaxSolr.AbstractFacetWidget.extend({
 Add the JavaScript files (we also need some additional theme functions provided by AJAX Solr):
 
 <pre>
-<script type="text/javascript" src="../../lib/helpers/ajaxsolr.support.js"></script>
-<script type="text/javascript" src="../../lib/helpers/ajaxsolr.theme.js"></script>
-<script type="text/javascript" src="widgets/CountryCodeWidget.js"></script>
+<script src="../../lib/helpers/ajaxsolr.support.js"></script>
+<script src="../../lib/helpers/ajaxsolr.theme.js"></script>
+<script src="widgets/CountryCodeWidget.js"></script>
 </pre>
 
 And add an instance of the widget to the Manager in "reuters.js":http://github.com/evolvingweb/ajax-solr/blob/gh-pages/examples/reuters/js/reuters.8.js#files:
