@@ -25,7 +25,7 @@ AjaxSolr.CurrentSearchWidget = AjaxSolr.AbstractWidget.extend({
 Add the JavaScript file:
 
 <pre>
-<script type="text/javascript" src="widgets/CurrentSearchWidget.js"></script>
+<script src="widgets/CurrentSearchWidget.js"></script>
 </pre>
 
 And add an instance of the widget to the Manager in "reuters.js":http://github.com/evolvingweb/ajax-solr/blob/gh-pages/examples/reuters/js/reuters.5.js#files:
