@@ -162,7 +162,7 @@ We implement a final abstract method, <tt>beforeRequest</tt>, to display a loadi
 
 <pre>
 beforeRequest: function () {
-  $(this.target).html($('<img/>').attr('src', 'images/ajax-loader.gif'));
+  $(this.target).html($('<img>').attr('src', 'images/ajax-loader.gif'));
 }
 </pre>
 
