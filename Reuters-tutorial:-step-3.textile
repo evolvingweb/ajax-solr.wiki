@@ -16,7 +16,7 @@ AJAX Solr comes with a good jQuery pager widget, based on the "will_paginate":ht
 First, add the JavaScript file for the distributed widget:
 
 <pre>
-<script type="text/javascript" src="../../lib/widgets/jquery/PagerWidget.js"></script>
+<script src="../../lib/widgets/jquery/PagerWidget.js"></script>
 </pre>
 
 Now, add an instance of the widget to the Manager in "reuters.js":http://github.com/evolvingweb/ajax-solr/blob/gh-pages/examples/reuters/js/reuters.3.js:
