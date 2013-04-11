@@ -87,7 +87,7 @@ There is nothing new or exciting here; we are merely implementing some of the ev
 If you click on a date in the calendar, the corresponding facet field-facet value pair will appear under "Current Selection." The facet values will probably be long and verbose. To shorten them, we must replace one line in "CurrentSearchWidget.js":http://github.com/evolvingweb/ajax-solr/blob/gh-pages/examples/reuters/widgets/CurrentSearchWidget.9.js#files:
 
 <pre>
-links.push($('<a href="#"/>').text('(x) ' + fq[i]).click(self.removeFacet(fq[i])));
+links.push($('<a href="#"></a>').text('(x) ' + fq[i]).click(self.removeFacet(fq[i])));
 </pre>
 
 With:
@@ -96,10 +96,10 @@ With:
 if (fq[i].match(/[\[\{]\S+ TO \S+[\]\}]/)) {
   var field = fq[i].match(/^\w+:/)[0];
   var value = fq[i].substr(field.length + 1, 10);
-  links.push($('<a href="#"/>').text('(x) ' + field + value).click(self.removeFacet(fq[i])));
+  links.push($('<a href="#"></a>').text('(x) ' + field + value).click(self.removeFacet(fq[i])));
 }
 else {
-  links.push($('<a href="#"/>').text('(x) ' + fq[i]).click(self.removeFacet(fq[i])));
+  links.push($('<a href="#"></a>').text('(x) ' + fq[i]).click(self.removeFacet(fq[i])));
 }
 </pre>
 
