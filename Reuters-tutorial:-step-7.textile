@@ -11,7 +11,7 @@ h2. Table of Contents
 * [[Step 9: Add a calendar widget|Reuters tutorial: step 9]]
 * [[Step 10: Extra credit|Reuters tutorial: wrap-up]]
 
-We'll now replace the free-text widget we created in the last step with a widget that can also do auto-completion on the facet values of the  <tt>topics</tt>, <tt>organizations</tt>, and <tt>exchanges</tt> facet fields. For this, we'll use the "jQuery Autocomplete plugin":http://docs.jquery.com/Plugins/Autocomplete. **Note:** jQuery UI now offers an autocomplete widget. The following tutorial has not yet been updated to use it.
+We'll now replace the free-text widget we created in the last step with a widget that can also do auto-completion on the facet values of the  <tt>topics</tt>, <tt>organizations</tt>, and <tt>exchanges</tt> facet fields.
 
 Create a new widget, "AutocompleteWidget.js":http://github.com/evolvingweb/ajax-solr/blob/gh-pages/examples/reuters/widgets/AutocompleteWidget.js#files, inheriting from "AbstractTextWidget":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractTextWidget.html, like in the last step:
 
@@ -31,8 +31,6 @@ In "index.html":http://github.com/evolvingweb/ajax-solr/blob/gh-pages/examples/r
 With:
 
 <pre>
-<link rel="stylesheet" href="ext/jquery.autocomplete.css">
-<script src="ext/jquery.autocomplete.js"></script>
 <script src="widgets/AutocompleteWidget.js"></script>
 </pre>
 
@@ -80,16 +78,18 @@ afterRequest: function () {
   }
 
   this.requestSent = false;
-  $(this.target).find('input').unautocomplete().autocomplete(list, {
-    formatItem: function(facet) {
-      return facet.text;
-    }
-  }).result(function(e, facet) {
-    self.requestSent = true;
-    if (self.manager.store.addByValue('fq', facet.field + ':' + AjaxSolr.Parameter.escapeValue(facet.value))) {
-      self.doRequest();
+  $(this.target).find('input').autocomplete('destroy').autocomplete({
+    source: list,
+    select: function(event, ui) {
+      if (ui.item) {
+        self.requestSent = true;
+        if (self.manager.store.addByValue('fq', ui.item.field + ':' + AjaxSolr.Parameter.escapeValue(ui.item.value))) {
+          self.doRequest();
+        }
+      }
     }
   });
+
 
   // This has lower priority so that requestSent is set.
   $(this.target).find('input').bind('keydown', function(e) {
@@ -103,7 +103,7 @@ afterRequest: function () {
 }
 </pre>
 
-There is actually very little going on here specific to your understanding of AJAX Solr. We are again using the ParameterStore "addByValue":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html#addByValue and "set":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractTextWidget.html#set API methods, as we did in the [[results|Reuters tutorial: step 2]] and [[free-text|Reuters tutorial: step 6]] widgets, respectively. The rest is jQuery Autocomplete plugin implementation. _Technical note:_ We must <tt>unautocomplete()</tt> to prevent a memory leak. <tt>unautocomplete()</tt> removes <tt>keydown</tt> bindings, so we must bind <tt>keydown</tt> in <tt>afterRequest</tt> instead of <tt>init</tt>. <tt>unautocomplete()</tt> doesn't remove all bindings, however, so we must call <tt>unbind</tt> and <tt>removeData('events')</tt> to avoid having duplicate bindings.
+There is actually very little going on here specific to your understanding of AJAX Solr. We are again using the ParameterStore "addByValue":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html#addByValue and "set":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractTextWidget.html#set API methods, as we did in the [[results|Reuters tutorial: step 2]] and [[free-text|Reuters tutorial: step 6]] widgets, respectively. The rest is jQuery UI Autocomplete plugin implementation. _Technical note:_ We must <tt>autocomplete('destroy')</tt> to prevent a memory leak. <tt>autocomplete('destroy')</tt> removes <tt>keydown</tt> bindings, so we must bind <tt>keydown</tt> in <tt>afterRequest</tt> instead of <tt>init</tt>. <tt>autocomplete('destroy')</tt> doesn't remove all bindings, however, so we must call <tt>unbind</tt> and <tt>removeData('events')</tt> to avoid having duplicate bindings.
 
 "*[What we have so far]*":http://evolvingweb.github.com/ajax-solr/examples/reuters/index.7.0.html
 
@@ -131,14 +131,15 @@ afterRequest: function () {
     }
 
     self.requestSent = false;
-    $(self.target).find('input').unautocomplete().autocomplete(list, {
-      formatItem: function(facet) {
-        return facet.text;
-      }
-    }).result(function(e, facet) {
-      self.requestSent = true;
-      if (self.manager.store.addByValue('fq', facet.field + ':' + AjaxSolr.Parameter.escapeValue(facet.value))) {
-        self.doRequest();
+    $(self.target).find('input').autocomplete('destroy').autocomplete({
+      source: list,
+      select: function(event, ui) {
+        if (ui.item) {
+          self.requestSent = true;
+          if (self.manager.store.addByValue('fq', ui.item.field + ':' + AjaxSolr.Parameter.escapeValue(ui.item.value))) {
+            self.doRequest();
+          }
+        }
       }
     });
 
