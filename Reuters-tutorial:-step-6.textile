@@ -23,7 +23,7 @@ AjaxSolr.TextWidget = AjaxSolr.AbstractTextWidget.extend({
 And add the JavaScript file:
 
 <pre>
-<script type="text/javascript" src="widgets/TextWidget.js"></script>
+<script src="widgets/TextWidget.js"></script>
 </pre>
 
 Now, add an instance of the widget to the Manager in "reuters.js":http://github.com/evolvingweb/ajax-solr/blob/gh-pages/examples/reuters/js/reuters.6.js#files:
