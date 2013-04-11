@@ -31,6 +31,8 @@ In "index.html":http://github.com/evolvingweb/ajax-solr/blob/gh-pages/examples/r
 With:
 
 <pre>
+<script src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.24/jquery-ui.min.js"></script>
+<link rel="stylesheet" href="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.24/themes/smoothness/jquery-ui.css">
 <script src="widgets/AutocompleteWidget.js"></script>
 </pre>
 
