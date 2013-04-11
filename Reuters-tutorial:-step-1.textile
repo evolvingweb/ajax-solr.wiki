@@ -18,9 +18,9 @@ In AJAX Solr, the Manager sends these requests, and passes the responses to each
 In the <tt>head</tt> tag, we add the JavaScript files for AJAX Solr and the Manager:
 
 <pre>
-<script type="text/javascript" src="../../lib/core/Core.js"></script>
-<script type="text/javascript" src="../../lib/core/AbstractManager.js"></script>
-<script type="text/javascript" src="../../lib/managers/Manager.jquery.js"></script>
+<script src="../../lib/core/Core.js"></script>
+<script src="../../lib/core/AbstractManager.js"></script>
+<script src="../../lib/managers/Manager.jquery.js"></script>
 </pre>
 
 In the "reuters.js":http://github.com/evolvingweb/ajax-solr/blob/gh-pages/examples/reuters/js/reuters.1.js#files file, once the DOM is ready, we'll initialize a instance of the Manager. (We wrap the code in <code>(function ($) { ... })(jQuery);</code> to permit local usage of the <tt>$</tt> variable while preventing conflicts over it):
@@ -44,8 +44,8 @@ AJAX Solr stores Solr parameters in a ParameterStore. In your web application, s
 We add the JavaScript files for the ParameterStore: 
 
 <pre>
-<script type="text/javascript" src="../../lib/core/Parameter.js"></script>
-<script type="text/javascript" src="../../lib/core/ParameterStore.js"></script>
+<script src="../../lib/core/Parameter.js"></script>
+<script src="../../lib/core/ParameterStore.js"></script>
 </pre>
 
 (To use another ParameterStore, see the <a href="http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractManager.html#setStore">AbstractManager#setStore</a> method and the <a href="http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html">ParameterStore</a> class.)
