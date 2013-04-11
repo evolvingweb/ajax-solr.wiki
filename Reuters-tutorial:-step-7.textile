@@ -25,15 +25,15 @@ AjaxSolr.AutocompleteWidget = AjaxSolr.AbstractTextWidget.extend({
 In "index.html":http://github.com/evolvingweb/ajax-solr/blob/gh-pages/examples/reuters/index.7.html#files, replace:
 
 <pre>
-<script type="text/javascript" src="widgets/TextWidget.js"></script>
+<script src="widgets/TextWidget.js"></script>
 </pre>
 
 With:
 
 <pre>
 <link rel="stylesheet" type="text/css" href="ext/jquery.autocomplete.css" media="screen" />
-<script type="text/javascript" src="ext/jquery.autocomplete.js"></script>
-<script type="text/javascript" src="widgets/AutocompleteWidget.js"></script>
+<script src="ext/jquery.autocomplete.js"></script>
+<script src="widgets/AutocompleteWidget.js"></script>
 </pre>
 
 And, in "reuters.js":http://github.com/evolvingweb/ajax-solr/blob/gh-pages/examples/reuters/js/reuters.7.js#files, replace:
