@@ -36,11 +36,9 @@ AjaxSolr.CountryCodeWidget = AjaxSolr.AbstractFacetWidget.extend({
 })(jQuery);
 </pre>
 
-Add the JavaScript files (we also need some additional theme functions provided by AJAX Solr):
+Add the JavaScript file:
 
 <pre>
-<script src="../../lib/helpers/ajaxsolr.support.js"></script>
-<script src="../../lib/helpers/ajaxsolr.theme.js"></script>
 <script src="widgets/CountryCodeWidget.js"></script>
 </pre>
 
@@ -71,6 +69,8 @@ Now, we're ready to implement <tt>afterRequest</tt>. Below, we keep track of the
 
 <pre>
 afterRequest: function () {
+  var self = this;
+
   $(this.target).empty();
 
   var maxCount = 0;
@@ -84,19 +84,26 @@ afterRequest: function () {
       options[facet] = facet + ' (' + count + ')';
     }
   }
-  $(this.target).append(AjaxSolr.theme('select_tag', 'country', AjaxSolr.theme('options_for_select', options)));
+  $(this.target).append(this.template('country', options));
 
-  var self = this;
   $(this.target).find('#country').change(function () {
     var value = $(this).val();
     if (value && self.add(value)) {
       self.doRequest();
     }
   });
+},
+
+template: function (name, container) {
+  var options = [];
+  for (var value in container) {
+    options.push('<option value="' + value +'">' + container[value] + '</option>');
+  }
+  return '<select id="' + name + '" name="' + name + '">' + options.join('\n') + '</select>';
 }
 </pre>
 
-In the first block of code after emptying the <tt>target</tt>, we compile a list of options for a <tt>select</tt> tag, and append to the <tt>target</tt> a <tt>select</tt> tag with an id of <tt>#country</tt> with those options. See the "ajaxsolr.theme.js":http://github.com/evolvingweb/ajax-solr/blob/master/helpers/ajaxsolr.theme.js#files file under the "helpers":http://github.com/evolvingweb/ajax-solr/tree/master/helpers#browser directory for documentation on the <tt>select_tag</tt> and <tt>options_for_select</tt> theme functions. The rest of this first block should be familiar.
+Within the <tt>afterRequest</tt> method, in the first block of code after emptying the <tt>target</tt>, we compile a list of options for a <tt>select</tt> tag, and append to the <tt>target</tt> a <tt>select</tt> tag with an <tt>id</tt> of <tt>#country</tt> with those options. The rest of this first block should be familiar.
 
 In the second block of code, as in the [[free-text widget|Reuters tutorial: step 6]], we use the AbstractFacetWidget "add":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractFacetWidget.html#add API method directly.
 
@@ -114,10 +121,10 @@ var maps = {
   south_america: 'view South America',
   usa: 'view North America'
 };
-$(this.target).append(AjaxSolr.theme('select_tag', 'region', AjaxSolr.theme('options_for_select', maps)));
+$(this.target).append(this.template('region', maps));
 
 $(this.target).find('#region').change(function () {
-  $(this.target).find('img').hide();
+  $(self.target).find('img').hide();
   $('#' + self.id + $(this).val()).show();
 });
 </pre>
