@@ -1,11 +1,10 @@
-AJAX Solr loosely follows the Model-view-controller pattern. The "ParameterStore":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html is the model, storing the Solr parameters and, thus, the state of the application. The "Manager":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractManager.html is the controller; it talks to the ParameterStore, sends requests to Solr, and delegates the response to the widgets for rendering. The widgets are the views, each rendering a part of the interface. The theme functions are the helpers.
+AJAX Solr loosely follows the Model-view-controller pattern. The "ParameterStore":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html is the model, storing the Solr parameters and, thus, the state of the application. The "Manager":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractManager.html is the controller; it talks to the ParameterStore, sends requests to Solr, and delegates the response to the widgets for rendering. The widgets are the views, each rendering a part of the interface.
 
 h2. Table of Contents
 * *Architectural overview*
 * [[Manager|Architecture: Manager]]
 * [[Parameters|Architecture: ParameterStore]]
 * [[Widgets|Architecture: Widgets]]
-* [[Theming|Architecture: Theming]]
 
 <h2 id="inheritance">Inheritance</h2>
 
@@ -36,7 +35,6 @@ h2. File hierarchy
 * "core/":http://github.com/evolvingweb/ajax-solr/tree/master/core/ includes all framework-agnostic managers, parameter stores, and abstract widgets.
 * "managers/":http://github.com/evolvingweb/ajax-solr/tree/master/managers/ includes all framework-specific managers.
 * "widgets/":http://github.com/evolvingweb/ajax-solr/tree/master/widgets/ includes all framework-specific widgets.
-* "helpers/":http://github.com/evolvingweb/ajax-solr/tree/master/helpers/ includes optional theme functions.
 
 Each JavaScript "class", e.g. AbstractManager, is defined it its own file.
 

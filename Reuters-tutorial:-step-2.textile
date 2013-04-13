@@ -100,12 +100,6 @@ AjaxSolr.theme('list_items', '#links_' + doc.id, items);
 
 **Note:** If you are using your own Solr instance, you may want to change (or remove) the lines adding facet links for topics, organisations and exchanges.
 
-To get access to the <tt>list_items</tt> theme, we'll need to include the "jQuery theme file":http://github.com/evolvingweb/ajax-solr/blob/master/helpers/jquery/ajaxsolr.theme.js#files distributed with AJAX Solr:
-
-<pre>
-<script src="../../lib/helpers/jquery/ajaxsolr.theme.js"></script>
-</pre>
-
 To get the rest of the code to run, we'll need to define the method <tt>facetLinks</tt> and its helper <tt>facetHandler</tt>:
 
 <pre>

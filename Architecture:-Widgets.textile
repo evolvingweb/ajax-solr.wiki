@@ -3,7 +3,6 @@ h2. Table of Contents
 * [[Manager|Architecture: Manager]]
 * [[Parameters|Architecture: ParameterStore]]
 * *Widgets*
-* [[Theming|Architecture: Theming]]
 
 Widgets inspect the JSON response retrieved from Solr by the Manager and update the interface accordingly.
 

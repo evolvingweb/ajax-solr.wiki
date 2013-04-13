@@ -56,9 +56,9 @@ In `examples/reuters/js/reuters.js`, set `solrUrl` to point to your Solr server,
 
 Either update or remove the tag cloud, autocomplete, country code and calendar widgets. For the tag cloud, you can set the associated Solr fields by changing the value of `var fields`, e.g. `[ 'title', 'url', 'content' ]`.
 	
-### Theme
+### Template
 
-Nutch uses a `content` field, instead of a `text` field like Reuters. In `examples/reuters/js/reuters.theme.js`, in the `AjaxSolr.theme.prototype.snippet` function, replace all occurrences of `doc.text` with `doc.content`. Nutch has no `dateline` field, so remove all occurrences of `doc.dateline + ' ' + `.
+Nutch uses a `content` field, instead of a `text` field like Reuters. In `examples/reuters/widgets/ResultWidget.js`, in the `template` method, replace all occurrences of `doc.text` with `doc.content`. Nutch has no `dateline` field, so remove all occurrences of `doc.dateline + ' ' + `.
 
 ## Wrap up
 

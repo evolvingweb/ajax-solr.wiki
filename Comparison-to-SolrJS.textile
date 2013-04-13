@@ -24,10 +24,6 @@ h2. Richer API
 
 In addition to the "ParameterStore":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html mentioned above, AJAX Solr comes with "AbstractFacetWidget":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractFacetWidget.html, which defines many convenient methods useful to faceting widgets, "AbstractTextWidget":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractTextWidget.html, which does the same for free-text widgets, "PagerWidget":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.PagerWidget.html, a pagination widget which works out-of-the-box, and "more":http://evolvingweb.github.com/ajax-solr/docs/index.html.
 
-h2. Isolation of logic from presentation
-
-In the widgets we've written for AJAX Solr, we separate the HTML from the JavaScript by putting all the HTML into "theme" functions using the AjaxSolr.theme API call (inspired by Drupal). 
-
 h2. Clean code
 
 We work hard to ensure that AJAX Solr is <abbrev title="Don't Repeat Yourself">DRY</abbrev>-er, more loosely coupled, and easier to read than SolrJS. Consider these common examples:

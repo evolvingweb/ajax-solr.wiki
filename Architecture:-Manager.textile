@@ -3,7 +3,6 @@ h2. Table of Contents
 * *Manager*
 * [[Parameters|Architecture: ParameterStore]]
 * [[Widgets|Architecture: Widgets]]
-* [[Theming|Architecture: Theming]]
 
 The "Manager":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractManager.html takes as a parameter either <tt>solrUrl</tt> - if talking to Solr directly - or <tt>proxyUrl</tt> - if talking to Solr through a proxy. (Usually, you want to talk to the instance through a proxy, so as not to expose the Solr instance to the Internet.) <tt>solrUrl</tt> must be the absolute URL to the Solr application.
 

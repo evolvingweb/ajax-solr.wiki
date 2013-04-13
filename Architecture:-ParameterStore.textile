@@ -3,7 +3,6 @@ h2. Table of Contents
 * [[Manager|Architecture: Manager]]
 * *Parameters*
 * [[Widgets|Architecture: Widgets]]
-* [[Theming|Architecture: Theming]]
 
 The "ParameterStore":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html, as its name suggests, stores Solr parameters.
 
