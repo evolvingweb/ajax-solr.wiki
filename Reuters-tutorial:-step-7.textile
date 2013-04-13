@@ -31,8 +31,6 @@ In "index.html":http://github.com/evolvingweb/ajax-solr/blob/gh-pages/examples/r
 With:
 
 <pre>
-<script src="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.24/jquery-ui.min.js"></script>
-<link rel="stylesheet" href="http://ajax.googleapis.com/ajax/libs/jqueryui/1.8.24/themes/smoothness/jquery-ui.css">
 <script src="widgets/AutocompleteWidget.js"></script>
 </pre>
 
@@ -74,7 +72,7 @@ afterRequest: function () {
       list.push({
         field: field,
         value: facet,
-        text: facet + ' (' + this.manager.response.facet_counts.facet_fields[field][facet] + ') - ' + field
+        label: facet + ' (' + this.manager.response.facet_counts.facet_fields[field][facet] + ') - ' + field
       });
     }
   }
@@ -127,7 +125,7 @@ afterRequest: function () {
         list.push({
           field: field,
           value: facet,
-          text: facet + ' (' + response.facet_counts.facet_fields[field][facet] + ') - ' + field
+          label: facet + ' (' + response.facet_counts.facet_fields[field][facet] + ') - ' + field
         });
       }
     }
