@@ -73,7 +73,7 @@ Now, let's implement the abstract method <tt>afterRequest</tt>, as we did for th
 <pre>
 afterRequest: function () {
   if (this.manager.response.facet_counts.facet_fields[this.field] === undefined) {
-    $(this.target).html(AjaxSolr.theme('no_items_found'));
+    $(this.target).html('no items found in current selection');
     return;
   }
 
@@ -90,11 +90,15 @@ afterRequest: function () {
     return a.facet < b.facet ? -1 : 1;
   });
 
-  var self = this;
   $(this.target).empty();
   for (var i = 0, l = objectedItems.length; i < l; i++) {
     var facet = objectedItems[i].facet;
-    $(this.target).append(AjaxSolr.theme('tag', facet, parseInt(objectedItems[i].count / maxCount * 10), self.clickHandler(facet)));
+    $(this.target).append(
+      $('<a href="#" class="tagcloud_item"></a>')
+      .text(facet)
+      .addClass('tagcloud_size_' + parseInt(objectedItems[i].count / maxCount * 10))
+      .click(this.clickHandler(facet))
+    );
   }
 }
 </pre>
@@ -108,7 +112,7 @@ this.manager.response.facet_counts.facet_fields[this.field]
 <tt>this.manager.response</tt> should be familiar from the <tt>ResultWidget</tt> in [[Step 2|Reuters tutorial: step 2]]. <tt>this.field</tt> is the <tt>field</tt> property we set when adding the widget instance to the manager. So, in this snippet, we are inspecting the facet data for that field in the Solr response. The other snippet of interest is:
 
 <pre>
-self.clickHandler(facet)
+this.clickHandler(facet)
 </pre>
 
 "clickHandler":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractFacetWidget.html#clickHandler is one of the convenient functions provided by AbstractFacetWidget. It tries to add a <tt>fq</tt> parameter corresponding to the widget's facet field and the given facet value; if successful, it sends a request to Solr. For a full list of functions defined by AbstractFacetWidget, see the "documentation":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractFacetWidget.html.
