@@ -61,10 +61,10 @@ afterRequest: function () {
   }
 
   if (links.length) {
-    AjaxSolr.theme('list_items', this.target, links);
+    $(this.target).html(AjaxSolr.theme.list_items(links));
   }
   else {
-    $(this.target).html('<div>Viewing all documents!</div>');
+    $(this.target).html('<li>Viewing all documents!</li>');
   }
 },
 
