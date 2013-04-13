@@ -29,8 +29,7 @@ Check the following properties in your `nutch-default.xml`:
   <name>parser.caching.forbidden.policy</name>
   <value>content</value>
   <description>If a site (or a page) requests through its robot metatags
-  that it should not be shown as cached content, apply this policy.
-Currently
+  that it should not be shown as cached content, apply this policy. Currently
   three keywords are recognized: "none" ignores any "noarchive" directives.
   "content" doesn't show the content, but shows summaries (snippets).
   "all" doesn't show either content or summaries.</description>
