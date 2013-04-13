@@ -45,46 +45,31 @@ afterRequest: function () {
   $(this.target).empty();
   for (var i = 0, l = this.manager.response.response.docs.length; i < l; i++) {
     var doc = this.manager.response.response.docs[i];
-    $(this.target).append(AjaxSolr.theme('result', doc, AjaxSolr.theme('snippet', doc)));
+    $(this.target).append(this.template(doc));
   }
 },
-</pre>
 
-The above empties the target HTML element and appends HTML content to it for each document in the Solr response. AJAX Solr provides a <tt>AjaxSolr.theme</tt> utility to separate the HTML from the JavaScript. Here is the <tt>result</tt> theme, for example:
-
-<pre>
-AjaxSolr.theme.prototype.result = function (item, snippet) {
-  var output = '<div><h2>' + item.title + '</h2>';
-  output += '<p id="links_' + item.id + '"></p>';
-  output += '<p>' + snippet + '</p></div>';
-  return output;
-};
-</pre>
-
-And the <tt>snippet</tt> theme:
-
-<pre>
-AjaxSolr.theme.prototype.snippet = function (doc) {
-  var output = '';
+template: function (doc) {
+  var snippet = '';
   if (doc.text.length > 300) {
-    output += doc.dateline + ' ' + doc.text.substring(0, 300);
-    output += '<span style="display:none;">' + doc.text.substring(300);
-    output += '</span> <a href="#" class="more">more</a>';
+    snippet += doc.dateline + ' ' + doc.text.substring(0, 300);
+    snippet += '<span style="display:none;">' + doc.text.substring(300);
+    snippet += '</span> <a href="#" class="more">more</a>';
   }
   else {
-    output += doc.dateline + ' ' + doc.text;
+    snippet += doc.dateline + ' ' + doc.text;
   }
+
+  var output = '<div><h2>' + doc.title + '</h2>';
+  output += '<p id="links_' + doc.id + '" class="links"></p>';
+  output += '<p>' + snippet + '</p></div>';
   return output;
-};
+}
 </pre>
 
-**Note:** If you are using the themes for your own Solr instance, you may need to change the code to match your own Solr fields: specifically, <tt>item.title</tt> and <tt>item.id</tt> in the <tt>result</tt> theme and <tt>doc.dateline</tt> and <tt>doc.text</tt> in the <tt>snippet</tt> theme.
+The <tt>afterRequest</tt> method empties the target HTML element and appends HTML content to it for each document in the Solr response.
 
-Add the "JavaScript file":http://github.com/evolvingweb/ajax-solr/blob/gh-pages/examples/reuters/js/reuters.theme.js#files for the <tt>result</tt> and <tt>snippet</tt> theme functions (and a few others we'll use later):
-
-<pre>
-<script src="js/reuters.theme.js"></script>
-</pre>
+**Note:** If you are using your own Solr instance, you may need to change the <tt>template</tt> method to match your own Solr fields: specifically, <tt>doc.text</tt>, <tt>doc.dateline</tt>, <tt>doc.title</tt> and <tt>doc.id</tt>.
 
 "*[What we have so far]*":http://evolvingweb.github.com/ajax-solr/examples/reuters/index.2.0.html
 
@@ -95,7 +80,12 @@ var items = [];
 items = items.concat(this.facetLinks(doc.topics));
 items = items.concat(this.facetLinks(doc.organisations));
 items = items.concat(this.facetLinks(doc.exchanges));
-AjaxSolr.theme('list_items', '#links_' + doc.id, items);
+
+var $links = $('#links_' + doc.id);
+$links.empty();
+for (var j = 0, m = items.length; j < m; j++) {
+  $links.append($('<li></li>').append(items[j]));
+}
 </pre>
 
 **Note:** If you are using your own Solr instance, you may want to change (or remove) the lines adding facet links for topics, organisations and exchanges.
@@ -109,7 +99,11 @@ facetLinks: function (facet_field, facet_values) {
   var links = [];
   if (facet_values) {
     for (var i = 0, l = facet_values.length; i < l; i++) {
-      links.push(AjaxSolr.theme('facet_link', facet_values[i], this.facetHandler(facet_field, facet_values[i])));
+      links.push(
+        $('<a href="#"></a>')
+        .text(facet_values[i])
+        .click(this.facetHandler(facet_field, facet_values[i]))
+      );
     }
   }
   return links;
@@ -160,6 +154,6 @@ beforeRequest: function () {
 
 "*[What we have so far]*":http://evolvingweb.github.com/ajax-solr/examples/reuters/index.2.html
 
-In this iteration, we wrote a results widget. We described how to define a widget and add it to the manager; introduced two widget properties - <tt>id</tt> and <tt>target</tt> - and three abstract methods - <tt>init</tt>, <tt>beforeRequest</tt>, and <tt>afterRequest</tt> - all inherited from "AbstractWidget":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractWidget.html; used the ParameterStore "remove":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html#remove and "addByValue":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html#addByValue API methods; and used the <tt>AjaxSolr.theme</tt> utility.
+In this iteration, we wrote a results widget. We described how to define a widget and add it to the manager; introduced two widget properties - <tt>id</tt> and <tt>target</tt> - and three abstract methods - <tt>init</tt>, <tt>beforeRequest</tt>, and <tt>afterRequest</tt> - all inherited from "AbstractWidget":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.AbstractWidget.html; and used the ParameterStore "remove":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html#remove and "addByValue":http://evolvingweb.github.com/ajax-solr/docs/symbols/AjaxSolr.ParameterStore.html#addByValue API methods.
 
 [[Let's paginate those results.|Reuters tutorial: step 3]]
