@@ -13,7 +13,7 @@
 
 In this tutorial, we'll go step-by-step through building the <abbr title="asynchronous JavaScript and XML ">AJAX</abbr> Solr [demo site](http://evolvingweb.github.com/ajax-solr/examples/reuters/index.html).
 
-Before we start, we write the HTML to which the JavaScript widgets will attach themselves. In practice, this HTML will often be the non-JavaScript version of your search interface, which you now want to improve with unobtrusive JS. The demo uses [jQuery](http://jquery.com/) and [Underscore.js](http://underscorejs.org/).
+Before we start, we write the HTML to which the JavaScript widgets will attach themselves. In practice, this HTML will often be the non-JavaScript version of your search interface, which you now want to improve with unobtrusive JS. The demo uses [jQuery](http://jquery.com/), [jQuery UI](http://jqueryui.com/) and [Underscore.js](http://underscorejs.org/).
 
 [__[What we have so far]__](http://evolvingweb.github.com/ajax-solr/examples/reuters/index.0.html)
 
