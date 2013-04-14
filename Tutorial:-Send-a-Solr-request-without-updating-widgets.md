@@ -1,4 +1,4 @@
-*The following information was contributed by @Daniel15.*
+*The following information was contributed by [Daniel Lo Nigro](https://github.com/Daniel15).*
 
 Sometimes, you want to send a request to Solr that uses some of the parameters in the [ParameterStore](https://github.com/evolvingweb/ajax-solr/wiki/Architecture%3A-ParameterStore), without causing all the widgets to update with the response. This is fairly easily done with a few lines of code. The next examples assume you are using the [jQuery Manager](https://github.com/evolvingweb/ajax-solr/blob/master/managers/Manager.jquery.js) or equivalent.
 
