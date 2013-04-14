@@ -13,6 +13,7 @@ AJAX Solr began as a fork of [SolrJS](http://wiki.apache.org/solr/SolrJS) by Mat
 
 * [[How to implement the demo site from the ground up|Reuters tutorial]]
 * [[Architectural overview]]
+* [[Tutorial: Send a Solr request without updating widgets]]
 * [[Tutorial: Solr grouping]]
 * [[Tutorial: Nutch]]
 * [JSDoc documentation](http://evolvingweb.github.com/ajax-solr/docs/index.html)
