@@ -45,6 +45,13 @@ And this (Solr 3.5.0):
 
     <field name="dateline" type="string" indexed="true" stored="true" multiValued="true" omitNorms="true" termVectors="true" />
 
+In Solr 4x just add both of them to schema.xml and optionally a copyField for dateline:
+
+    <field name="date" type="pdate" indexed="true" stored="true" multiValued="true" omitNorms="true" termVectors="true" />
+    <field name="dateline" type="string" indexed="true" stored="true" multiValued="true" omitNorms="true" termVectors="true" />
+    <copyField source="exchanges" dest="allText"/>
+
+
 ### Building the Solr index from the Reuters data
 
 These partial instructions are taken from the [SolrJS wiki](http://wiki.apache.org/solr/SolrJS#Creating_the_reuters_example). The commands below will download the data from the [Reuters-21578 Text Categorization Collection](http://kdd.ics.uci.edu/databases/reuters21578/reuters21578.html) and checkout old SolrJS code. The instructions don't yet include adding the Reuters data to the Solr index, because those commands have not been tested. A starting point for that follows the commands below.
