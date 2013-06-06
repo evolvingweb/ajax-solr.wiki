@@ -45,7 +45,7 @@ And this (Solr 3.5.0):
 
     <field name="dateline" type="string" indexed="true" stored="true" multiValued="true" omitNorms="true" termVectors="true" />
 
-In Solr 4x just add both of them to schema.xml and optionally a copyField for dateline:
+In Solr 4x just add both of them to `schema.xml` and optionally a copyField for dateline:
 
     <field name="date" type="pdate" indexed="true" stored="true" multiValued="true" omitNorms="true" termVectors="true" />
     <field name="dateline" type="string" indexed="true" stored="true" multiValued="true" omitNorms="true" termVectors="true" />
