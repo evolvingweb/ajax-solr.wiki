@@ -49,7 +49,7 @@ In Solr 4x just add both of them to `schema.xml` and optionally a copyField for 
 
     <field name="date" type="pdate" indexed="true" stored="true" multiValued="true" omitNorms="true" termVectors="true" />
     <field name="dateline" type="string" indexed="true" stored="true" multiValued="true" omitNorms="true" termVectors="true" />
-    <copyField source="exchanges" dest="allText"/>
+    <copyField source="dateline" dest="allText"/>
 
 
 ### Building the Solr index from the Reuters data
