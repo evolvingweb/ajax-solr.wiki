@@ -29,7 +29,7 @@ for (var name in params) {
 }
 </pre>
 
-Setting <tt>json.nl</tt> to <tt>map</tt> will simplify the widget's code, but it is not necessary.
+Several widgets in the next steps require that <tt>json.nl</tt> be set to <tt>map</tt>. If you are not re-using any widgets from the tutorial, you may set it to another value.
 
 **Note:** If you are using your own Solr instance, you may want to change the value assigned to the <tt>facet.field</tt> key.
 
