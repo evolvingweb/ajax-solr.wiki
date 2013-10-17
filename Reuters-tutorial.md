@@ -21,9 +21,9 @@ Before we start, we write the HTML to which the JavaScript widgets will attach t
 
 ### Running the demo locally
 
-If you want to run a local instance of the Solr server used in this demo, [this tarball](https://github.com/downloads/evolvingweb/ajax-solr/reuters_data.tar.gz) contains a Solr index of the [Reuters data](http://kdd.ics.uci.edu/databases/reuters21578/reuters21578.html). **Note: It has not been updated for Solr 4.** Replace the `data` directory of your Solr instance with this tarball's `data` directory.  Or you can index the data yourself, see the section **Building the Solr index from the Reuters data** below.
-
 If you use Chef, see [this recipe for deploying Solr](https://github.com/amirkdv/chef-reuters-demo).
+
+If you want to run a local instance of the Solr server used in this demo, [this tarball](https://github.com/downloads/evolvingweb/ajax-solr/reuters_data.tar.gz) contains a Solr index of the [Reuters data](http://kdd.ics.uci.edu/databases/reuters21578/reuters21578.html). **Note: It has not been updated for Solr 4.** Replace the `data` directory of your Solr instance with this tarball's `data` directory.  Or you can index the data yourself, see the section **Building the Solr index from the Reuters data** below.
 
 Either way, add the following to your `schema.xml` in the `conf` directory of your Solr instance (for example `solr-4x/example/solr/collection1/conf/schema.xml`):
 
