@@ -68,6 +68,8 @@ cd solr-js-r824380   # remember this as the Top Level Solr Directory
 ant dist             # creates jar files used in later step
 ```
 
+If you get an error message about `get-nni`, remove any reference to `nni-1.0.0.jar` from `contrib/clustering/build.xml` and try again.
+
 This old Reuters injector code is based on Solr 3x, so in order to allow us to inject data into Solr 4x, we need to make a slight adjustment in the code.
 
 Backup and edit the file `solr-js-r824380/client/javascript/example/reuters/importer/java/org/apache/solr/solrjs/ReutersService.java`, we'll add one line of Java code, add **line 107** shown below:
