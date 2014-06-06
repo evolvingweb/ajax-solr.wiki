@@ -28,7 +28,7 @@ If you want to run a local instance of the Solr server used in this demo, downlo
 * [Solr 4](http://public.slashpoundbang.com.s3.amazonaws.com/data-solr-4-index.zip)
 * [Solr 1.4](https://github.com/downloads/evolvingweb/ajax-solr/reuters_data.tar.gz)
 
-Replace the `data` directory of your Solr instance with the `data` directory from one of the above tarballs.  Or, you can index the data yourself: see the section **Building the Solr index from the Reuters data** below.
+Replace the `data` directory of your Solr instance with the `data` directory from one of the above tarballs.  Or, you can [index the data yourself](https://github.com/evolvingweb/ajax-solr/wiki/Reuters-tutorial#building-the-solr-index-from-the-reuters-data).
 
 For Solr 4, you can use the [configuration files distributed with AJAX Solr](https://github.com/evolvingweb/ajax-solr/tree/master/examples/solr-home). If you are not using Solr 4, or want to use your own configuration files, add the following to your `schema.xml` in the `conf` directory of your Solr instance (for example `solr-home/example/solr/collection1/conf/schema.xml`):
 
