@@ -23,9 +23,14 @@ Before we start, we write the HTML to which the JavaScript widgets will attach t
 
 If you use Chef, see [this recipe for deploying Solr](https://github.com/amirkdv/chef-reuters-demo).
 
-If you want to run a local instance of the Solr server used in this demo, [this tarball](https://github.com/downloads/evolvingweb/ajax-solr/reuters_data.tar.gz) contains a Solr index of the [Reuters data](http://kdd.ics.uci.edu/databases/reuters21578/reuters21578.html). **Note: It has not been updated for Solr 4.** Replace the `data` directory of your Solr instance with this tarball's `data` directory.  Or you can index the data yourself, see the section **Building the Solr index from the Reuters data** below.
+If you want to run a local instance of the Solr server used in this demo, download a Solr index of the [Reuters data](http://kdd.ics.uci.edu/databases/reuters21578/reuters21578.html):
 
-Either way, add the following to your `schema.xml` in the `conf` directory of your Solr instance (for example `solr-4x/example/solr/collection1/conf/schema.xml`):
+* [Solr 4](
+* [Solr 1.4](https://github.com/downloads/evolvingweb/ajax-solr/reuters_data.tar.gz)
+
+Replace the `data` directory of your Solr instance with the `data` directory from one of the above tarballs.  Or, you can index the data yourself: see the section **Building the Solr index from the Reuters data** below.
+
+Either way, add the following to your `schema.xml` in the `conf` directory of your Solr instance (for example `solr-home/example/solr/collection1/conf/schema.xml`):
 
     <field name="places" type="string" indexed="true" stored="true" multiValued="true" omitNorms="true" termVectors="true" />
     <field name="countryCodes" type="string" indexed="true" stored="true" multiValued="true" omitNorms="true" termVectors="true" />
@@ -41,24 +46,21 @@ Either way, add the following to your `schema.xml` in the `conf` directory of yo
     <copyField source="companies" dest="allText"/>
     <copyField source="exchanges" dest="allText"/>
 
-You may need to replace the `date` field definition with the following (changes `type` to `pdate`):
+In Solr > 3.5, replace the `date` field definition with the following (changes `type` to `pdate`):
 
     <field name="date" type="pdate" indexed="true" stored="true" multiValued="true" omitNorms="true" termVectors="true" />
 
-And this (Solr 3.5.0):
+In Solr > 3.5, add:
 
     <field name="dateline" type="string" indexed="true" stored="true" multiValued="true" omitNorms="true" termVectors="true" />
 
-In Solr 4x just add both of them to `schema.xml` and optionally a copyField for dateline:
+In Solr 4, add an optional `copyField` for `dateline`:
 
-    <field name="date" type="pdate" indexed="true" stored="true" multiValued="true" omitNorms="true" termVectors="true" />
-    <field name="dateline" type="string" indexed="true" stored="true" multiValued="true" omitNorms="true" termVectors="true" />
     <copyField source="dateline" dest="allText"/>
-
 
 ### Building the Solr index from the Reuters data
 
-In this example you'll be using **two** copies of Solr.  The more modern copy will be your main Solr instance with the schema.xml changes described above which we'll call "`solr-4x`", and a second older Solr directory that will be used to inject the Reuters data into Solr, which we'll call "`solr-js-r824380`".  These instructions discuss getting the old Solr directory with the Reuters injection code up and running and talking to solr-4x.
+In this example you'll be using **two** copies of Solr.  One copy, `solr-4x`, will be a modern Solr instance with the `schema.xml` changes described above, and another copy, `solr-js-r824380`, will be an older Solr instance.  
 
 These partial instructions were based on the [SolrJS wiki](http://wiki.apache.org/solr/SolrJS#Creating_the_reuters_example) but have been modified. The commands below will download the data from the [Reuters-21578 Text Categorization Collection](http://kdd.ics.uci.edu/databases/reuters21578/reuters21578.html) and checkout old SolrJS code. The instructions don't yet include adding the Reuters data to the Solr index, because those commands have not been tested. A starting point for that follows the commands below.
 
