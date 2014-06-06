@@ -30,6 +30,8 @@ If you want to run a local instance of the Solr server used in this demo, downlo
 
 Replace the `data` directory of your Solr instance with the `data` directory from one of the above tarballs.  Or, you can index the data yourself: see the section **Building the Solr index from the Reuters data** below.
 
+For Solr 4, you can use the [configuration files distributed with AJAX Solr](https://github.com/evolvingweb/ajax-solr/tree/master/examples/solr-home).
+
 Either way, add the following to your `schema.xml` in the `conf` directory of your Solr instance (for example `solr-home/example/solr/collection1/conf/schema.xml`):
 
     <field name="places" type="string" indexed="true" stored="true" multiValued="true" omitNorms="true" termVectors="true" />
