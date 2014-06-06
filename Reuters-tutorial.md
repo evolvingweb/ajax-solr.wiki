@@ -25,7 +25,7 @@ If you use Chef, see [this recipe for deploying Solr](https://github.com/amirkdv
 
 If you want to run a local instance of the Solr server used in this demo, download a Solr index of the [Reuters data](http://kdd.ics.uci.edu/databases/reuters21578/reuters21578.html):
 
-* [Solr 4](
+* [Solr 4](http://public.slashpoundbang.com.s3.amazonaws.com/data-solr-4-index.zip)
 * [Solr 1.4](https://github.com/downloads/evolvingweb/ajax-solr/reuters_data.tar.gz)
 
 Replace the `data` directory of your Solr instance with the `data` directory from one of the above tarballs.  Or, you can index the data yourself: see the section **Building the Solr index from the Reuters data** below.
