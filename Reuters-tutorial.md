@@ -17,9 +17,11 @@ Before we start, we write the HTML to which the JavaScript widgets will attach t
 
 [__[What we have so far]__](http://evolvingweb.github.com/ajax-solr/examples/reuters/index.0.html)
 
-[[Now, let's talk to Solr!|Reuters tutorial: step 1]]
+Next part of the tutorial: [[Now, let's talk to Solr!|Reuters tutorial: step 1]]
 
 ### Running the demo locally
+
+*This section is not needed to go through the tutorial.*
 
 If you use Chef, see [this recipe for deploying Solr](https://github.com/amirkdv/chef-reuters-demo).
 
